@@ -1,7 +1,7 @@
 # Gömböc
 The [popularized gömböc](https://gomboc-shop.com/) is *not actually a mono-monostatic body*, but such objects do exist. I want to find one and 3d-print it.
 
-More specifically, the paper [Mono-monostatic Bodies: The Answer to Arnold’s Question](varkonyi2006mono) proves that gömböcs exist, but the object that they use as an example is almost perfectly spherical, thus requiring very high precision to manufacture, and making it not very interesting to look at. The paper also shows pictures of a different turtle-like gömböc for which they do not provide any proof or derivation. This object has been popularized as a gömböc, but contrary to their claims, it is not actually a mono-monostatic body. I would like to find a new gömböc that is more visually interesting (larger contours, more interesting shape), that is also provably a mono-monostatic body.
+More specifically, the paper [Static Equilibria of Rigid Bodies: Dice, Pebbles, and the Poincar´e-Hopf Theorem](varkonyi2006static) proves that gömböcs exist, but the object that they use as an example is almost perfectly spherical, thus requiring very high precision to manufacture, and making it not very interesting to look at. The paper [Mono-monostatic Bodies: The Answer to Arnold’s Question](varkonyi2006mono) also shows pictures of a different turtle-like gömböc for which they do not provide any proof or derivation. This object has been popularized as a gömböc, but contrary to their claims, it is not actually a mono-monostatic body. I would like to find a new gömböc that is more visually interesting (larger contours, more interesting shape), that is also provably a mono-monostatic body.
 
 ## Definition:
 A gömböc, also called a mono-monostatic body, is a three-dimensional, convex, homogeneous (constant-density) body with exactly one stable equilibrium point and one unstable equilibrium point when resting on a flat surface.
@@ -35,6 +35,7 @@ For the above methods, a more efficient loss function and verifier can probably 
   year    = {2006},
   publisher = {Springer},
   url     = {https://www.gomboc.eu/docs/100.pdf}
+  summary = {Intuitions on what a mono-monostatic body is "like" and "not like" in terms of thickness; 2D proof that no monostatic bodies exist in 2D}
 }
 
 @article{varkonyi2006static,
@@ -47,6 +48,7 @@ For the above methods, a more efficient loss function and verifier can probably 
   doi     = {10.1007/s00332-005-0691-8},
   publisher = {Springer},
   url     = {https://gomboc.eu/wp-content/uploads/2021/09/93.pdf}
+  summary = {Provides an explicit construction for a homogeneous, convex, mono-monostatic body.}
 }
 
 @misc{sloan2023analytical,

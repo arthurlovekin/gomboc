@@ -16,4 +16,4 @@ r^4=1+4betasinphicos[theta-(3pi)/2(cosphi-(cos^3phi)/3)],
 
 which has unique stable and unstable equilibrium points at phi=pi/2, theta=pi and theta=pi/2, phi=0, respectively. Here, beta is a small positive constant where beta<=0.17 seems to suffice (Sloan 2023). 
 
-(Note: The visualizations of the above equations do not appear to be convex)
+(**User Warning:** The visualizations of the above equations do not appear to be convex, though I did not verify this derivation.)

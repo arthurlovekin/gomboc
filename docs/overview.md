@@ -11,9 +11,9 @@ Produce an stl file of a new gömböc that is provably a mono-monostatic body, a
 
 ## Approaches:
 1. Create a solid from a collection of half-planes (convex by construction). Then use gradient descent or other optimization to move the planes until they form a gömböc.
-2. Create a interactive "sculpting" tool with instant test feedback so that I can visualize the problem and manually adjust faces and vertices. This will help me build intuition, essentially using intuition as an optimization algorithm. Intuitively, I think gömböcs with no symmetry or radial symmetry (like a helix) are possible, but mirror symmetry makes it impossible.
-3. Brute force search across parameterizations of a solid. Promising starting points can be derived from the above visualizer, existing literature (varkonyi2006mono, varkonyi2006static, sloan2023analytical), or by doing deeper research into existing equations that come close.
-4. Create a solid from a collection of points, each connected in triangles to their nearest neighbor. Use gradient descent or other optimization to move the points until they form a gömböc (note that convexity also has to be checked separately)
+2. Brute force search across parameterizations of a solid. Promising starting points can be derived from the below visualizer, existing literature (varkonyi2006mono, varkonyi2006static, sloan2023analytical), or by doing deeper research into existing equations that come close.
+3. Create a solid from a collection of points, each connected in triangles to their nearest neighbor. Use gradient descent or other optimization to move the points until they form a gömböc (note that convexity also has to be checked separately)
+4. Create a interactive "sculpting" tool with instant test feedback so that a human can visualize the problem and manually adjust faces and vertices. This will help build intuition, essentially using intuition as an optimization algorithm. Intuitively, I think gömböcs with no symmetry or radial symmetry (like a helix) are possible, but mirror symmetry makes it impossible.
 5. Choose your own approach.
 
 ## Testing framework

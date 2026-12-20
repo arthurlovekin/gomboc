@@ -7,6 +7,18 @@ from eval.mesh_io import load_triangles
 from eval.topology import weld_mesh
 from tests.helpers import cube_triangles, write_cube
 
+
+def _two_triangle_pair(p, q):
+    a = np.array([1.0, 0.0, 0.0], dtype=np.float64)
+    b = np.array([0.0, 1.0, 0.0], dtype=np.float64)
+    return np.array(
+        [
+            [p, a, b],
+            [q, a, b],
+        ],
+        dtype=np.float64,
+    )
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -60,3 +72,38 @@ def test_binary_stl_with_solid_header_loads(tmp_path):
     assert loaded.shape == (12, 3, 3)
     assert loaded.dtype == np.float64
     assert np.allclose(loaded, triangles_in.astype(np.float64))
+
+
+def test_points_closer_than_weld_tol_weld_to_one_vertex():
+    weld_tol = 1e-6
+    p = np.array([0.49 * weld_tol, 0.0, 0.0], dtype=np.float64)
+    q = p + np.array([0.4 * weld_tol, 0.0, 0.0], dtype=np.float64)
+    assert np.linalg.norm(q - p) == 0.4 * weld_tol
+    welded = weld_mesh(_two_triangle_pair(p, q), weld_tol)
+    assert welded.vertices.dtype == np.float64
+    assert welded.vertices.shape == (3, 3)
+    expected = 0.5 * (p + q)
+    assert np.min(np.linalg.norm(welded.vertices - expected, axis=1)) <= 1e-15
+
+
+def test_points_farther_than_weld_tol_stay_separate():
+    weld_tol = 1e-6
+    direction = np.array([1.0, 1.0, 1.0], dtype=np.float64)
+    direction /= np.linalg.norm(direction)
+    p = np.array([-0.4, -0.4, -0.4], dtype=np.float64) * weld_tol
+    q = p + 1.1 * weld_tol * direction
+    assert np.isclose(np.linalg.norm(q - p), 1.1 * weld_tol)
+    welded = weld_mesh(_two_triangle_pair(p, q), weld_tol)
+    assert welded.vertices.dtype == np.float64
+    assert welded.vertices.shape == (4, 3)
+    assert np.min(np.linalg.norm(welded.vertices - p, axis=1)) <= 1e-15
+    assert np.min(np.linalg.norm(welded.vertices - q, axis=1)) <= 1e-15
+
+
+def test_cube_with_duplicated_face_welds_to_12_unique_faces():
+    triangles = cube_triangles(scale=1.0)
+    duplicated = np.concatenate([triangles, triangles[:1]], axis=0)
+    welded = weld_mesh(duplicated, weld_tol=1e-9)
+    assert welded.vertices.shape == (8, 3)
+    assert welded.faces.shape == (12, 3)
+    assert welded.edges.shape == (18, 2)

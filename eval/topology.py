@@ -14,18 +14,156 @@ class WeldedMesh:
     face_neighbors: list
 
 
+def _find(parent: list[int], i: int) -> int:
+    while parent[i] != i:
+        parent[i] = parent[parent[i]]
+        i = parent[i]
+    return i
+
+
+def _union(parent: list[int], i: int, j: int) -> None:
+    ri = _find(parent, i)
+    rj = _find(parent, j)
+    if ri != rj:
+        parent[rj] = ri
+
+
+def _cluster_vertices(raw: np.ndarray, weld_tol: float) -> tuple[np.ndarray, np.ndarray]:
+    n = raw.shape[0]
+    parent = list(range(n))
+    if weld_tol > 0.0:
+        cell = float(weld_tol)
+        keys = np.floor(raw / cell).astype(np.int64)
+        buckets: dict[tuple[int, int, int], list[int]] = {}
+        for i, key in enumerate(keys):
+            buckets.setdefault((int(key[0]), int(key[1]), int(key[2])), []).append(i)
+        tol2 = float(weld_tol) * float(weld_tol)
+        offsets = [
+            (dx, dy, dz)
+            for dx in (-1, 0, 1)
+            for dy in (-1, 0, 1)
+            for dz in (-1, 0, 1)
+        ]
+        for i, key in enumerate(keys):
+            kx, ky, kz = int(key[0]), int(key[1]), int(key[2])
+            for dx, dy, dz in offsets:
+                bucket = buckets.get((kx + dx, ky + dy, kz + dz))
+                if bucket is None:
+                    continue
+                for j in bucket:
+                    if j <= i:
+                        continue
+                    delta = raw[i] - raw[j]
+                    if float(np.dot(delta, delta)) <= tol2:
+                        _union(parent, i, j)
+    else:
+        exact: dict[tuple[float, float, float], int] = {}
+        for i, point in enumerate(raw):
+            key = (float(point[0]), float(point[1]), float(point[2]))
+            previous = exact.get(key)
+            if previous is None:
+                exact[key] = i
+            else:
+                _union(parent, previous, i)
+
+    root_to_index: dict[int, int] = {}
+    inverse = np.empty(n, dtype=np.int32)
+    clusters: list[list[int]] = []
+    for i in range(n):
+        root = _find(parent, i)
+        index = root_to_index.get(root)
+        if index is None:
+            index = len(clusters)
+            root_to_index[root] = index
+            clusters.append([])
+        inverse[i] = index
+        clusters[index].append(i)
+
+    vertices = np.zeros((len(clusters), 3), dtype=np.float64)
+    for index, members in enumerate(clusters):
+        vertices[index] = raw[members].mean(axis=0)
+    return vertices, inverse
+
+
+def _canonical_oriented(face: np.ndarray | tuple[int, int, int]) -> tuple[int, int, int]:
+    a, b, c = int(face[0]), int(face[1]), int(face[2])
+    if a <= b and a <= c:
+        return (a, b, c)
+    if b <= a and b <= c:
+        return (b, c, a)
+    return (c, a, b)
+
+
+def _directed_edges(face: tuple[int, int, int]) -> tuple[tuple[int, int], ...]:
+    a, b, c = face
+    return ((a, b), (b, c), (c, a))
+
+
+def _orientation_compatible(
+    face: tuple[int, int, int], directed: set[tuple[int, int]]
+) -> bool:
+    return all(edge not in directed for edge in _directed_edges(face))
+
+
+def _unique_faces(faces: np.ndarray) -> np.ndarray:
+    groups: dict[tuple[int, int, int], dict[tuple[int, int, int], list[tuple[int, int, int]]]] = {}
+    order: list[tuple[int, int, int]] = []
+    for face in faces:
+        oriented = _canonical_oriented(face)
+        key = tuple(sorted(oriented))
+        if key not in groups:
+            groups[key] = {}
+            order.append(key)
+        groups[key].setdefault(oriented, []).append(oriented)
+
+    decided: list[tuple[int, int, int]] = []
+    pending: list[tuple[int, int, int]] = []
+    for key in order:
+        orientations = groups[key]
+        if len(orientations) == 1:
+            decided.append(next(iter(orientations)))
+        elif len(orientations) == 2:
+            pending.append(key)
+        else:
+            raise ValueError("ambiguous face orientation")
+
+    directed: set[tuple[int, int]] = set()
+    for face in decided:
+        directed.update(_directed_edges(face))
+
+    unresolved = pending
+    while unresolved:
+        next_unresolved: list[tuple[int, int, int]] = []
+        progressed = False
+        for key in unresolved:
+            candidates = list(groups[key])
+            compatible = [
+                face for face in candidates if _orientation_compatible(face, directed)
+            ]
+            if len(compatible) == 1:
+                chosen = compatible[0]
+                decided.append(chosen)
+                directed.update(_directed_edges(chosen))
+                progressed = True
+            elif len(compatible) == 0:
+                raise ValueError("ambiguous face orientation")
+            else:
+                next_unresolved.append(key)
+        if not progressed:
+            raise ValueError("ambiguous face orientation")
+        unresolved = next_unresolved
+
+    if not decided:
+        return np.zeros((0, 3), dtype=np.int32)
+    return np.asarray(decided, dtype=np.int32)
+
+
 def weld_mesh(triangles: np.ndarray, weld_tol: float) -> WeldedMesh:
-    raw = triangles.reshape(-1, 3)
-    keys = np.round(raw / weld_tol).astype(np.int64)
-    unique_keys, inverse = np.unique(keys, axis=0, return_inverse=True)
-    vertices = np.zeros((unique_keys.shape[0], 3), dtype=np.float64)
-    counts = np.zeros(unique_keys.shape[0], dtype=np.int64)
-    for i, idx in enumerate(inverse):
-        vertices[idx] += raw[i]
-        counts[idx] += 1
-    vertices /= counts[:, None]
+    raw = np.asarray(triangles, dtype=np.float64).reshape(-1, 3)
+    vertices, inverse = _cluster_vertices(raw, float(weld_tol))
 
     faces = inverse.reshape(-1, 3).astype(np.int32)
+    faces = _unique_faces(faces)
     areas = np.linalg.norm(np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]],
                                     vertices[faces[:, 2]] - vertices[faces[:, 0]]), axis=1)
     if np.any(areas <= weld_tol * weld_tol):
@@ -40,11 +178,13 @@ def weld_mesh(triangles: np.ndarray, weld_tol: float) -> WeldedMesh:
     edges = []
     edge_faces = []
     for key, adj in edge_map.items():
+        if len(adj) > 2:
+            raise ValueError("non-manifold edge")
         edges.append(key)
         if len(adj) == 1:
             edge_faces.append([adj[0], -1])
         else:
-            edge_faces.append(adj[:2] if len(adj) == 2 else [adj[0], adj[1]])
+            edge_faces.append([adj[0], adj[1]])
 
     vertex_faces = [[] for _ in range(vertices.shape[0])]
     for fi, face in enumerate(faces):

@@ -9,6 +9,11 @@ def _contact_vertices(contact, welded):
     if contact.kind == "face":
         if contact.vertex_indices:
             return set(int(i) for i in contact.vertex_indices)
+        if contact.face_indices:
+            verts = set()
+            for fi in contact.face_indices:
+                verts.update(int(v) for v in welded.faces[int(fi)])
+            return verts
         return set(int(i) for i in welded.faces[contact.index])
     if contact.kind == "edge":
         return set(int(i) for i in welded.edges[contact.index])

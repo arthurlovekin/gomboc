@@ -4,8 +4,8 @@ import numpy as np
 
 from bodies.mesh_radial import write_stl
 from eval.classify import classify_contacts
-from eval.cluster import cluster_contacts
-from eval.contacts import find_contacts
+from eval.cluster import cluster_contacts, median_edge_length
+from eval.contacts import Contact, find_contacts
 from eval.geometry import mass_properties
 from eval.mesh_io import load_triangles
 from eval.topology import weld_mesh
@@ -28,6 +28,56 @@ def test_cube_faces_stable_vertices_unstable(tmp_path):
     clusters = cluster_contacts(contacts, types, welded, cluster_radius=0.1, com=com, height_tol=1e-10)
     assert sum(c["type"] == "stable" for c in clusters) == 6
     assert sum(c["type"] == "unstable" for c in clusters) == 8
+
+
+def test_cube_default_radius_keeps_distinct_face_edge_vertex_equilibria(tmp_path):
+    path = write_cube(tmp_path / "cube.stl", scale=1.0)
+    triangles = load_triangles(str(path))
+    _volume, com = mass_properties(triangles)
+    welded = weld_mesh(triangles, 1e-9)
+    contacts = find_contacts(welded, com, 1e-8)
+    types = classify_contacts(contacts, welded, com, height_tol=1e-10)
+    radius = 2.0 * median_edge_length(welded)
+    clusters = cluster_contacts(
+        contacts,
+        types,
+        welded,
+        cluster_radius=radius,
+        com=com,
+        height_tol=1e-10,
+        contact_tol=1e-8,
+    )
+    assert len(clusters) > 2
+    assert sum(c["type"] == "stable" for c in clusters) == 6
+    assert sum(c["type"] == "unstable" for c in clusters) == 8
+    assert sum(c["type"] == "saddle" for c in clusters) == 12
+    assert all(c["member_count"] == 1 for c in clusters)
+
+
+def test_nearby_same_equilibrium_contacts_may_form_mixed_cluster(tmp_path):
+    path = write_cube(tmp_path / "cube.stl", scale=1.0)
+    triangles = load_triangles(str(path))
+    _volume, com = mass_properties(triangles)
+    welded = weld_mesh(triangles, 1e-9)
+    normal = np.array([0.0, 0.0, 1.0])
+    contacts = [
+        Contact("face", 0, np.array([0.0, 0.0, 1.0]), normal, False, (0,), (4, 5, 6, 7)),
+        Contact("edge", 0, np.array([0.05, 0.0, 1.0]), normal, False),
+        Contact("vertex", 6, np.array([0.02, 0.02, 1.0]), normal, True),
+    ]
+    types = ["stable", "stable", "stable"]
+    clusters = cluster_contacts(
+        contacts,
+        types,
+        welded,
+        cluster_radius=0.2,
+        com=com,
+        height_tol=1e-10,
+        contact_tol=1e-8,
+    )
+    assert len(clusters) == 1
+    assert clusters[0]["mixed"] is True
+    assert clusters[0]["member_count"] == 3
 
 
 def _write_hexagonal_prism(path, radius=1.0, height=1.0):

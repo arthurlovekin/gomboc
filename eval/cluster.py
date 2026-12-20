@@ -1,10 +1,24 @@
 import numpy as np
 from eval.classify import com_height, _contact_vertices
 
+# Cube faces meet at 90° and cube edges at 60° (normal dot 0.5). Keep a margin
+# above that so float noise cannot merge distinct cube-edge equilibria.
+_SAME_EQUILIBRIUM_MIN_NORMAL_DOT = 0.6
 
-def cluster_contacts(contacts, types, welded, cluster_radius: float, com, height_tol: float):
+
+def cluster_contacts(
+    contacts,
+    types,
+    welded,
+    cluster_radius: float,
+    com,
+    height_tol: float,
+    contact_tol: float | None = None,
+):
     n = len(contacts)
     parent = list(range(n))
+    height_band = float(height_tol if contact_tol is None else max(height_tol, contact_tol))
+    heights = [com_height(contact, com) for contact in contacts]
 
     def find(i):
         while parent[i] != i:
@@ -19,8 +33,13 @@ def cluster_contacts(contacts, types, welded, cluster_radius: float, com, height
 
     for i in range(n):
         for j in range(i + 1, n):
-            if np.linalg.norm(contacts[i].point - contacts[j].point) <= cluster_radius:
-                union(i, j)
+            if np.linalg.norm(contacts[i].point - contacts[j].point) > cluster_radius:
+                continue
+            if abs(heights[i] - heights[j]) > height_band:
+                continue
+            if float(np.dot(contacts[i].normal, contacts[j].normal)) < _SAME_EQUILIBRIUM_MIN_NORMAL_DOT:
+                continue
+            union(i, j)
 
     groups = {}
     for i in range(n):

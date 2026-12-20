@@ -1,4 +1,7 @@
 import json
+import subprocess
+import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -6,6 +9,9 @@ from bodies.mesh_radial import write_stl
 from eval.report import write_json
 from eval.validator import validate_stl
 from tests.helpers import write_cube
+
+ROOT = Path(__file__).resolve().parents[1]
+PYTHON = sys.executable
 
 
 def test_cube_fails_with_diagnostics(tmp_path):
@@ -15,9 +21,25 @@ def test_cube_fails_with_diagnostics(tmp_path):
     assert report["convex"] is True
     assert report["watertight"] is True
     assert report["volume"] > 0
-    assert len(report["raw_contacts"]) > 2
-    assert report["clustered_equilibria"]
+    assert len(report["clustered_equilibria"]) > 2
     assert "reasons" in report
+    assert any("clustered equilibria" in reason for reason in report["reasons"])
+
+
+def test_eval_cube_stl_fails_with_more_than_two_clustered_equilibria():
+    report = validate_stl(str(ROOT / "eval" / "stl" / "Cube.stl"))
+    assert report["passed"] is False
+    assert len(report["clustered_equilibria"]) > 2
+    clustered = report["clustered_equilibria"]
+    assert sum(c["type"] == "stable" for c in clustered) == 6
+    assert sum(c["type"] == "unstable" for c in clustered) == 8
+    assert sum(c["type"] == "saddle" for c in clustered) == 12
+
+
+def test_pyramid_fails_with_more_than_two_clustered_equilibria():
+    report = validate_stl(str(ROOT / "eval" / "stl" / "right_triangular_pyramid.stl"))
+    assert report["passed"] is False
+    assert len(report["clustered_equilibria"]) > 2
 
 
 def test_missing_file_fails_without_crash():
@@ -86,3 +108,33 @@ def test_report_numeric_values_are_float64_and_json_serializable(tmp_path):
     assert loaded["passed"] is False
     assert loaded["volume"] == report["volume"]
     assert loaded["com"] == report["com"]
+
+
+def test_post_weld_exception_returns_failed_report(tmp_path, monkeypatch):
+    path = write_cube(tmp_path / "cube.stl")
+
+    def boom(*_args, **_kwargs):
+        raise RuntimeError("contacts exploded")
+
+    monkeypatch.setattr("eval.validator.find_contacts", boom)
+    report = validate_stl(str(path))
+    assert report["passed"] is False
+    assert report["reasons"]
+    assert report["volume"] > 0
+    assert report["com"] is not None
+    assert any("contacts exploded" in reason for reason in report["reasons"])
+
+
+def test_plot_unreadable_path_does_not_crash():
+    result = subprocess.run(
+        [PYTHON, "-m", "eval.validator", "does-not-exist.stl", "--plot"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0
+    assert "FAIL" in result.stdout
+    assert "unreadable mesh" in result.stdout
+    assert "Traceback" not in result.stderr
+    assert "Traceback" not in result.stdout

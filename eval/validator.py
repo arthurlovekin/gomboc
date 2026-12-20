@@ -48,66 +48,80 @@ def validate_stl(path: str, tolerances: Tolerances | None = None) -> dict:
         report["com"] = com.tolist()
         return report
 
-    scaled = scaled_tolerances(welded.vertices, tolerances)
-    watertight = is_watertight_manifold(welded)
-    convex = is_convex(welded, scaled["contact"])
-    reasons = []
-    warnings = []
-    if not watertight:
-        reasons.append("mesh is not watertight or not 2-manifold")
-    if not convex:
-        reasons.append("mesh is not convex")
+    try:
+        scaled = scaled_tolerances(welded.vertices, tolerances)
+        watertight = is_watertight_manifold(welded)
+        convex = is_convex(welded, scaled["contact"])
+        reasons = []
+        warnings = []
+        if not watertight:
+            reasons.append("mesh is not watertight or not 2-manifold")
+        if not convex:
+            reasons.append("mesh is not convex")
 
-    raw_contacts = []
-    clusters = []
-    if watertight and convex:
-        contacts = find_contacts(welded, com, scaled["contact"])
-        types = classify_contacts(contacts, welded, com, scaled["height"])
-        radius = scaled["cluster_scale"] * median_edge_length(welded)
-        clusters = cluster_contacts(contacts, types, welded, radius, com, scaled["height"])
-        raw_contacts = [
-            {
-                "kind": c.kind,
-                "index": int(c.index),
-                "point": c.point.tolist(),
-                "degenerate": bool(c.degenerate),
-                "type": t,
-            }
-            for c, t in zip(contacts, types)
-        ]
-        n_stable = sum(c["type"] == "stable" for c in clusters)
-        n_unstable = sum(c["type"] == "unstable" for c in clusters)
-        n_saddle = sum(c["type"] == "saddle" for c in clusters)
-        if not (n_stable == 1 and n_unstable == 1):
-            reasons.append(
-                f"clustered equilibria are S={n_stable} U={n_unstable}, need S=1 U=1"
+        raw_contacts = []
+        clusters = []
+        if watertight and convex:
+            contacts = find_contacts(welded, com, scaled["contact"])
+            types = classify_contacts(contacts, welded, com, scaled["height"])
+            radius = scaled["cluster_scale"] * median_edge_length(welded)
+            clusters = cluster_contacts(
+                contacts,
+                types,
+                welded,
+                radius,
+                com,
+                scaled["height"],
+                scaled["contact"],
             )
-        if n_stable - n_saddle + n_unstable != 2:
-            warnings.append(
-                f"Poincare-Hopf checksum S - saddles + U = {n_stable - n_saddle + n_unstable}, expected 2"
-            )
-        scaled["cluster_radius"] = radius
+            raw_contacts = [
+                {
+                    "kind": c.kind,
+                    "index": int(c.index),
+                    "point": c.point.tolist(),
+                    "degenerate": bool(c.degenerate),
+                    "type": t,
+                }
+                for c, t in zip(contacts, types)
+            ]
+            n_stable = sum(c["type"] == "stable" for c in clusters)
+            n_unstable = sum(c["type"] == "unstable" for c in clusters)
+            n_saddle = sum(c["type"] == "saddle" for c in clusters)
+            if not (n_stable == 1 and n_unstable == 1):
+                reasons.append(
+                    f"clustered equilibria are S={n_stable} U={n_unstable}, need S=1 U=1"
+                )
+            if n_stable - n_saddle + n_unstable != 2:
+                warnings.append(
+                    f"Poincare-Hopf checksum S - saddles + U = {n_stable - n_saddle + n_unstable}, expected 2"
+                )
+            scaled["cluster_radius"] = radius
 
-    report = {
-        "path": path,
-        "passed": len(reasons) == 0,
-        "reasons": reasons,
-        "convex": convex,
-        "watertight": watertight,
-        "volume": volume,
-        "com": com.tolist(),
-        "raw_contacts": raw_contacts,
-        "clustered_equilibria": clusters,
-        "tolerances": {
-            "weld": scaled["weld"],
-            "contact": scaled["contact"],
-            "height": scaled["height"],
-            "cluster_scale": scaled["cluster_scale"],
-            "cluster_radius": scaled.get("cluster_radius"),
-        },
-        "warnings": warnings,
-    }
-    return report
+        report = {
+            "path": path,
+            "passed": len(reasons) == 0,
+            "reasons": reasons,
+            "convex": convex,
+            "watertight": watertight,
+            "volume": volume,
+            "com": com.tolist(),
+            "raw_contacts": raw_contacts,
+            "clustered_equilibria": clusters,
+            "tolerances": {
+                "weld": scaled["weld"],
+                "contact": scaled["contact"],
+                "height": scaled["height"],
+                "cluster_scale": scaled["cluster_scale"],
+                "cluster_radius": scaled.get("cluster_radius"),
+            },
+            "warnings": warnings,
+        }
+        return report
+    except Exception as exc:
+        report = _empty_report(path, f"validation failed: {exc}")
+        report["volume"] = volume
+        report["com"] = com.tolist()
+        return report
 
 
 def main():
@@ -127,7 +141,10 @@ def main():
 def _plot(stl_path, report):
     import plotly.graph_objects as go
     from eval.mesh_io import load_triangles
-    triangles = load_triangles(stl_path)
+    try:
+        triangles = load_triangles(stl_path)
+    except Exception:
+        return
     verts = triangles.reshape(-1, 3)
     fig = go.Figure(data=[go.Scatter3d(x=verts[:, 0], y=verts[:, 1], z=verts[:, 2], mode="markers")])
     fig.show()

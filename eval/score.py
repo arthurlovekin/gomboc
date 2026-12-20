@@ -194,3 +194,33 @@ def hard_fail_reasons(report, vertices, faces, violation: float) -> list[str]:
     return reasons
 
 
+def residual_components(report: dict, violation: float) -> dict:
+    clusters = report.get("clustered_equilibria")
+    if not clusters:
+        equilibrium_error = 2.0
+    else:
+        stable, unstable, saddle = _counts(report)
+        equilibrium_error = float(abs(stable - 1) + abs(unstable - 1) + saddle)
+    resolution = report.get("resolution")
+    if not isinstance(resolution, dict) or resolution.get("stable") is not True:
+        history = []
+        if isinstance(resolution, dict):
+            history = list(resolution.get("history") or [])
+        if not history:
+            resolution_error = 1.0
+        else:
+            last = history[-1]
+            resolution_error = 1.0
+            for row in history:
+                resolution_error += abs(int(row.get("S", 0)) - int(last.get("S", 0)))
+                resolution_error += abs(int(row.get("U", 0)) - int(last.get("U", 0)))
+    else:
+        resolution_error = 0.0
+    return {
+        "convexity_violation": float(violation),
+        "equilibrium_error": float(equilibrium_error),
+        "resolution_error": float(resolution_error),
+    }
+
+
+

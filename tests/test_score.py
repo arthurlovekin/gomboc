@@ -57,3 +57,11 @@ def test_score_source_does_not_import_live_validator_or_checker():
     checker = Path("eval/gomboc_checker.py").read_text(encoding="utf-8")
     assert "def check_face_supports_com" in checker
 
+
+def test_range_floor_is_inclusive():
+    vertices, faces = octahedron(stretch_x=1.0 / 0.9)
+    result = score_body(passing_report(vertices, faces), vertices, faces)
+    assert abs(result["range"] - 0.10) < 1e-12
+    assert result["solved"] is True
+
+

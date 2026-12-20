@@ -64,3 +64,46 @@ def test_solved_bar_requires_range_and_height_gap():
     ok["clustered_equilibria"][1]["height"] = 0.50 + 0.01 * size
     ok_score = score_body(ok, wide_v, wide_f)
     assert ok_score["solved"] is True
+
+
+from tests.score_fixtures import dented_mesh
+
+
+def test_failures_rank_by_residual_not_by_range():
+    mild_v, mild_f = octahedron(stretch_x=1.8)
+    mild_report = failing_report(mild_v, mild_f)
+    mild_report["clustered_equilibria"].append(
+        {
+            "type": "stable",
+            "mixed": False,
+            "representative": mild_v[2].tolist(),
+            "member_count": 1,
+            "height": 0.41,
+            "member_indices": [0],
+        }
+    )
+    mild = score_body(mild_report, mild_v, mild_f)
+
+    dent_v, dent_f = dented_mesh()
+    dent_report = failing_report(
+        dent_v,
+        dent_f,
+        convex=False,
+        passed=False,
+        reasons=["mesh is not convex"],
+    )
+    dent = score_body(dent_report, dent_v, dent_f)
+    assert mild["hard_fail"] is True
+    assert dent["hard_fail"] is True
+    assert dent["convexity_violation"] > mild["convexity_violation"]
+    assert ranks_above(mild, dent)
+
+
+def test_mirror_symmetry_does_not_reject_or_reorder():
+    vertices, faces = octahedron(stretch_x=1.25)
+    result = score_body(passing_report(vertices, faces), vertices, faces)
+    assert result["mirror_symmetry"]["detected"] is True
+    assert result["certified"] is True
+    assert result["hard_fail"] is False
+    assert "mirror" not in " ".join(result["reasons"])
+

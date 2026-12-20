@@ -265,5 +265,111 @@ def mirror_symmetry(vertices: np.ndarray, com: np.ndarray) -> dict:
     }
 
 
+def _height_gap(report: dict):
+    clusters = report.get("clustered_equilibria") or []
+    stable = [c for c in clusters if c.get("type") == "stable"]
+    unstable = [c for c in clusters if c.get("type") == "unstable"]
+    if len(stable) != 1 or len(unstable) != 1:
+        return None
+    if stable[0].get("height") is None or unstable[0].get("height") is None:
+        return None
+    return abs(float(unstable[0]["height"]) - float(stable[0]["height"]))
+
+
+def score_body(report: dict, vertices, faces) -> dict:
+    vertices = np.asarray(vertices, dtype=np.float64)
+    faces = np.asarray(faces, dtype=np.int32)
+    com = report.get("com")
+    volume = report.get("volume")
+    body_size = None
+    stats = None
+    violation = 1e9
+    mirror = {
+        "detected": False,
+        "plane_normal": None,
+        "max_mismatch": 1e9,
+    }
+    if com is not None and vertices.size:
+        com_arr = np.asarray(com, dtype=np.float64).reshape(3)
+        try:
+            mirror = mirror_symmetry(vertices, com_arr)
+        except Exception:
+            pass
+        if volume is not None and float(volume) > 0.0 and faces.size:
+            body_size = body_size_from_volume(float(volume))
+            violation = convexity_violation(
+                vertices,
+                faces,
+                com_arr,
+                body_size,
+                _contact_tol(report, vertices),
+            )
+            try:
+                stats = radius_statistics(vertices, faces, com_arr)
+            except Exception:
+                stats = None
+
+    reasons = hard_fail_reasons(report, vertices, faces, violation)
+    residual = residual_components(report, violation)
+    clusters = report.get("clustered_equilibria") or []
+    if clusters:
+        stable, unstable, saddle = _counts(report)
+        checksum = _checksum(stable, saddle, unstable)
+    else:
+        stable = unstable = saddle = 0
+        checksum = None
+    certified = len(reasons) == 0
+    height_gap = _height_gap(report)
+    range_value = None if stats is None else float(stats["range"])
+    variance_value = None if stats is None else float(stats["variance"])
+    height_bar = None if body_size is None else 0.01 * body_size
+    solved = bool(
+        certified
+        and range_value is not None
+        and range_value >= 0.10
+        and height_gap is not None
+        and height_bar is not None
+        and (
+            height_gap >= height_bar
+            or abs(height_gap - height_bar) <= 1e-12 * max(abs(height_bar), 1.0)
+        )
+    )
+    if certified:
+        rank_key = (1, range_value, variance_value)
+    else:
+        rank_key = (
+            0,
+            -residual["convexity_violation"],
+            -residual["equilibrium_error"],
+            -residual["resolution_error"],
+        )
+    return {
+        "certified": certified,
+        "hard_fail": not certified,
+        "reasons": reasons,
+        "range": range_value,
+        "variance": variance_value,
+        "min_radius": None if stats is None else float(stats["min_radius"]),
+        "max_radius": None if stats is None else float(stats["max_radius"]),
+        "body_size": body_size,
+        "height_gap": height_gap,
+        "solved": solved,
+        "convexity_violation": residual["convexity_violation"],
+        "equilibrium_error": residual["equilibrium_error"],
+        "resolution_error": residual["resolution_error"],
+        "mirror_symmetry": mirror,
+        "rank_key": rank_key,
+        "S": int(stable),
+        "U": int(unstable),
+        "n_saddle": int(saddle),
+        "checksum": checksum,
+    }
+
+
+def ranks_above(left: dict, right: dict) -> bool:
+    return tuple(left["rank_key"]) > tuple(right["rank_key"])
+
+
+
 
 

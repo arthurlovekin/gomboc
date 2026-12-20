@@ -110,3 +110,87 @@ def convexity_violation(
         return 0.0
     return float(max_out) / float(body_size)
 
+
+def _counts(report: dict) -> tuple[int, int, int]:
+    clusters = report.get("clustered_equilibria") or []
+    stable = sum(1 for c in clusters if c.get("type") == "stable")
+    unstable = sum(1 for c in clusters if c.get("type") == "unstable")
+    saddle = sum(1 for c in clusters if c.get("type") == "saddle")
+    return int(stable), int(unstable), int(saddle)
+
+
+def _checksum(stable: int, saddle: int, unstable: int) -> int:
+    return int(stable) - int(saddle) + int(unstable)
+
+
+def _contact_tol(report: dict, vertices: np.ndarray) -> float:
+    tolerances = report.get("tolerances") or {}
+    if tolerances.get("contact") is not None:
+        return float(tolerances["contact"])
+    return 1e-8 * bounding_box_diagonal(vertices)
+
+
+def _equilibria_degenerate(report: dict) -> bool:
+    clusters = report.get("clustered_equilibria") or []
+    raw = report.get("raw_contacts") or []
+    required = [c for c in clusters if c.get("type") in ("stable", "unstable")]
+    if len(required) != 2:
+        return False
+    for cluster in required:
+        indices = cluster.get("member_indices")
+        if indices is None:
+            return True
+        for idx in indices:
+            if int(idx) < 0 or int(idx) >= len(raw):
+                return True
+            if bool(raw[int(idx)].get("degenerate")):
+                return True
+    return False
+
+
+def hard_fail_reasons(report, vertices, faces, violation: float) -> list[str]:
+    reasons = []
+    vertices = np.asarray(vertices, dtype=np.float64)
+    faces = np.asarray(faces, dtype=np.int32)
+    volume = report.get("volume")
+    com = report.get("com")
+    if (
+        vertices.size == 0
+        or faces.size == 0
+        or com is None
+        or volume is None
+        or float(volume) <= 0.0
+    ):
+        reasons.append("unusable mesh or report")
+        return reasons
+    if report.get("passed") is not True:
+        reasons.append("uncertified")
+    if report.get("watertight") is not True:
+        reasons.append("not watertight")
+    if report.get("convex") is not True or float(violation) > 0.0:
+        reasons.append("non-convex")
+    clusters = report.get("clustered_equilibria")
+    if not clusters:
+        reasons.append("equilibrium counts")
+        stable = unstable = saddle = 0
+    else:
+        stable, unstable, saddle = _counts(report)
+        if stable != 1 or unstable != 1 or saddle != 0:
+            reasons.append("equilibrium counts")
+    checksum = _checksum(stable, saddle, unstable)
+    if checksum != 2:
+        reasons.append("checksum")
+    if saddle > 0:
+        reasons.append("saddle")
+    if _equilibria_degenerate(report):
+        reasons.append("degenerate equilibrium contact")
+    resolution = report.get("resolution")
+    if not isinstance(resolution, dict) or resolution.get("stable") is not True:
+        reasons.append("resolution")
+    try:
+        radius_statistics(vertices, faces, com)
+    except Exception:
+        reasons.append("radius statistics")
+    return reasons
+
+

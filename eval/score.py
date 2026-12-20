@@ -223,4 +223,47 @@ def residual_components(report: dict, violation: float) -> dict:
     }
 
 
+def mirror_symmetry(vertices: np.ndarray, com: np.ndarray) -> dict:
+    vertices = np.asarray(vertices, dtype=np.float64)
+    com = np.asarray(com, dtype=np.float64).reshape(3)
+    diag = bounding_box_diagonal(vertices)
+    tol = 1e-6 * diag
+    centered = vertices - com
+    cov = centered.T @ centered
+    _evals, evecs = np.linalg.eigh(cov)
+    candidates = [
+        np.array([1.0, 0.0, 0.0], dtype=np.float64),
+        np.array([0.0, 1.0, 0.0], dtype=np.float64),
+        np.array([0.0, 0.0, 1.0], dtype=np.float64),
+    ]
+    for i in range(3):
+        candidates.append(np.asarray(evecs[:, i], dtype=np.float64))
+
+    best_mismatch = None
+    best_normal = None
+    for raw in candidates:
+        norm = float(np.linalg.norm(raw))
+        if norm == 0.0:
+            continue
+        normal = raw / norm
+        offsets = centered @ normal
+        reflected = vertices - 2.0 * offsets[:, None] * normal[None, :]
+        mismatch = 0.0
+        for point in reflected:
+            dist = float(np.min(np.linalg.norm(vertices - point, axis=1)))
+            if dist > mismatch:
+                mismatch = dist
+        if best_mismatch is None or mismatch < best_mismatch:
+            best_mismatch = mismatch
+            best_normal = normal
+
+    detected = best_mismatch is not None and best_mismatch <= tol
+    return {
+        "detected": bool(detected),
+        "plane_normal": best_normal.tolist() if detected else None,
+        "max_mismatch": float(best_mismatch if best_mismatch is not None else 1e9),
+    }
+
+
+
 

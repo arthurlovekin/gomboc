@@ -10,6 +10,8 @@ class Contact:
     point: np.ndarray
     normal: np.ndarray
     degenerate: bool
+    face_indices: tuple = ()
+    vertex_indices: tuple = ()
 
 
 def _unit(v):
@@ -125,7 +127,13 @@ def find_contacts(welded, com, contact_tol: float):
             degenerate = _near_group_boundary(proj, welded, members, contact_tol)
             if len(members) == 1:
                 degenerate = triangle_degenerate
-            contacts.append(Contact("face", i, proj, n, degenerate))
+            face_indices = tuple(sorted(int(fi) for fi in members))
+            vertex_indices = tuple(sorted({
+                int(v) for fi in face_indices for v in welded.faces[fi]
+            }))
+            contacts.append(Contact(
+                "face", i, proj, n, degenerate, face_indices, vertex_indices
+            ))
 
     for ei, (ia, ib) in enumerate(welded.edges):
         f0, f1 = welded.edge_faces[ei]

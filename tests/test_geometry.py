@@ -23,3 +23,12 @@ def test_open_mesh_is_not_watertight():
     triangles = cube_triangles()[:-1]
     welded = weld_mesh(triangles, 1e-9)
     assert not is_watertight_manifold(welded)
+
+
+def test_shifted_cube_com_and_volume_float64():
+    shift = np.array([0.1, 0.2, 0.3], dtype=np.float64)
+    triangles = cube_triangles(scale=1.0) + shift
+    volume, com = mass_properties(triangles)
+    assert abs(volume - 8.0) < 1e-12
+    assert np.linalg.norm(com - shift) < 1e-12
+    assert com.dtype == np.float64

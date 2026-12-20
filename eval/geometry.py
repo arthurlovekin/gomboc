@@ -1,14 +1,18 @@
 import numpy as np
-from stl import mesh as stl_mesh
 
 
 def mass_properties(triangles: np.ndarray):
-    data = np.zeros(triangles.shape[0], dtype=stl_mesh.Mesh.dtype)
-    data["vectors"] = triangles
-    volume, cog, _inertia = stl_mesh.Mesh(data, remove_empty_areas=False).get_mass_properties()
-    volume = float(volume)
-    com = np.asarray(cog, dtype=np.float64)
-    if not np.isfinite(volume) or volume == 0.0 or not np.all(np.isfinite(com)):
+    triangles = np.asarray(triangles, dtype=np.float64)
+    a = triangles[:, 0]
+    b = triangles[:, 1]
+    c = triangles[:, 2]
+    signed_volumes = np.einsum("ij,ij->i", a, np.cross(b, c)) / 6.0
+    volume = float(np.sum(signed_volumes))
+    if not np.isfinite(volume) or volume == 0.0:
+        raise ValueError("could not compute volume or COM")
+    tetra_coms = (a + b + c) / 4.0
+    com = np.asarray(np.sum(signed_volumes[:, None] * tetra_coms, axis=0) / volume, dtype=np.float64)
+    if not np.all(np.isfinite(com)):
         raise ValueError("could not compute volume or COM")
     return abs(volume), com
 

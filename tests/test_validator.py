@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from bodies.mesh_radial import write_stl
+from bodies.mesh_radial import mesh_radial, write_stl
 from eval.report import write_json
 from eval.validator import validate_stl
 from tests.helpers import write_cube
@@ -40,6 +40,26 @@ def test_pyramid_fails_with_more_than_two_clustered_equilibria():
     report = validate_stl(str(ROOT / "eval" / "stl" / "right_triangular_pyramid.stl"))
     assert report["passed"] is False
     assert len(report["clustered_equilibria"]) > 2
+
+
+def _unit_sphere(theta, phi):
+    return np.ones_like(theta, dtype=np.float64)
+
+
+def test_unit_sphere_mesh_fails_validation(tmp_path):
+    vertices, faces = mesh_radial(_unit_sphere, n_polar=16, n_azimuth=32)
+    path = tmp_path / "sphere.stl"
+    write_stl(str(path), vertices, faces)
+    report = validate_stl(str(path))
+    assert report["convex"] is True
+    assert report["watertight"] is True
+    assert report["volume"] > 0
+    assert report["passed"] is False
+    assert report["reasons"]
+    clustered = report["clustered_equilibria"]
+    n_stable = sum(c["type"] == "stable" for c in clustered)
+    n_unstable = sum(c["type"] == "unstable" for c in clustered)
+    assert not (n_stable == 1 and n_unstable == 1)
 
 
 def test_missing_file_fails_without_crash():

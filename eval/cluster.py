@@ -6,6 +6,73 @@ from eval.classify import com_height, _contact_vertices
 _SAME_EQUILIBRIUM_MIN_NORMAL_DOT = 0.6
 
 
+def _pairwise_compatible(contacts, heights, i, j, cluster_radius, height_band) -> bool:
+    if np.linalg.norm(contacts[i].point - contacts[j].point) > cluster_radius:
+        return False
+    if abs(heights[i] - heights[j]) > height_band:
+        return False
+    if float(np.dot(contacts[i].normal, contacts[j].normal)) < _SAME_EQUILIBRIUM_MIN_NORMAL_DOT:
+        return False
+    return True
+
+
+def _complete_linkage_groups(members, contacts, heights, cluster_radius, height_band):
+    """Cluster one compatibility component so every pair stays locally compatible.
+
+    Single-linkage union-find can chain around a closed mesh. Complete linkage
+    merges two groups only when every cross pair is within cluster_radius and
+    still passes the height and normal gates, so a cluster cannot assemble a
+    global shell.
+    """
+    m = len(members)
+    if m <= 1:
+        return [list(members)]
+
+    points = np.stack([contacts[i].point for i in members], axis=0)
+    normals = np.stack([contacts[i].normal for i in members], axis=0)
+    local_heights = np.asarray([heights[i] for i in members], dtype=np.float64)
+    delta = points[:, None, :] - points[None, :, :]
+    distances = np.linalg.norm(delta, axis=2)
+    height_diff = np.abs(local_heights[:, None] - local_heights[None, :])
+    normal_dots = normals @ normals.T
+    incompatible = (
+        (distances > cluster_radius)
+        | (height_diff > height_band)
+        | (normal_dots < _SAME_EQUILIBRIUM_MIN_NORMAL_DOT)
+    )
+    distances = distances.astype(np.float64, copy=True)
+    distances[incompatible] = np.inf
+    np.fill_diagonal(distances, np.inf)
+
+    active = np.ones(m, dtype=bool)
+    groups = {i: [members[i]] for i in range(m)}
+
+    while True:
+        active_idx = np.flatnonzero(active)
+        if active_idx.size < 2:
+            break
+        sub = distances[np.ix_(active_idx, active_idx)]
+        flat = int(np.argmin(sub))
+        min_dist = float(sub.flat[flat])
+        if not np.isfinite(min_dist) or min_dist > cluster_radius:
+            break
+        local_i, local_j = divmod(flat, active_idx.size)
+        i = int(active_idx[local_i])
+        j = int(active_idx[local_j])
+        if i == j:
+            break
+        distances[i, :] = np.maximum(distances[i, :], distances[j, :])
+        distances[:, i] = distances[i, :]
+        distances[i, i] = np.inf
+        distances[j, :] = np.inf
+        distances[:, j] = np.inf
+        active[j] = False
+        groups[i].extend(groups[j])
+        del groups[j]
+
+    return [groups[i] for i in np.flatnonzero(active)]
+
+
 def cluster_contacts(
     contacts,
     types,
@@ -33,20 +100,23 @@ def cluster_contacts(
 
     for i in range(n):
         for j in range(i + 1, n):
-            if np.linalg.norm(contacts[i].point - contacts[j].point) > cluster_radius:
-                continue
-            if abs(heights[i] - heights[j]) > height_band:
-                continue
-            if float(np.dot(contacts[i].normal, contacts[j].normal)) < _SAME_EQUILIBRIUM_MIN_NORMAL_DOT:
-                continue
-            union(i, j)
+            if _pairwise_compatible(contacts, heights, i, j, cluster_radius, height_band):
+                union(i, j)
 
-    groups = {}
+    components = {}
     for i in range(n):
-        groups.setdefault(find(i), []).append(i)
+        components.setdefault(find(i), []).append(i)
+
+    groups = []
+    for members in components.values():
+        groups.extend(
+            _complete_linkage_groups(
+                members, contacts, heights, cluster_radius, height_band
+            )
+        )
 
     clusters = []
-    for members in groups.values():
+    for members in groups:
         pts = np.stack([contacts[i].point for i in members], axis=0)
         centroid = pts.mean(axis=0)
         rep_local = int(np.argmin(np.linalg.norm(pts - centroid, axis=1)))

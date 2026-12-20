@@ -21,22 +21,41 @@ def _unit(v):
     return v / n
 
 
+def _point_segment_distance(p, a, b):
+    ab = b - a
+    length2 = np.dot(ab, ab)
+    if length2 == 0.0:
+        return np.linalg.norm(p - a)
+    t = min(max(np.dot(p - a, ab) / length2, 0.0), 1.0)
+    return np.linalg.norm(p - (a + t * ab))
+
+
+def _inward_edge_distance(p, a, b, normal):
+    edge = b - a
+    length = np.linalg.norm(edge)
+    if length == 0.0:
+        return -np.inf
+    return float(np.dot(np.cross(edge, p - a), normal) / length)
+
+
 def _point_in_triangle(p, a, b, c, tol):
-    v0 = c - a
-    v1 = b - a
-    v2 = p - a
-    dot00 = np.dot(v0, v0)
-    dot01 = np.dot(v0, v1)
-    dot02 = np.dot(v0, v2)
-    dot11 = np.dot(v1, v1)
-    dot12 = np.dot(v1, v2)
-    denom = dot00 * dot11 - dot01 * dot01
-    if abs(denom) < 1e-18:
+    normal = np.cross(b - a, c - a)
+    area2 = np.linalg.norm(normal)
+    if area2 < 1e-18:
         return False, False
-    u = (dot11 * dot02 - dot01 * dot12) / denom
-    v = (dot00 * dot12 - dot01 * dot02) / denom
-    inside = (u >= -tol) and (v >= -tol) and (u + v <= 1 + tol)
-    degenerate = inside and (abs(u) <= tol or abs(v) <= tol or abs(u + v - 1) <= tol)
+    n = normal / area2
+    on_inward_side = (
+        _inward_edge_distance(p, a, b, n) >= 0.0
+        and _inward_edge_distance(p, b, c, n) >= 0.0
+        and _inward_edge_distance(p, c, a, n) >= 0.0
+    )
+    dist_to_edge = min(
+        _point_segment_distance(p, a, b),
+        _point_segment_distance(p, b, c),
+        _point_segment_distance(p, c, a),
+    )
+    inside = on_inward_side or dist_to_edge <= tol
+    degenerate = inside and dist_to_edge <= tol
     return inside, degenerate
 
 
@@ -62,13 +81,43 @@ def _coplanar(n0, n1, p0, p1, tol):
     return abs(np.dot(p1 - p0, n0)) <= tol
 
 
-def _point_segment_distance(p, a, b):
-    ab = b - a
-    length2 = np.dot(ab, ab)
-    if length2 == 0.0:
-        return np.linalg.norm(p - a)
-    t = min(max(np.dot(p - a, ab) / length2, 0.0), 1.0)
-    return np.linalg.norm(p - (a + t * ab))
+def _nnls(A, b):
+    """Lawson-Hanson NNLS: minimize ||A x - b|| with x >= 0."""
+    A = np.asarray(A, dtype=np.float64)
+    b = np.asarray(b, dtype=np.float64)
+    _m, n = A.shape
+    x = np.zeros(n, dtype=np.float64)
+    passive = np.zeros(n, dtype=bool)
+    w = A.T @ b
+    for _ in range(max(3 * n, 1)):
+        if np.all(passive) or np.max(w[~passive]) <= 0.0:
+            break
+        candidates = np.flatnonzero(~passive)
+        passive[candidates[np.argmax(w[candidates])]] = True
+        for _inner in range(n + 2):
+            idx = np.flatnonzero(passive)
+            z = np.zeros(n, dtype=np.float64)
+            if idx.size:
+                sol, *_ = np.linalg.lstsq(A[:, idx], b, rcond=None)
+                z[idx] = sol
+            if idx.size and np.all(z[idx] > 0.0):
+                x = z
+                break
+            blocking = idx[z[idx] <= 0.0]
+            alpha = 1.0
+            for j in blocking:
+                denom = x[j] - z[j]
+                if denom > 0.0:
+                    alpha = min(alpha, float(x[j] / denom))
+            x = x + alpha * (z - x)
+            zeros = passive & (x <= 0.0)
+            x[zeros] = 0.0
+            passive[zeros] = False
+            if not np.any(passive):
+                break
+        w = A.T @ (b - A @ x)
+    residual = float(np.linalg.norm(A @ x - b))
+    return x, residual
 
 
 def _coplanar_face_groups(welded, normals, contact_tol):
@@ -178,14 +227,11 @@ def find_contacts(welded, com, contact_tol: float):
             continue
         d = _unit(direction)
         ns = np.stack([normals[fi] for fi in incident], axis=0)
-        gram = ns @ ns.T
-        rhs = ns @ d
         try:
-            lambdas = np.linalg.lstsq(gram, rhs, rcond=None)[0]
+            _lambdas, residual = _nnls(ns.T, d)
         except np.linalg.LinAlgError:
             continue
-        residual = np.linalg.norm(ns.T @ lambdas - d)
-        if residual <= 10 * contact_tol and np.all(lambdas >= -contact_tol):
-            contacts.append(Contact("vertex", vi, point.copy(), d, False))
+        if residual <= 10 * contact_tol:
+            contacts.append(Contact("vertex", vi, point.copy(), d, True))
 
     return contacts

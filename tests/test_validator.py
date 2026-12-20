@@ -60,6 +60,7 @@ def test_unit_sphere_mesh_fails_validation(tmp_path):
     n_stable = sum(c["type"] == "stable" for c in clustered)
     n_unstable = sum(c["type"] == "unstable" for c in clustered)
     assert not (n_stable == 1 and n_unstable == 1)
+    assert any(cluster["mixed"] for cluster in clustered)
 
 
 def test_missing_file_fails_without_crash():

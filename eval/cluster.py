@@ -1,9 +1,23 @@
 import numpy as np
 from eval.classify import com_height, _contact_vertices
 
-# Cube faces meet at 90° and cube edges at 60° (normal dot 0.5). Keep a margin
-# above that so float noise cannot merge distinct cube-edge equilibria.
-_SAME_EQUILIBRIUM_MIN_NORMAL_DOT = 0.6
+# Cube faces meet at 90° and cube edges at 60° (normal dot 0.5). Cube face-edge
+# contacts have normal dot ~0.707 and cube/pyramid edge-vertex contacts ~0.816.
+# Nearby contacts of one rest orientation on a 16x32 sphere have normal dot > 0.91.
+_SAME_EQUILIBRIUM_MIN_NORMAL_DOT = 0.85
+
+_NEIGHBOR_OFFSETS = tuple(
+    (dx, dy, dz)
+    for dx in (-1, 0, 1)
+    for dy in (-1, 0, 1)
+    for dz in (-1, 0, 1)
+)
+
+
+def _mesh_height_band(cluster_radius: float, height_tol: float) -> float:
+    # COM height among contacts of one smooth-body equilibrium varies on the
+    # mesh scale. height_tol and contact_tol are far tighter than that.
+    return float(max(height_tol, cluster_radius))
 
 
 def _pairwise_compatible(contacts, heights, i, j, cluster_radius, height_band) -> bool:
@@ -16,61 +30,65 @@ def _pairwise_compatible(contacts, heights, i, j, cluster_radius, height_band) -
     return True
 
 
-def _complete_linkage_groups(members, contacts, heights, cluster_radius, height_band):
-    """Cluster one compatibility component so every pair stays locally compatible.
+def _spatial_neighbors(points, cluster_radius: float):
+    n = len(points)
+    neighbors = [[] for _ in range(n)]
+    if n == 0:
+        return neighbors
+    cell = float(cluster_radius) if cluster_radius > 0.0 else 1.0
+    keys = np.floor(points / cell).astype(np.int64)
+    buckets = {}
+    for i, key in enumerate(keys):
+        buckets.setdefault((int(key[0]), int(key[1]), int(key[2])), []).append(i)
+    for i, key in enumerate(keys):
+        origin = (int(key[0]), int(key[1]), int(key[2]))
+        for dx, dy, dz in _NEIGHBOR_OFFSETS:
+            for j in buckets.get((origin[0] + dx, origin[1] + dy, origin[2] + dz), ()):
+                if j <= i:
+                    continue
+                if float(np.linalg.norm(points[i] - points[j])) <= cluster_radius:
+                    neighbors[i].append(j)
+                    neighbors[j].append(i)
+    return neighbors
 
-    Single-linkage union-find can chain around a closed mesh. Complete linkage
-    merges two groups only when every cross pair is within cluster_radius and
-    still passes the height and normal gates, so a cluster cannot assemble a
-    global shell.
+
+def _local_complete_linkage_groups(contacts, heights, cluster_radius, height_band):
+    """Cluster nearby compatible contacts without chaining around a closed body.
+
+    Each cluster is grown from a seed and a candidate joins only when it stays
+    within cluster_radius of every current member and still passes the height
+    and normal gates. Spatial hashing keeps neighbor search local.
     """
-    m = len(members)
-    if m <= 1:
-        return [list(members)]
-
-    points = np.stack([contacts[i].point for i in members], axis=0)
-    normals = np.stack([contacts[i].normal for i in members], axis=0)
-    local_heights = np.asarray([heights[i] for i in members], dtype=np.float64)
-    delta = points[:, None, :] - points[None, :, :]
-    distances = np.linalg.norm(delta, axis=2)
-    height_diff = np.abs(local_heights[:, None] - local_heights[None, :])
-    normal_dots = normals @ normals.T
-    incompatible = (
-        (distances > cluster_radius)
-        | (height_diff > height_band)
-        | (normal_dots < _SAME_EQUILIBRIUM_MIN_NORMAL_DOT)
-    )
-    distances = distances.astype(np.float64, copy=True)
-    distances[incompatible] = np.inf
-    np.fill_diagonal(distances, np.inf)
-
-    active = np.ones(m, dtype=bool)
-    groups = {i: [members[i]] for i in range(m)}
-
-    while True:
-        active_idx = np.flatnonzero(active)
-        if active_idx.size < 2:
-            break
-        sub = distances[np.ix_(active_idx, active_idx)]
-        flat = int(np.argmin(sub))
-        min_dist = float(sub.flat[flat])
-        if not np.isfinite(min_dist) or min_dist > cluster_radius:
-            break
-        local_i, local_j = divmod(flat, active_idx.size)
-        i = int(active_idx[local_i])
-        j = int(active_idx[local_j])
-        if i == j:
-            break
-        distances[i, :] = np.maximum(distances[i, :], distances[j, :])
-        distances[:, i] = distances[i, :]
-        distances[i, i] = np.inf
-        distances[j, :] = np.inf
-        distances[:, j] = np.inf
-        active[j] = False
-        groups[i].extend(groups[j])
-        del groups[j]
-
-    return [groups[i] for i in np.flatnonzero(active)]
+    n = len(contacts)
+    if n == 0:
+        return []
+    points = np.stack([contact.point for contact in contacts], axis=0)
+    neighbors = _spatial_neighbors(points, cluster_radius)
+    assigned = np.zeros(n, dtype=bool)
+    groups = []
+    for seed in range(n):
+        if assigned[seed]:
+            continue
+        members = [seed]
+        assigned[seed] = True
+        candidates = [
+            j for j in neighbors[seed]
+            if (not assigned[j]) and _pairwise_compatible(
+                contacts, heights, seed, j, cluster_radius, height_band
+            )
+        ]
+        candidates.sort(key=lambda j: float(np.linalg.norm(points[j] - points[seed])))
+        for j in candidates:
+            if assigned[j]:
+                continue
+            if all(
+                _pairwise_compatible(contacts, heights, j, member, cluster_radius, height_band)
+                for member in members
+            ):
+                members.append(j)
+                assigned[j] = True
+        groups.append(members)
+    return groups
 
 
 def cluster_contacts(
@@ -82,38 +100,11 @@ def cluster_contacts(
     height_tol: float,
     contact_tol: float | None = None,
 ):
-    n = len(contacts)
-    parent = list(range(n))
-    height_band = float(height_tol if contact_tol is None else max(height_tol, contact_tol))
+    height_band = _mesh_height_band(cluster_radius, height_tol)
     heights = [com_height(contact, com) for contact in contacts]
-
-    def find(i):
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-
-    def union(i, j):
-        ri, rj = find(i), find(j)
-        if ri != rj:
-            parent[rj] = ri
-
-    for i in range(n):
-        for j in range(i + 1, n):
-            if _pairwise_compatible(contacts, heights, i, j, cluster_radius, height_band):
-                union(i, j)
-
-    components = {}
-    for i in range(n):
-        components.setdefault(find(i), []).append(i)
-
-    groups = []
-    for members in components.values():
-        groups.extend(
-            _complete_linkage_groups(
-                members, contacts, heights, cluster_radius, height_band
-            )
-        )
+    groups = _local_complete_linkage_groups(
+        contacts, heights, cluster_radius, height_band
+    )
 
     clusters = []
     for members in groups:

@@ -2,14 +2,34 @@ from dataclasses import replace
 
 import numpy as np
 
-from bodies.mesh_radial import write_stl
+from bodies.mesh_radial import mesh_radial, write_stl
 from eval.classify import classify_contacts
 from eval.cluster import cluster_contacts, median_edge_length
 from eval.contacts import Contact, find_contacts
 from eval.geometry import mass_properties
 from eval.mesh_io import load_triangles
+from eval.tolerances import scaled_tolerances
 from eval.topology import weld_mesh
 from tests.helpers import write_cube
+
+
+def _unit_sphere(theta, phi):
+    return np.ones_like(theta, dtype=np.float64)
+
+
+def _sphere_contacts(tmp_path, n_polar=16, n_azimuth=32):
+    vertices, faces = mesh_radial(_unit_sphere, n_polar=n_polar, n_azimuth=n_azimuth)
+    path = tmp_path / f"sphere_{n_polar}x{n_azimuth}.stl"
+    write_stl(str(path), vertices, faces)
+    triangles = load_triangles(str(path))
+    _volume, com = mass_properties(triangles)
+    prelim = scaled_tolerances(triangles.reshape(-1, 3))
+    welded = weld_mesh(triangles, prelim["weld"])
+    scaled = scaled_tolerances(welded.vertices)
+    contacts = find_contacts(welded, com, scaled["contact"])
+    types = classify_contacts(contacts, welded, com, scaled["height"])
+    radius = 2.0 * median_edge_length(welded)
+    return contacts, types, welded, com, scaled, radius
 
 
 def test_cube_faces_stable_vertices_unstable(tmp_path):
@@ -78,6 +98,56 @@ def test_nearby_same_equilibrium_contacts_may_form_mixed_cluster(tmp_path):
     assert len(clusters) == 1
     assert clusters[0]["mixed"] is True
     assert clusters[0]["member_count"] == 3
+
+
+def test_sphere_mesh_nearby_mixed_contacts_form_one_cluster(tmp_path):
+    contacts, types, welded, com, scaled, radius = _sphere_contacts(tmp_path)
+    clusters = cluster_contacts(
+        contacts,
+        types,
+        welded,
+        cluster_radius=radius,
+        com=com,
+        height_tol=scaled["height"],
+        contact_tol=scaled["contact"],
+    )
+    mixed = [cluster for cluster in clusters if cluster["mixed"]]
+    assert mixed
+    nearby_mixed = False
+    for cluster in mixed:
+        members = cluster["member_indices"]
+        kinds = {contacts[i].kind for i in members}
+        if len(kinds) < 2:
+            continue
+        representative = np.asarray(cluster["representative"], dtype=np.float64)
+        if all(
+            np.linalg.norm(contacts[i].point - representative) <= radius + 1e-12
+            for i in members
+        ):
+            nearby_mixed = True
+            break
+    assert nearby_mixed
+
+
+def test_sphere_mesh_clusters_stay_local(tmp_path):
+    contacts, types, welded, com, scaled, radius = _sphere_contacts(tmp_path)
+    clusters = cluster_contacts(
+        contacts,
+        types,
+        welded,
+        cluster_radius=radius,
+        com=com,
+        height_tol=scaled["height"],
+        contact_tol=scaled["contact"],
+    )
+    for cluster in clusters:
+        members = cluster["member_indices"]
+        representative = np.asarray(cluster["representative"], dtype=np.float64)
+        for i in members:
+            assert np.linalg.norm(contacts[i].point - representative) <= radius + 1e-12
+        for a, i in enumerate(members):
+            for j in members[a + 1 :]:
+                assert np.linalg.norm(contacts[i].point - contacts[j].point) <= 2.0 * radius + 1e-12
 
 
 def _write_hexagonal_prism(path, radius=1.0, height=1.0):

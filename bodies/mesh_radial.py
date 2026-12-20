@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import numpy as np
-from stl import mesh
 
 
 def mesh_radial(radius_fn, n_polar: int, n_azimuth: int):
@@ -54,7 +53,30 @@ def mesh_radial(radius_fn, n_polar: int, n_azimuth: int):
 
 
 def write_stl(path: str, vertices: np.ndarray, faces: np.ndarray) -> None:
-    data = np.zeros(faces.shape[0], dtype=mesh.Mesh.dtype)
-    for i, face in enumerate(faces):
-        data["vectors"][i] = vertices[face]
-    mesh.Mesh(data, remove_empty_areas=False).save(path)
+    # ASCII STL can carry float64 text; numpy-stl Mesh.dtype stores float32
+    # and its ASCII writer formats vertices with {:f} (6 decimal places).
+    vertices = np.asarray(vertices, dtype=np.float64)
+    faces = np.asarray(faces)
+    with open(path, "w", encoding="ascii", newline="\n") as handle:
+        handle.write("solid mesh\n")
+        for face in faces:
+            tri = vertices[np.asarray(face, dtype=np.int32)]
+            normal = np.cross(tri[1] - tri[0], tri[2] - tri[0])
+            length = float(np.linalg.norm(normal))
+            if length > 0.0:
+                normal = normal / length
+            handle.write(
+                "facet normal {:.17g} {:.17g} {:.17g}\n".format(
+                    float(normal[0]), float(normal[1]), float(normal[2])
+                )
+            )
+            handle.write("  outer loop\n")
+            for vertex in tri:
+                handle.write(
+                    "    vertex {:.17g} {:.17g} {:.17g}\n".format(
+                        float(vertex[0]), float(vertex[1]), float(vertex[2])
+                    )
+                )
+            handle.write("  endloop\n")
+            handle.write("endfacet\n")
+        handle.write("endsolid mesh\n")

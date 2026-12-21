@@ -3,6 +3,18 @@ from __future__ import annotations
 import numpy as np
 
 
+def _omitted_on_inward_side(vertices, i0, i1, i2, omitted) -> bool:
+    p0 = vertices[i0]
+    normal = np.cross(vertices[i1] - p0, vertices[i2] - p0)
+    return float(np.dot(normal, vertices[omitted] - p0)) <= 0.0
+
+
+def _quad_split_is_locally_convex(vertices, tri0, omit0, tri1, omit1) -> bool:
+    return _omitted_on_inward_side(vertices, *tri0, omit0) and _omitted_on_inward_side(
+        vertices, *tri1, omit1
+    )
+
+
 def mesh_radial(radius_fn, n_polar: int, n_azimuth: int):
     if n_polar < 3 or n_azimuth < 3:
         raise ValueError("n_polar and n_azimuth must be at least 3")
@@ -41,8 +53,21 @@ def mesh_radial(radius_fn, n_polar: int, n_azimuth: int):
             b = base0 + (j + 1) % n_azimuth
             c = base1 + j
             d = base1 + (j + 1) % n_azimuth
-            faces.append([a, b, d])
-            faces.append([a, d, c])
+            # Current diagonal a-d: [a, b, d] omits c, [a, d, c] omits b.
+            # Other diagonal b-c: [a, b, c] omits d, [b, d, c] omits a.
+            # Both windings stay outward, matching the pole fans.
+            current_ok = _quad_split_is_locally_convex(
+                vertices, (a, b, d), c, (a, d, c), b
+            )
+            other_ok = _quad_split_is_locally_convex(
+                vertices, (a, b, c), d, (b, d, c), a
+            )
+            if current_ok or not other_ok:
+                faces.append([a, b, d])
+                faces.append([a, d, c])
+            else:
+                faces.append([a, b, c])
+                faces.append([b, d, c])
     last = 1 + (n_rings - 1) * n_azimuth
     for j in range(n_azimuth):
         a = last + j

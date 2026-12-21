@@ -2,6 +2,9 @@ from collections import Counter
 
 import numpy as np
 from bodies.mesh_radial import mesh_radial, write_stl
+from bodies.varkonyi_domokos import radius
+from eval.geometry import is_convex, is_watertight_manifold
+from eval.topology import weld_mesh
 
 
 def unit_sphere(theta, phi):
@@ -62,3 +65,15 @@ def test_sphere_mesh_is_closed_and_unit_radius(tmp_path):
     assert welded_faces.shape[0] == faces.shape[0]
     reloaded_radii = np.linalg.norm(welded_vertices, axis=1)
     assert np.allclose(reloaded_radii, 1.0, atol=1e-12)
+
+
+def test_varkonyi_domokos_mesh_is_watertight_and_convex():
+    def radius_fn(theta, phi):
+        return radius(theta, phi, c=0.275, d=5e-5)
+
+    vertices, faces = mesh_radial(radius_fn, n_polar=16, n_azimuth=32)
+    assert vertices.dtype == np.float64
+    assert faces.dtype == np.int32
+    welded = weld_mesh(vertices[faces], 1e-9 * 4.0)
+    assert is_watertight_manifold(welded)
+    assert is_convex(welded, 1e-8 * 4.0)

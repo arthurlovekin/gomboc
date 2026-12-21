@@ -1,3 +1,4 @@
+import bodies.calibrate as calibrate
 from bodies.calibrate import calibrate_parameters, mesh_com
 
 
@@ -13,3 +14,12 @@ def test_calibrate_returns_history():
     assert "history" in result
     assert len(result["history"]) >= 1
     assert "c" in result and "d" in result
+
+
+def test_calibrate_tries_d_1e_6_before_failing(monkeypatch):
+    monkeypatch.setattr(calibrate, "_mesh_convex", lambda *args, **kwargs: False)
+    result = calibrate.calibrate_parameters(n_polar=8, n_azimuth=16)
+    tried_d = [item["d"] for item in result["history"]]
+    assert 1e-6 in tried_d
+    assert result["d"] == 1e-6
+    assert result.get("failed") is True

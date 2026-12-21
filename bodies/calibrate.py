@@ -86,7 +86,9 @@ def calibrate_parameters(n_polar=64, n_azimuth=128):
             last["reason"] = "symmetry failed"
         if np.linalg.norm(com) <= 1e-8 and convex:
             return last
-        d *= 0.5
+        if d <= 1e-6:
+            break
+        d = max(0.5 * d, 1e-6)
     last["failed"] = True
     last["reason"] = "COM centering or convexity did not converge down to d=1e-6"
     if last.get("symmetry_failed"):

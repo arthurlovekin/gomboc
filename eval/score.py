@@ -18,11 +18,8 @@ def vertex_area_weights(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
     faces = np.asarray(faces, dtype=np.int32)
     weights = np.zeros(vertices.shape[0], dtype=np.float64)
     areas = face_areas(vertices, faces)
-    for face, area in zip(faces, areas):
-        share = float(area) / 3.0
-        weights[int(face[0])] += share
-        weights[int(face[1])] += share
-        weights[int(face[2])] += share
+    share = areas / 3.0
+    np.add.at(weights, faces.reshape(-1), np.repeat(share, 3))
     return weights
 
 
@@ -87,6 +84,45 @@ def outward_face_normals(vertices: np.ndarray, faces: np.ndarray, com: np.ndarra
     return normals.astype(np.float64)
 
 
+def _convexity_roundoff(vertices: np.ndarray) -> float:
+    scale = 1.0
+    if vertices.size:
+        scale = max(
+            scale,
+            float(np.max(np.abs(vertices))),
+            bounding_box_diagonal(vertices),
+        )
+    return 256.0 * float(np.finfo(np.float64).eps) * scale * scale
+
+
+def _approx_face_maxima(
+    vertices: np.ndarray,
+    faces: np.ndarray,
+    normals: np.ndarray,
+    chunk: int = 256,
+) -> np.ndarray:
+    maxima = np.empty(faces.shape[0], dtype=np.float64)
+    for start in range(0, faces.shape[0], chunk):
+        stop = min(start + chunk, faces.shape[0])
+        face_normals = normals[start:stop]
+        origins = vertices[faces[start:stop, 0]]
+        dots = vertices @ face_normals.T
+        offsets = np.sum(origins * face_normals, axis=1)
+        maxima[start:stop] = np.max(dots, axis=0) - offsets
+    return maxima
+
+
+def _exact_face_max_out(
+    vertices: np.ndarray,
+    faces: np.ndarray,
+    normals: np.ndarray,
+    face_index: int,
+) -> float:
+    origin = vertices[int(faces[face_index, 0])]
+    signed = (vertices - origin) @ normals[face_index]
+    return float(np.max(signed))
+
+
 def convexity_violation(
     vertices: np.ndarray,
     faces: np.ndarray,
@@ -99,11 +135,16 @@ def convexity_violation(
     vertices = np.asarray(vertices, dtype=np.float64)
     faces = np.asarray(faces, dtype=np.int32)
     normals = outward_face_normals(vertices, faces, com)
+    eps = _convexity_roundoff(vertices)
+    approx = _approx_face_maxima(vertices, faces, normals)
+    approx_max = float(np.max(approx)) if approx.size else 0.0
+    if approx_max + eps <= float(contact_tol):
+        return 0.0
     max_out = 0.0
-    for i, face in enumerate(faces):
-        origin = vertices[int(face[0])]
-        signed = (vertices - origin) @ normals[i]
-        local = float(np.max(signed))
+    for face_index in np.argsort(-approx):
+        if float(approx[int(face_index)]) + eps < max_out:
+            break
+        local = _exact_face_max_out(vertices, faces, normals, int(face_index))
         if local > max_out:
             max_out = local
     if max_out <= float(contact_tol):
@@ -148,7 +189,7 @@ def _equilibria_degenerate(report: dict) -> bool:
     return False
 
 
-def hard_fail_reasons(report, vertices, faces, violation: float) -> list[str]:
+def hard_fail_reasons(report, vertices, faces, violation: float, radius_stats_ok=None) -> list[str]:
     reasons = []
     vertices = np.asarray(vertices, dtype=np.float64)
     faces = np.asarray(faces, dtype=np.int32)
@@ -187,9 +228,12 @@ def hard_fail_reasons(report, vertices, faces, violation: float) -> list[str]:
     resolution = report.get("resolution")
     if not isinstance(resolution, dict) or resolution.get("stable") is not True:
         reasons.append("resolution")
-    try:
-        radius_statistics(vertices, faces, com)
-    except Exception:
+    if radius_stats_ok is None:
+        try:
+            radius_statistics(vertices, faces, com)
+        except Exception:
+            reasons.append("radius statistics")
+    elif not radius_stats_ok:
         reasons.append("radius statistics")
     return reasons
 
@@ -223,6 +267,53 @@ def residual_components(report: dict, violation: float) -> dict:
     }
 
 
+def _build_kdtree(vertices: np.ndarray, indices: np.ndarray, depth: int = 0, leaf: int = 16):
+    if indices.shape[0] <= leaf:
+        return ("leaf", np.asarray(indices, dtype=np.int32))
+    axis = depth % 3
+    order = np.argsort(vertices[indices, axis], kind="mergesort")
+    ordered = np.asarray(indices, dtype=np.int32)[order]
+    mid = ordered.shape[0] // 2
+    split = float(vertices[int(ordered[mid]), axis])
+    return (
+        "node",
+        axis,
+        split,
+        _build_kdtree(vertices, ordered[:mid], depth + 1, leaf),
+        _build_kdtree(vertices, ordered[mid:], depth + 1, leaf),
+    )
+
+
+def _nearest_kdtree(vertices: np.ndarray, point: np.ndarray, node, best: float) -> float:
+    kind = node[0]
+    if kind == "leaf":
+        dist = float(np.min(np.linalg.norm(vertices[node[1]] - point, axis=1)))
+        return dist if dist < best else best
+    axis = node[1]
+    diff = float(point[axis]) - node[2]
+    first, second = (node[3], node[4]) if diff <= 0.0 else (node[4], node[3])
+    best = _nearest_kdtree(vertices, point, first, best)
+    if abs(diff) <= best:
+        best = _nearest_kdtree(vertices, point, second, best)
+    return best
+
+
+def _reflection_mismatch(
+    vertices: np.ndarray,
+    reflected: np.ndarray,
+    tree,
+    abort_above: float | None,
+) -> float | None:
+    mismatch = 0.0
+    for point in reflected:
+        dist = _nearest_kdtree(vertices, point, tree, np.inf)
+        if dist > mismatch:
+            mismatch = dist
+        if abort_above is not None and mismatch > abort_above:
+            return None
+    return mismatch
+
+
 def mirror_symmetry(vertices: np.ndarray, com: np.ndarray) -> dict:
     vertices = np.asarray(vertices, dtype=np.float64)
     com = np.asarray(com, dtype=np.float64).reshape(3)
@@ -239,6 +330,7 @@ def mirror_symmetry(vertices: np.ndarray, com: np.ndarray) -> dict:
     for i in range(3):
         candidates.append(np.asarray(evecs[:, i], dtype=np.float64))
 
+    tree = _build_kdtree(vertices, np.arange(vertices.shape[0], dtype=np.int32))
     best_mismatch = None
     best_normal = None
     for raw in candidates:
@@ -248,14 +340,14 @@ def mirror_symmetry(vertices: np.ndarray, com: np.ndarray) -> dict:
         normal = raw / norm
         offsets = centered @ normal
         reflected = vertices - 2.0 * offsets[:, None] * normal[None, :]
-        mismatch = 0.0
-        for point in reflected:
-            dist = float(np.min(np.linalg.norm(vertices - point, axis=1)))
-            if dist > mismatch:
-                mismatch = dist
+        mismatch = _reflection_mismatch(vertices, reflected, tree, best_mismatch)
+        if mismatch is None:
+            continue
         if best_mismatch is None or mismatch < best_mismatch:
             best_mismatch = mismatch
             best_normal = normal
+        if best_mismatch == 0.0:
+            break
 
     detected = best_mismatch is not None and best_mismatch <= tol
     return {
@@ -283,6 +375,7 @@ def score_body(report: dict, vertices, faces) -> dict:
     volume = report.get("volume")
     body_size = None
     stats = None
+    radius_stats_ok = None
     violation = 1e9
     mirror = {
         "detected": False,
@@ -306,10 +399,12 @@ def score_body(report: dict, vertices, faces) -> dict:
             )
             try:
                 stats = radius_statistics(vertices, faces, com_arr)
+                radius_stats_ok = True
             except Exception:
                 stats = None
+                radius_stats_ok = False
 
-    reasons = hard_fail_reasons(report, vertices, faces, violation)
+    reasons = hard_fail_reasons(report, vertices, faces, violation, radius_stats_ok)
     residual = residual_components(report, violation)
     clusters = report.get("clustered_equilibria") or []
     if clusters:

@@ -42,12 +42,39 @@ def is_watertight_manifold(welded) -> bool:
     return all(c == 2 for c in counts.values())
 
 
-def is_convex(welded, contact_tol: float) -> bool:
+def _all_pairs_convex(welded, contact_tol: float) -> bool:
     normals = face_normals(welded)
-    v = welded.vertices
+    vertices = welded.vertices
     for i, face in enumerate(welded.faces):
-        origin = v[face[0]]
-        signed = (v - origin) @ normals[i]
+        origin = vertices[face[0]]
+        signed = (vertices - origin) @ normals[i]
         if np.any(signed > contact_tol):
             return False
     return True
+
+
+def is_convex(welded, contact_tol: float) -> bool:
+    """Return True iff every vertex lies in every face half-space within contact_tol.
+
+    On a closed 2-manifold this is equivalent to checking, at every edge, that
+    the opposite vertex of each adjacent triangle stays on the inward side of
+    the other face plane. Open meshes keep the all-vertex scan.
+    """
+    if welded.faces.shape[0] == 0:
+        return True
+    if welded.edge_faces.shape[0] == 0 or np.any(welded.edge_faces < 0):
+        return _all_pairs_convex(welded, contact_tol)
+
+    normals = face_normals(welded)
+    vertices = welded.vertices
+    faces = welded.faces
+    edges = welded.edges
+    f0 = welded.edge_faces[:, 0]
+    f1 = welded.edge_faces[:, 1]
+    ia = edges[:, 0]
+    ib = edges[:, 1]
+    opp0 = faces[f0].sum(axis=1, dtype=np.int64) - ia - ib
+    opp1 = faces[f1].sum(axis=1, dtype=np.int64) - ia - ib
+    signed1 = np.einsum("ij,ij->i", vertices[opp1] - vertices[faces[f0, 0]], normals[f0])
+    signed0 = np.einsum("ij,ij->i", vertices[opp0] - vertices[faces[f1, 0]], normals[f1])
+    return not (np.any(signed1 > contact_tol) or np.any(signed0 > contact_tol))

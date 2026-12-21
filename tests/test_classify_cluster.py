@@ -253,6 +253,33 @@ def test_sphere_classification_matches_bruteforce_and_is_local(tmp_path):
     assert elapsed < 2.0
 
 
+def test_clustering_does_not_scale_quadratically_when_grid_doubles(tmp_path):
+    import time
+
+    times = []
+    counts = []
+    for n_polar, n_azimuth in ((16, 32), (32, 64)):
+        contacts, types, welded, com, scaled, radius = _sphere_contacts(
+            tmp_path, n_polar=n_polar, n_azimuth=n_azimuth
+        )
+        started = time.perf_counter()
+        clusters = cluster_contacts(
+            contacts,
+            types,
+            welded,
+            cluster_radius=radius,
+            com=com,
+            height_tol=scaled["height"],
+            contact_tol=scaled["contact"],
+        )
+        times.append(time.perf_counter() - started)
+        counts.append(len(clusters))
+        assert clusters
+    ratio = times[1] / max(times[0], 1e-6)
+    assert ratio < 8.0, f"clustering grew by {ratio:.2f}x when the grid doubled"
+    assert counts[1] >= counts[0]
+
+
 def test_hexagonal_prism_recovers_polygon_vertices_from_face_indices(tmp_path):
     welded, com, contacts = _hex_prism_contacts(tmp_path)
     without_vertex_indices = [

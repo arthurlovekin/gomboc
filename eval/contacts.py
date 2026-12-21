@@ -137,17 +137,35 @@ def _coplanar_face_groups(welded, normals, contact_tol):
     return groups
 
 
-def _near_group_boundary(proj, welded, members, contact_tol):
-    member_set = set(members)
+def _face_edge_map(welded):
+    face_edges = [[] for _ in range(welded.faces.shape[0])]
     for ei, (f0, f1) in enumerate(welded.edge_faces):
-        in0 = int(f0) in member_set
-        in1 = int(f1) in member_set
-        if in0 == in1:
-            continue
-        ia, ib = welded.edges[ei]
-        dist = _point_segment_distance(proj, welded.vertices[ia], welded.vertices[ib])
-        if dist <= contact_tol:
-            return True
+        if int(f0) >= 0:
+            face_edges[int(f0)].append(ei)
+        if int(f1) >= 0:
+            face_edges[int(f1)].append(ei)
+    return face_edges
+
+
+def _near_group_boundary(proj, welded, members, contact_tol, face_edges=None):
+    member_set = set(int(m) for m in members)
+    if face_edges is None:
+        face_edges = _face_edge_map(welded)
+    seen = set()
+    for fi in members:
+        for ei in face_edges[int(fi)]:
+            if ei in seen:
+                continue
+            seen.add(ei)
+            f0, f1 = welded.edge_faces[ei]
+            in0 = int(f0) in member_set
+            in1 = int(f1) in member_set
+            if in0 == in1:
+                continue
+            ia, ib = welded.edges[ei]
+            dist = _point_segment_distance(proj, welded.vertices[ia], welded.vertices[ib])
+            if dist <= contact_tol:
+                return True
     return False
 
 
@@ -155,6 +173,7 @@ def find_contacts(welded, com, contact_tol: float):
     normals = face_normals(welded)
     verts = welded.vertices
     contacts = []
+    face_edges = _face_edge_map(welded)
 
     for members in _coplanar_face_groups(welded, normals, contact_tol).values():
         i = min(members)
@@ -173,7 +192,9 @@ def find_contacts(welded, com, contact_tol: float):
                 inside = True
                 triangle_degenerate = triangle_degenerate or degenerate
         if inside:
-            degenerate = _near_group_boundary(proj, welded, members, contact_tol)
+            degenerate = _near_group_boundary(
+                proj, welded, members, contact_tol, face_edges
+            )
             if len(members) == 1:
                 degenerate = triangle_degenerate
             face_indices = tuple(sorted(int(fi) for fi in members))

@@ -1,6 +1,6 @@
 import numpy as np
 
-from eval.contacts import _point_in_triangle, find_contacts
+from eval.contacts import _point_in_triangle, _point_segment_distance, find_contacts
 from eval.geometry import mass_properties
 from eval.mesh_io import load_triangles
 from eval.topology import weld_mesh
@@ -105,6 +105,82 @@ def test_cube_vertex_contacts_are_degenerate(tmp_path):
     vertex_contacts = [c for c in contacts if c.kind == "vertex"]
     assert len(vertex_contacts) == 8
     assert all(c.degenerate for c in vertex_contacts)
+
+
+def _brute_force_near_group_boundary(proj, welded, members, contact_tol):
+    member_set = set(members)
+    for ei, (f0, f1) in enumerate(welded.edge_faces):
+        in0 = int(f0) in member_set
+        in1 = int(f1) in member_set
+        if in0 == in1:
+            continue
+        ia, ib = welded.edges[ei]
+        dist = _point_segment_distance(proj, welded.vertices[ia], welded.vertices[ib])
+        if dist <= contact_tol:
+            return True
+    return False
+
+
+def test_face_contact_boundary_flags_match_full_edge_scan(tmp_path):
+    from bodies.mesh_radial import mesh_radial, write_stl
+    from eval.contacts import _coplanar_face_groups, _near_group_boundary
+    from eval.geometry import face_normals
+    from eval.tolerances import scaled_tolerances
+
+    def unit_sphere(theta, phi):
+        return np.ones_like(theta, dtype=np.float64)
+
+    vertices, faces = mesh_radial(unit_sphere, n_polar=16, n_azimuth=32)
+    path = tmp_path / "sphere.stl"
+    write_stl(str(path), vertices, faces)
+    triangles = load_triangles(str(path))
+    _volume, com = mass_properties(triangles)
+    prelim = scaled_tolerances(triangles.reshape(-1, 3))
+    welded = weld_mesh(triangles, prelim["weld"])
+    contact_tol = scaled_tolerances(welded.vertices)["contact"]
+    normals = face_normals(welded)
+    contacts = find_contacts(welded, com, contact_tol)
+    face_contacts = [c for c in contacts if c.kind == "face"]
+    assert face_contacts
+    groups = {
+        tuple(sorted(int(fi) for fi in members)): members
+        for members in _coplanar_face_groups(welded, normals, contact_tol).values()
+    }
+    for contact in face_contacts:
+        members = groups[contact.face_indices]
+        expected = _brute_force_near_group_boundary(
+            contact.point, welded, members, contact_tol
+        )
+        actual = _near_group_boundary(contact.point, welded, members, contact_tol)
+        assert actual == expected
+        if len(members) > 1:
+            assert bool(contact.degenerate) == expected
+
+
+def test_contact_finding_does_not_scale_quadratically_when_grid_doubles(tmp_path):
+    import time
+    from bodies.mesh_radial import mesh_radial, write_stl
+    from eval.tolerances import scaled_tolerances
+
+    def unit_sphere(theta, phi):
+        return np.ones_like(theta, dtype=np.float64)
+
+    times = []
+    for n_polar, n_azimuth in ((16, 32), (32, 64)):
+        vertices, faces = mesh_radial(unit_sphere, n_polar=n_polar, n_azimuth=n_azimuth)
+        path = tmp_path / f"sphere_{n_polar}x{n_azimuth}.stl"
+        write_stl(str(path), vertices, faces)
+        triangles = load_triangles(str(path))
+        _volume, com = mass_properties(triangles)
+        prelim = scaled_tolerances(triangles.reshape(-1, 3))
+        welded = weld_mesh(triangles, prelim["weld"])
+        contact_tol = scaled_tolerances(welded.vertices)["contact"]
+        started = time.perf_counter()
+        contacts = find_contacts(welded, com, contact_tol)
+        times.append(time.perf_counter() - started)
+        assert contacts
+    ratio = times[1] / max(times[0], 1e-6)
+    assert ratio < 8.0, f"contact finding grew by {ratio:.2f}x when the grid doubled"
 
 
 def test_cube_keeps_six_twelve_eight_and_all_vertices(tmp_path):

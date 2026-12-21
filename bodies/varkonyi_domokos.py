@@ -22,8 +22,13 @@ def delta_r(theta, phi, c):
         fm = f_map(-phi_b[mid], c)
         f1 = np.sin(fp)
         f2 = -np.sin(fm)
-        tan2 = np.tan(theta_b[mid]) ** 2
-        a = 1.0 / (1.0 + tan2 * (np.cos(fp) ** 2) / (np.cos(fm) ** 2))
+        # Published Várkonyi–Domokos 2006 blending weight. Algebraically
+        # equivalent to 1 / (1 + tan^2(theta) * cos^2(f(-phi,c)) / cos^2(f(phi,c))).
+        cos2_theta = np.cos(theta_b[mid]) ** 2
+        sin2_theta = np.sin(theta_b[mid]) ** 2
+        a = (cos2_theta * (1.0 - f1 ** 2)) / (
+            cos2_theta * (1.0 - f1 ** 2) + sin2_theta * (1.0 - f2 ** 2)
+        )
         out[mid] = a * f1 + (1.0 - a) * f2
     return out
 

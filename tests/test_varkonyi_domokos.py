@@ -48,6 +48,30 @@ def test_delta_r_matches_published_meridian_sections():
     assert abs(delta_r(np.array([1.5 * np.pi]), phi, c)[0] - f2[0]) < 1e-12
 
 
+def test_delta_r_uses_published_blending_weight_at_intermediate_theta():
+    # Meridian sections cannot see a swapped cosine ratio in a: tan(0)=0 and
+    # tan(pi/2) is infinite, so a is 1 or 0 either way. An intermediate theta
+    # distinguishes the published defining form from the inverted ratio.
+    c = 1.0
+    theta = np.array([0.25 * np.pi], dtype=np.float64)
+    phi = np.array([1.0], dtype=np.float64)
+    fp = f_map(phi, c)
+    fm = f_map(-phi, c)
+    f1 = np.sin(fp)
+    f2 = -np.sin(fm)
+    cos2_theta = np.cos(theta) ** 2
+    sin2_theta = np.sin(theta) ** 2
+    a = (cos2_theta * (1.0 - f1 ** 2)) / (
+        cos2_theta * (1.0 - f1 ** 2) + sin2_theta * (1.0 - f2 ** 2)
+    )
+    expected = a * f1 + (1.0 - a) * f2
+    tan2 = np.tan(theta) ** 2
+    a_inverted = 1.0 / (1.0 + tan2 * (np.cos(fp) ** 2) / (np.cos(fm) ** 2))
+    inverted = a_inverted * f1 + (1.0 - a_inverted) * f2
+    assert abs(expected[0] - inverted[0]) > 1e-3
+    assert abs(delta_r(theta, phi, c)[0] - expected[0]) < 1e-12
+
+
 def test_delta_r_is_finite_at_tan_and_near_pole_samples():
     c = 0.275
     theta = np.array([0.5 * np.pi, 1.5 * np.pi, 0.3], dtype=np.float64)

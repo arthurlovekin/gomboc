@@ -3,7 +3,7 @@ from dataclasses import replace
 import numpy as np
 
 from bodies.mesh_radial import mesh_radial, write_stl
-from eval.classify import classify_contacts
+from eval.classify import _contact_vertices, classify_contacts, com_height
 from eval.cluster import cluster_contacts, median_edge_length
 from eval.contacts import Contact, find_contacts
 from eval.geometry import mass_properties
@@ -213,6 +213,44 @@ def test_hexagonal_prism_side_faces_are_saddle_when_neighbors_use_full_polygon(t
     )
     assert hex_from_vertices == ["stable"] * 2
     assert sides_from_vertices == ["saddle"] * 6
+
+
+def _bruteforce_classify(contacts, welded, com, height_tol):
+    heights = [com_height(contact, com) for contact in contacts]
+    verts = [_contact_vertices(contact, welded) for contact in contacts]
+    types = []
+    for i, hi in enumerate(heights):
+        neighbor_heights = [
+            heights[j]
+            for j in range(len(contacts))
+            if i != j and verts[i] & verts[j]
+        ]
+        if not neighbor_heights:
+            types.append("saddle")
+            continue
+        lower = all(hi <= nh + height_tol for nh in neighbor_heights)
+        higher = all(hi >= nh - height_tol for nh in neighbor_heights)
+        if lower and not higher:
+            types.append("stable")
+        elif higher and not lower:
+            types.append("unstable")
+        else:
+            types.append("saddle")
+    return types
+
+
+def test_sphere_classification_matches_bruteforce_and_is_local(tmp_path):
+    import time
+
+    contacts, _types, welded, com, scaled, _radius = _sphere_contacts(
+        tmp_path, n_polar=32, n_azimuth=64
+    )
+    expected = _bruteforce_classify(contacts, welded, com, scaled["height"])
+    started = time.perf_counter()
+    actual = classify_contacts(contacts, welded, com, scaled["height"])
+    elapsed = time.perf_counter() - started
+    assert actual == expected
+    assert elapsed < 2.0
 
 
 def test_hexagonal_prism_recovers_polygon_vertices_from_face_indices(tmp_path):

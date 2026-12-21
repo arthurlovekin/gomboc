@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 import numpy as np
 
 
@@ -20,15 +22,28 @@ def _contact_vertices(contact, welded):
     return {int(contact.index)}
 
 
+def _neighbor_indices(vertex_sets):
+    incident = defaultdict(list)
+    for i, verts in enumerate(vertex_sets):
+        for vertex in verts:
+            incident[vertex].append(i)
+    neighbors = []
+    for i, verts in enumerate(vertex_sets):
+        nearby = set()
+        for vertex in verts:
+            nearby.update(incident[vertex])
+        nearby.discard(i)
+        neighbors.append(nearby)
+    return neighbors
+
+
 def classify_contacts(contacts, welded, com, height_tol: float):
     heights = [com_height(c, com) for c in contacts]
     verts = [_contact_vertices(c, welded) for c in contacts]
+    neighbors = _neighbor_indices(verts)
     types = []
     for i, hi in enumerate(heights):
-        neighbor_heights = [
-            heights[j] for j in range(len(contacts))
-            if i != j and verts[i] & verts[j]
-        ]
+        neighbor_heights = [heights[j] for j in neighbors[i]]
         if not neighbor_heights:
             types.append("saddle")
             continue

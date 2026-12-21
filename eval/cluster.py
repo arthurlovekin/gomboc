@@ -1,5 +1,5 @@
 import numpy as np
-from eval.classify import com_height, _contact_vertices
+from eval.classify import com_height, _contact_vertices, _neighbor_indices
 
 # Cube faces meet at 90° and cube edges at 60° (normal dot 0.5). Cube face-edge
 # contacts have normal dot ~0.707 and cube/pyramid edge-vertex contacts ~0.816.
@@ -126,11 +126,9 @@ def cluster_contacts(
             "_verts": verts,
         })
 
+    cluster_neighbors = _neighbor_indices([cluster["_verts"] for cluster in clusters])
     for i, cluster in enumerate(clusters):
-        neighbor_heights = [
-            other["height"] for j, other in enumerate(clusters)
-            if i != j and cluster["_verts"] & other["_verts"]
-        ]
+        neighbor_heights = [clusters[j]["height"] for j in cluster_neighbors[i]]
         hi = cluster["height"]
         if not neighbor_heights:
             cluster["type"] = "saddle"

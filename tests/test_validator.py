@@ -42,6 +42,27 @@ def test_pyramid_fails_with_more_than_two_clustered_equilibria():
     assert len(report["clustered_equilibria"]) > 2
 
 
+def test_original_gomboc_binary_fails_convexity():
+    report = validate_stl(str(ROOT / "eval" / "stl" / "gomboc_binary.stl"))
+    assert report["passed"] is False
+    assert report["watertight"] is True
+    assert report["convex"] is False
+    assert any("not convex" in reason for reason in report["reasons"])
+
+
+def test_gomboc_binary_convex_hull_is_convex_but_fails_gomboc_check():
+    report = validate_stl(str(ROOT / "eval" / "stl" / "gomboc_binary_hull.stl"))
+    assert report["convex"] is True
+    assert report["watertight"] is True
+    assert report["volume"] > 0
+    assert report["passed"] is False
+    clustered = report["clustered_equilibria"]
+    n_stable = sum(c["type"] == "stable" for c in clustered)
+    n_unstable = sum(c["type"] == "unstable" for c in clustered)
+    assert not (n_stable == 1 and n_unstable == 1)
+    assert any("clustered equilibria" in reason for reason in report["reasons"])
+
+
 def _unit_sphere(theta, phi):
     return np.ones_like(theta, dtype=np.float64)
 

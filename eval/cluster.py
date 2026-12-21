@@ -40,15 +40,18 @@ def _spatial_neighbors(points, cluster_radius: float):
     buckets = {}
     for i, key in enumerate(keys):
         buckets.setdefault((int(key[0]), int(key[1]), int(key[2])), []).append(i)
+    radius2 = float(cluster_radius) * float(cluster_radius)
     for i, key in enumerate(keys):
         origin = (int(key[0]), int(key[1]), int(key[2]))
+        candidates = []
         for dx, dy, dz in _NEIGHBOR_OFFSETS:
-            for j in buckets.get((origin[0] + dx, origin[1] + dy, origin[2] + dz), ()):
-                if j <= i:
-                    continue
-                if float(np.linalg.norm(points[i] - points[j])) <= cluster_radius:
-                    neighbors[i].append(j)
-                    neighbors[j].append(i)
+            candidates.extend(buckets.get((origin[0] + dx, origin[1] + dy, origin[2] + dz), ()))
+        if not candidates:
+            continue
+        idx = np.asarray(candidates, dtype=np.int64)
+        delta = points[idx] - points[i]
+        close = idx[np.einsum("ij,ij->i", delta, delta) <= radius2]
+        neighbors[i] = [int(j) for j in close if int(j) != i]
     return neighbors
 
 
@@ -64,6 +67,7 @@ def _local_complete_linkage_groups(contacts, heights, cluster_radius, height_ban
         return []
     points = np.stack([contact.point for contact in contacts], axis=0)
     neighbors = _spatial_neighbors(points, cluster_radius)
+    neighbor_sets = [set(nearby) for nearby in neighbors]
     assigned = np.zeros(n, dtype=bool)
     groups = []
     for seed in range(n):
@@ -82,7 +86,10 @@ def _local_complete_linkage_groups(contacts, heights, cluster_radius, height_ban
             if assigned[j]:
                 continue
             if all(
-                _pairwise_compatible(contacts, heights, j, member, cluster_radius, height_band)
+                member in neighbor_sets[j]
+                and abs(heights[j] - heights[member]) <= height_band
+                and float(np.dot(contacts[j].normal, contacts[member].normal))
+                >= _SAME_EQUILIBRIUM_MIN_NORMAL_DOT
                 for member in members
             ):
                 members.append(j)

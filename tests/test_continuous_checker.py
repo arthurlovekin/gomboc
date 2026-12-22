@@ -13,10 +13,15 @@ from bodies.radial import (
     make_shaped_helical,
     make_sloan1,
     make_sloan2,
+    make_smooth_helical,
     make_sphere,
+    spherical_grid,
 )
 from eval.continuous_checker import check_body, gaussian_curvature, mass_properties
-from bodies.radial import spherical_grid
+from search.sphere_normal_search import (
+    make_nonsmooth_phase_correction,
+    pole_curvature_spread,
+)
 
 
 def test_sphere_mass_and_curvature():
@@ -96,6 +101,33 @@ def test_polar_flattening_creates_extra_equilibria():
     assert report["convex"] is True
     assert report["kept"] is False
     assert report["counts"]["stable"] + report["counts"]["unstable"] + report["counts"]["saddle"] > 2
+
+
+def test_smooth_correction_is_kept_below_range_tenth():
+    report = check_body(make_smooth_helical(0.0432, polar=-0.0285))
+    assert report["com_offset"] < 1e-7
+    assert report["convex"] is True
+    assert report["kept"] is True
+    assert report["counts"] == {"stable": 1, "unstable": 1, "saddle": 0, "degenerate": 0}
+    assert report["radius_range"] > 0.080
+    assert report["radius_range"] < 0.10
+    assert pole_curvature_spread(make_smooth_helical(0.0432, polar=-0.0285).radius) < 0.02
+    theta, phi = spherical_grid(80, 160, pole_eps=0.12)
+    assert float(np.min(gaussian_curvature(make_smooth_helical(0.0432, polar=-0.0285).radius, theta, phi))) > 1e-4
+
+
+def test_smooth_correction_at_range_tenth_is_not_convex():
+    report = check_body(make_smooth_helical(0.054, polar=-0.024))
+    assert report["radius_range"] >= 0.10
+    assert report["counts"]["stable"] == 1
+    assert report["counts"]["unstable"] == 1
+    assert report["convex"] is False
+    assert report["kept"] is False
+
+
+def test_nonsmooth_pole_correction_is_rejected():
+    body = make_nonsmooth_phase_correction(0.036)
+    assert pole_curvature_spread(body.radius) > 0.02
 
 
 def test_historical_checker_untouched():

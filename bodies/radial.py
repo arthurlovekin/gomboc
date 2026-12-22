@@ -126,6 +126,65 @@ def shaped_helical_radius(
     return u ** (1.0 / power)
 
 
+# Pole-smooth phase whose speed is sin^3(theta) times a cosine series.
+# The coefficients cancel the homogeneous center of mass. Speed vanishes at
+# the poles, so the surface stays smooth there. Equatorial speed is about 4.31.
+SMOOTH_PHASE_COEFFS = (
+    -4.4794,
+    0.0,
+    1.0835,
+    0.0,
+    0.8145,
+    0.0,
+    -0.9467,
+    0.0,
+    -0.5125,
+    0.0,
+)
+
+
+def _integrated_sine(multiple, theta):
+    theta = np.asarray(theta, dtype=float)
+    if abs(multiple) < 1e-14:
+        return np.zeros_like(theta)
+    return (1.0 - np.cos(multiple * theta)) / multiple
+
+
+def smooth_phase(theta, coeffs=SMOOTH_PHASE_COEFFS):
+    """Analytic phase with P'(theta) = sin^3(theta) * sum coeffs[k] cos(k theta)."""
+    theta = np.asarray(theta, dtype=float)
+    phase = np.zeros_like(theta)
+    for harmonic, coeff in enumerate(coeffs):
+        piece = np.zeros_like(theta)
+        for amplitude, multiple in ((0.75, 1.0), (-0.25, 3.0)):
+            piece = piece + amplitude * 0.5 * (
+                _integrated_sine(multiple + harmonic, theta)
+                + _integrated_sine(multiple - harmonic, theta)
+            )
+        phase = phase + coeff * piece
+    return phase
+
+
+def smooth_helical_radius(theta, phi, beta, polar=0.0, coeffs=SMOOTH_PHASE_COEFFS, power=4.0):
+    """Helix whose phase speed vanishes at the poles.
+
+    This is the smooth correction of the slower winding: the center of mass
+    stays at the origin and the poles stay smooth. A linear winding does not.
+    """
+    theta = np.asarray(theta, dtype=float)
+    phi = np.asarray(phi, dtype=float)
+    envelope = np.maximum(np.sin(theta), 0.0)
+    phase = smooth_phase(theta, coeffs=coeffs)
+    u = (
+        1.0
+        + polar * (3.0 * np.cos(theta) ** 2 - 1.0)
+        + 4.0 * beta * envelope * np.cos(phi - phase)
+    )
+    if np.any(u <= 0.0):
+        return np.full(np.broadcast(theta, phi).shape, np.nan)
+    return u ** (1.0 / power)
+
+
 def two_harmonic_radius(theta, phi, beta, gamma, k1=5.0, k2=7.0, power=4.0):
     theta = np.asarray(theta, dtype=float)
     phi = np.asarray(phi, dtype=float)
@@ -221,6 +280,23 @@ def make_shaped_helical(beta, polar=0.0, envelope_power=1.0, winding=SHAPED_WIND
             "winding": winding,
             "phase_coeffs": list(coeffs),
             "power": 4.0,
+        },
+    )
+
+
+def make_smooth_helical(beta, polar=0.0, coeffs=SMOOTH_PHASE_COEFFS):
+    return RadialBody(
+        "smooth_helical",
+        lambda th, ph, b=beta, a=polar, c=tuple(coeffs): smooth_helical_radius(
+            th, ph, b, polar=a, coeffs=c
+        ),
+        {
+            "family": "smooth_helical",
+            "beta": beta,
+            "polar": polar,
+            "phase_coeffs": list(coeffs),
+            "power": 4.0,
+            "pole_smooth": True,
         },
     )
 

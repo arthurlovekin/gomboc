@@ -24,11 +24,13 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from bodies.radial import (
+    RadialBody,
     make_ellipsoid,
     make_helical,
     make_shaped_helical,
     make_sloan1,
     make_sloan2,
+    make_smooth_helical,
     make_sphere,
     make_two_harmonic,
     spherical_grid,
@@ -57,6 +59,40 @@ def confirm_kept(body, report):
     k_min = float(np.min(curvature))
     confirmed = bool(report["kept"] and k_min > 1e-4 and float(np.mean(curvature < 0.0)) == 0.0)
     return {"k_min_confirm": k_min, "confirmed": confirmed}
+
+
+def pole_curvature_spread(radius, theta=0.06, n_phi=36):
+    phi = np.linspace(0.0, 2.0 * np.pi, n_phi, endpoint=False)
+    curvature = gaussian_curvature(radius, np.full_like(phi, theta), phi)
+    return float(np.ptp(curvature))
+
+
+def nonsmooth_phase_correction_radius(theta, phi, beta=0.036, eps=-0.8941603660583496):
+    """Winding-3 correction that cancels the center of mass but not the poles.
+
+    The added phase leaves P'(0) nonzero, so curvature near a pole depends on
+    direction. That correction is rejected even if a coarse check looks convex.
+    """
+    theta = np.asarray(theta, dtype=float)
+    phi = np.asarray(phi, dtype=float)
+    phase = 3.0 * theta + eps * np.sin(theta) ** 2 * np.sin(2.0 * theta)
+    envelope = np.maximum(np.sin(theta), 0.0)
+    u = 1.0 + 4.0 * beta * envelope * np.cos(phi - phase)
+    if np.any(u <= 0.0):
+        return np.full(np.broadcast(theta, phi).shape, np.nan)
+    return u ** 0.25
+
+
+def make_nonsmooth_phase_correction(beta=0.036):
+    return RadialBody(
+        "nonsmooth_phase_correction",
+        lambda th, ph, b=beta: nonsmooth_phase_correction_radius(th, ph, beta=b),
+        {
+            "family": "nonsmooth_phase_correction",
+            "beta": beta,
+            "pole_smooth": False,
+        },
+    )
 
 
 def evaluate(body):
@@ -167,8 +203,14 @@ def run_search():
     kept = []
     trials = []
 
-    def consider(body):
+    def consider(body, require_pole_smooth=False):
         report = evaluate(body)
+        spread = pole_curvature_spread(body.radius)
+        report["pole_curvature_spread"] = spread
+        if require_pole_smooth and spread > 0.02:
+            report["kept"] = False
+            report["confirmed"] = False
+            report["reasons"] = list(report["reasons"]) + ["correction is not smooth at the poles"]
         trials.append(_public_report(report))
         if report["kept"]:
             kept.append((body, report))
@@ -223,6 +265,22 @@ def run_search():
             if report["kept"] and (shaped_beta is None or float(beta) > shaped_beta):
                 shaped_beta = float(beta)
 
+    # Smooth correction of the winding-3 body. The uncorrected winding is not
+    # smooth at the poles, and a center-of-mass correction that leaves the
+    # poles unsmooth is rejected. The pole-smooth phase keeps two equilibria
+    # and can be kept below its convexity boundary, but range 0.10 is not convex.
+    consider(make_nonsmooth_phase_correction(0.036), require_pole_smooth=True)
+    consider(make_nonsmooth_phase_correction(0.052), require_pole_smooth=True)
+    smooth_beta = None
+    for polar in (-0.0285, -0.028, -0.024, -0.012, 0.0):
+        for beta in (0.0400, 0.0424, 0.0432, 0.0434, 0.0435, 0.04352):
+            report = consider(make_smooth_helical(float(beta), polar=polar), require_pole_smooth=True)
+            if report["kept"] and (smooth_beta is None or report["radius_range"] > smooth_beta):
+                smooth_beta = report["radius_range"]
+    consider(make_smooth_helical(0.052, polar=0.0), require_pole_smooth=True)
+    consider(make_smooth_helical(0.054, polar=-0.024), require_pole_smooth=True)
+    consider(make_smooth_helical(0.0435, polar=-0.029), require_pole_smooth=True)
+
     # Deduplicate kept bodies by family parameters and keep the largest range.
     unique = {}
     for body, report in kept:
@@ -255,6 +313,7 @@ def run_search():
         "sloan1_boundary_beta": sloan1_beta,
         "sloan2_boundary_beta": sloan2_beta,
         "shaped_boundary_beta": shaped_beta,
+        "smooth_boundary_range": smooth_beta,
         "controls": controls,
         "kept": [_public_report(report) for _, report in kept_unique],
         "best": None if best is None else _public_report(best[1]),

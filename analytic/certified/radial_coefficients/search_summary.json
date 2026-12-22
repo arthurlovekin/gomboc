@@ -1,0 +1,162 @@
+{
+  "definition": "convex homogeneous body with exactly one stable and one unstable equilibrium",
+  "validator": "analytic.validator.certify",
+  "mesh_validator_used": false,
+  "print_tolerance": "unnamed",
+  "solved": false,
+  "range_bar": 0.1,
+  "previous_best": 0.08690837685039214,
+  "range_bar_reached": true,
+  "n_kept": 10,
+  "kept_names": [
+    "mixed_b0.0538_c20.023_p40.0195",
+    "mixed_b0.0537_c20.023_p40.0190",
+    "mixed_b0.0536_c20.022_p40.0195",
+    "mixed_b0.0536_c20.023_p40.0185",
+    "mixed_b0.0536_c20.023_p40.0190",
+    "mixed_b0.0535_c20.022_p40.0185",
+    "mixed_b0.0535_c20.022_p40.0190",
+    "mixed_b0.0535_c20.022_p40.0195",
+    "mixed_b0.0535_c20.023_p40.0185",
+    "mixed_b0.0535_c20.023_p40.0190"
+  ],
+  "best_certified_range": 0.10055347211672765,
+  "kept": [
+    {
+      "name": "mixed_b0.0538_c20.023_p40.0195",
+      "range": 0.10055347211672765,
+      "certified": true,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "solved": false,
+      "min_K": 0.05395456440690561
+    },
+    {
+      "name": "mixed_b0.0537_c20.023_p40.0190",
+      "range": 0.10038871552797668,
+      "certified": true,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "solved": false,
+      "min_K": 0.05486542617298303
+    },
+    {
+      "name": "mixed_b0.0536_c20.022_p40.0195",
+      "range": 0.10028340089326063,
+      "certified": true,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "solved": false,
+      "min_K": 0.05286261988037745
+    },
+    {
+      "name": "mixed_b0.0536_c20.023_p40.0185",
+      "range": 0.10022389416348411,
+      "certified": true,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "solved": false,
+      "min_K": 0.05575875637914928
+    },
+    {
+      "name": "mixed_b0.0536_c20.023_p40.0190",
+      "range": 0.10020614607325971,
+      "certified": true,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "solved": false,
+      "min_K": 0.057101137077073386
+    },
+    {
+      "name": "mixed_b0.0535_c20.022_p40.0185",
+      "range": 0.10013617673379789,
+      "certified": true,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "solved": false,
+      "min_K": 0.05259378289967308
+    },
+    {
+      "name": "mixed_b0.0535_c20.022_p40.0190",
+      "range": 0.10011842703899632,
+      "certified": true,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "solved": false,
+      "min_K": 0.05395140029160266
+    },
+    {
+      "name": "mixed_b0.0535_c20.022_p40.0195",
+      "range": 0.10010068372752132,
+      "certified": true,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "solved": false,
+      "min_K": 0.05530812087412412
+    },
+    {
+      "name": "mixed_b0.0535_c20.023_p40.0185",
+      "range": 0.10004128599222827,
+      "certified": true,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "solved": false,
+      "min_K": 0.05799600457572265
+    },
+    {
+      "name": "mixed_b0.0535_c20.023_p40.0190",
+      "range": 0.10002357040906996,
+      "certified": true,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "solved": false,
+      "min_K": 0.05933709928140432
+    }
+  ],
+  "notes": [
+    "Each kept body was accepted by analytic.validator.certify.",
+    "Negative P6 and neighboring higher P4 or c2 values split the stable equilibrium.",
+    "Low-order spherical-harmonic trials did not certify.",
+    "Print tolerance is unnamed, so solved stays false."
+  ]
+}

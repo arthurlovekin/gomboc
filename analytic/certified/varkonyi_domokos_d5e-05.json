@@ -1,0 +1,150 @@
+{
+  "name": "varkonyi_domokos_d5e-05",
+  "parameters": {
+    "c": 0.27824515283107754,
+    "d": 5e-05,
+    "formula": "R = 1 + d * DeltaR, equations (1)-(8)"
+  },
+  "certified": true,
+  "solved": false,
+  "reasons": [],
+  "proof_notes": [
+    "Lemma A.1: only the poles are critical points of R for c>0.",
+    "c is calibrated so the homogeneous COM is at the origin.",
+    "Convexity is a curvature-covering check plus Cartesian pole charts."
+  ],
+  "lemma": {
+    "holds": true,
+    "min_f_prime": 0.10756861135163831,
+    "min_abs_f1_prime": 0.0005623123633391458,
+    "min_abs_f2_prime": 0.0005623123633391458,
+    "min_abs_f1_minus_f2": 0.016069649917182183,
+    "min_abs_dtheta_off_meridian": 1.2278622563144381e-05,
+    "min_abs_meridian_slopes": [
+      0.0005623123633391458,
+      0.0005623123633391458,
+      0.0005623123633391458,
+      0.0005623123633391458
+    ],
+    "note": "Lemma A.1 is independent of d. Equilibria match critical points of R only after the COM is at the origin."
+  },
+  "positivity": {
+    "ok": true,
+    "min_radius": 0.99995,
+    "max_radius": 1.00005
+  },
+  "volume": 4.188790213865267,
+  "com": [
+    -1.9975053798043342e-17,
+    -3.9412428324110506e-18,
+    1.3913111049743982e-09
+  ],
+  "com_delta": 6.898711994413764e-12,
+  "mass_history": [
+    {
+      "n_polar": 64,
+      "n_azimuth": 128,
+      "volume": 4.188790213864411,
+      "com": [
+        -2.5617465403665534e-17,
+        6.894855063971189e-19,
+        2.2790021773439027e-13
+      ]
+    },
+    {
+      "n_polar": 128,
+      "n_azimuth": 256,
+      "volume": 4.188790213865262,
+      "com": [
+        -2.2801597946498583e-17,
+        -1.9032625992977223e-19,
+        1.384412392979986e-09
+      ]
+    },
+    {
+      "n_polar": 256,
+      "n_azimuth": 512,
+      "volume": 4.188790213865267,
+      "com": [
+        -1.9975053798043342e-17,
+        -3.9412428324110506e-18,
+        1.3913111049743982e-09
+      ]
+    }
+  ],
+  "convexity": {
+    "certified": true,
+    "kind": "curvature_covering",
+    "min_K_fine": 0.5760020650247948,
+    "history": [
+      {
+        "n_polar": 64,
+        "n_azimuth": 128,
+        "min_K": 0.5760020650247948,
+        "max_K": 1.4238715491846625,
+        "lipschitz_estimate": 10.319123332947804,
+        "cell_radius": 0.03301133833083693,
+        "margin": 0.425810089526967,
+        "closed": true
+      }
+    ],
+    "pole_charts": {
+      "ok": true,
+      "charts": [
+        {
+          "north": true,
+          "min_hessian_det": 1.0005831456029997,
+          "hessian_sign_ok": true
+        },
+        {
+          "north": false,
+          "min_hessian_det": 0.23674503407958564,
+          "hessian_sign_ok": true
+        }
+      ]
+    },
+    "sampling_positive": true
+  },
+  "supporting_plane_sampling": {
+    "max_violation": 0.0,
+    "n_points": 2594
+  },
+  "com_norm": 1.3913111049743984e-09,
+  "equilibrium_method": "lemma_a1_poles_after_com_centering",
+  "equilibria": [
+    {
+      "theta": 0.0,
+      "polar": 0.0,
+      "kind": "unstable",
+      "height": 1.000049998608689,
+      "hessian_eigs": null,
+      "pole": true
+    },
+    {
+      "theta": 0.0,
+      "polar": 3.141592653589793,
+      "kind": "stable",
+      "height": 0.9999500013913111,
+      "hessian_eigs": null,
+      "pole": true
+    }
+  ],
+  "counts": {
+    "stable": 1,
+    "unstable": 1,
+    "saddle": 0,
+    "degenerate": 0
+  },
+  "continuum": false,
+  "poincare_hopf": 2,
+  "radius": {
+    "rho_min": 0.9999500013913111,
+    "rho_max": 1.000049998608689,
+    "range": 9.999221790619225e-05
+  },
+  "range_meets_bar": false,
+  "solved_blockers": [
+    "print tolerance is unnamed",
+    "COM radius range is below 0.10"
+  ]
+}

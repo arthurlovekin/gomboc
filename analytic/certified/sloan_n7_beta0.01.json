@@ -1,0 +1,142 @@
+{
+  "name": "sloan_n7_beta0.01",
+  "parameters": {
+    "beta": 0.01,
+    "n": 7
+  },
+  "certified": true,
+  "solved": false,
+  "reasons": [],
+  "proof_notes": [
+    "Odd n>=5 satisfies the Sloan COM integral; convexity is checked here."
+  ],
+  "lemma": null,
+  "positivity": {
+    "ok": true,
+    "min_radius": 0.9898464007679532,
+    "max_radius": 1.0098534065489688
+  },
+  "volume": 4.188580718127447,
+  "com": [
+    -2.2118830509197626e-17,
+    -1.2474747987767587e-13,
+    8.3270891328744e-17
+  ],
+  "com_delta": 3.840697445777348e-12,
+  "mass_history": [
+    {
+      "n_polar": 64,
+      "n_azimuth": 128,
+      "volume": 4.188580718127448,
+      "com": [
+        -2.5419247687945373e-17,
+        -1.2597642203287247e-10,
+        4.7978345589803665e-17
+      ]
+    },
+    {
+      "n_polar": 128,
+      "n_azimuth": 256,
+      "volume": 4.188580718127447,
+      "com": [
+        -2.2573010121167778e-17,
+        -3.965444925445547e-12,
+        4.316018122337e-17
+      ]
+    },
+    {
+      "n_polar": 256,
+      "n_azimuth": 512,
+      "volume": 4.188580718127447,
+      "com": [
+        -2.2118830509197626e-17,
+        -1.2474747987767587e-13,
+        8.3270891328744e-17
+      ]
+    }
+  ],
+  "convexity": {
+    "certified": true,
+    "kind": "curvature_covering",
+    "min_K_fine": 0.47870563545257,
+    "history": [
+      {
+        "n_polar": 64,
+        "n_azimuth": 128,
+        "min_K": 0.47870563545257,
+        "max_K": 1.4613774214719715,
+        "lipschitz_estimate": 3.664708430133595,
+        "cell_radius": 0.03301133833083693,
+        "margin": 0.15122116233876298,
+        "closed": true
+      }
+    ],
+    "pole_charts": {
+      "ok": true,
+      "charts": [
+        {
+          "north": true,
+          "min_hessian_det": 0.8008951354081427,
+          "hessian_sign_ok": true
+        },
+        {
+          "north": false,
+          "min_hessian_det": 0.8008951354081427,
+          "hessian_sign_ok": true
+        }
+      ]
+    },
+    "sampling_positive": true
+  },
+  "supporting_plane_sampling": {
+    "max_violation": 0.0,
+    "n_points": 2594
+  },
+  "com_norm": 1.2474750963091468e-13,
+  "equilibrium_method": "gauss_map",
+  "equilibria": [
+    {
+      "theta": 1.570774224700825,
+      "polar": 1.5707932325017262,
+      "kind": "stable",
+      "height": 0.9898464007681284,
+      "hessian_eigs": [
+        0.0002063650826584192,
+        0.25159083510595054
+      ]
+    },
+    {
+      "theta": 4.712422811653645,
+      "polar": 1.5708010631725504,
+      "kind": "unstable",
+      "height": 1.0098534065487332,
+      "hessian_eigs": [
+        -0.7233603300901372,
+        -0.00018683894864334263
+      ]
+    }
+  ],
+  "counts": {
+    "stable": 1,
+    "unstable": 1,
+    "saddle": 0,
+    "degenerate": 0
+  },
+  "continuum": false,
+  "residual_field": {
+    "max_residual": 0.07054044350348251,
+    "min_residual": 0.0006148420842819708,
+    "height_range": 0.01999065315528714
+  },
+  "poincare_hopf": 2,
+  "radius": {
+    "rho_min": 0.9898483673780859,
+    "rho_max": 1.0098515545139957,
+    "range": 0.019808047080282564
+  },
+  "range_meets_bar": false,
+  "solved_blockers": [
+    "print tolerance is unnamed",
+    "COM radius range is below 0.10"
+  ]
+}

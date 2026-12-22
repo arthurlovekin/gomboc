@@ -76,6 +76,56 @@ def helical_radius(theta, phi, beta, phase, power=4.0, polar=0.0):
     return u ** (1.0 / power)
 
 
+# Phase fitted so the winding-3.8 helix keeps the homogeneous center of mass
+# at the origin. The linear winding is slower than Sloan's 5, which leaves
+# more curvature margin, and the sine corrections cancel the residual COM.
+SHAPED_WINDING = 3.8
+SHAPED_PHASE_COEFFS = (
+    -0.402195258,
+    -2.82324964e-05,
+    1.12730609e-04,
+    -0.0129986498,
+)
+
+
+def shaped_phase(theta, winding=SHAPED_WINDING, coeffs=SHAPED_PHASE_COEFFS):
+    theta = np.asarray(theta, dtype=float)
+    value = winding * theta
+    for harmonic, coeff in enumerate(coeffs, start=1):
+        value = value + coeff * np.sin(2.0 * harmonic * theta)
+    return value
+
+
+def shaped_helical_radius(
+    theta,
+    phi,
+    beta,
+    polar=0.0,
+    winding=SHAPED_WINDING,
+    coeffs=SHAPED_PHASE_COEFFS,
+    envelope_power=1.0,
+    power=4.0,
+):
+    """Helical ripple with a COM-cancelled phase and optional polar term.
+
+    envelope_power = 1 recovers the Sloan sine envelope. Other powers move
+    the ripple off the equator and generally shift the center of mass.
+    """
+    theta = np.asarray(theta, dtype=float)
+    phi = np.asarray(phi, dtype=float)
+    # Finite differences can step a hair past a pole, where sin is negative.
+    envelope = np.maximum(np.sin(theta), 0.0) ** envelope_power
+    phase = shaped_phase(theta, winding=winding, coeffs=coeffs)
+    u = (
+        1.0
+        + polar * (3.0 * np.cos(theta) ** 2 - 1.0)
+        + 4.0 * beta * envelope * np.cos(phi - phase)
+    )
+    if np.any(u <= 0.0):
+        return np.full(np.broadcast(theta, phi).shape, np.nan)
+    return u ** (1.0 / power)
+
+
 def two_harmonic_radius(theta, phi, beta, gamma, k1=5.0, k2=7.0, power=4.0):
     theta = np.asarray(theta, dtype=float)
     phi = np.asarray(phi, dtype=float)
@@ -153,6 +203,24 @@ def make_helical(beta, winding, power=4.0, polar=0.0):
             "winding": winding,
             "power": power,
             "polar": polar,
+        },
+    )
+
+
+def make_shaped_helical(beta, polar=0.0, envelope_power=1.0, winding=SHAPED_WINDING, coeffs=SHAPED_PHASE_COEFFS):
+    return RadialBody(
+        "shaped_helical",
+        lambda th, ph, b=beta, a=polar, p=envelope_power, k=winding, c=tuple(coeffs): shaped_helical_radius(
+            th, ph, b, polar=a, winding=k, coeffs=c, envelope_power=p
+        ),
+        {
+            "family": "shaped_helical",
+            "beta": beta,
+            "polar": polar,
+            "envelope_power": envelope_power,
+            "winding": winding,
+            "phase_coeffs": list(coeffs),
+            "power": 4.0,
         },
     )
 

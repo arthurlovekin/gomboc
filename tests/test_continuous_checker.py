@@ -7,7 +7,14 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from bodies.radial import make_ellipsoid, make_helical, make_sloan1, make_sloan2, make_sphere
+from bodies.radial import (
+    make_ellipsoid,
+    make_helical,
+    make_shaped_helical,
+    make_sloan1,
+    make_sloan2,
+    make_sphere,
+)
 from eval.continuous_checker import check_body, gaussian_curvature, mass_properties
 from bodies.radial import spherical_grid
 
@@ -62,6 +69,26 @@ def test_sloan2_small_beta_is_kept():
     assert report["counts"]["stable"] == 1
     assert report["counts"]["unstable"] == 1
     assert abs(report["k_min"] - 0.495) < 0.02
+
+
+def test_shaped_helical_raises_kept_range():
+    report = check_body(make_shaped_helical(0.0398, polar=-0.026))
+    assert report["com_offset"] < 1e-8
+    assert report["convex"] is True
+    assert report["kept"] is True
+    assert report["counts"] == {"stable": 1, "unstable": 1, "saddle": 0, "degenerate": 0}
+    assert report["radius_range"] > 0.074
+    assert report["radius_range"] < 0.10
+    assert report["solved"] is False
+    smaller = check_body(make_shaped_helical(0.037, polar=-0.026))
+    assert smaller["kept"] is False
+    assert smaller["counts"]["stable"] + smaller["counts"]["saddle"] > 1
+
+
+def test_stronger_polar_shaping_adds_equilibria():
+    report = check_body(make_shaped_helical(0.0395, polar=-0.027))
+    assert report["kept"] is False
+    assert report["counts"]["stable"] + report["counts"]["unstable"] + report["counts"]["saddle"] > 2
 
 
 def test_polar_flattening_creates_extra_equilibria():

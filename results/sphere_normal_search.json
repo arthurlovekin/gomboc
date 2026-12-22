@@ -3,12 +3,15 @@
   "certificate": "continuous-radial",
   "mesh_validator_used": false,
   "solved": false,
+  "reached_radius_range_0_10": false,
+  "largest_kept_radius_range": 0.07630692802128772,
   "solved_reason": "radius range of every kept body is below 0.10, and no print was made",
-  "n_trials": 85,
-  "n_kept": 17,
-  "elapsed_seconds": 44.904778242111206,
+  "n_trials": 131,
+  "n_kept": 46,
+  "elapsed_seconds": 625.6379985809326,
   "sloan1_boundary_beta": 0.032304687500000005,
   "sloan2_boundary_beta": 0.03553710937500001,
+  "shaped_boundary_beta": 0.0404,
   "controls": [
     {
       "name": "sphere",
@@ -49,7 +52,7 @@
       "params": {
         "family": "sphere"
       },
-      "seconds": 0.05692148208618164,
+      "seconds": 0.08437204360961914,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": []
@@ -98,7 +101,7 @@
           0.8
         ]
       },
-      "seconds": 0.7922790050506592,
+      "seconds": 0.7886092662811279,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -181,7 +184,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5196239948272705,
+      "seconds": 0.4952809810638428,
       "k_min_confirm": 0.431340417674155,
       "confirmed": true,
       "equilibria": [
@@ -242,7 +245,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5322813987731934,
+      "seconds": 0.649641752243042,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -300,7 +303,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.18574142456054688,
+      "seconds": 0.1732931137084961,
       "k_min_confirm": 0.4950185064288574,
       "confirmed": true,
       "equilibria": [
@@ -320,6 +323,1656 @@
     }
   ],
   "kept": [
+    {
+      "name": "shaped_helical",
+      "volume": 4.184666287574449,
+      "com": [
+        -8.963176472319361e-11,
+        2.912309011979323e-11,
+        -2.8692572138628885e-18
+      ],
+      "com_offset": 9.424440368276271e-11,
+      "k_min": 0.0008032508940878319,
+      "k_max": 1.6621069146169754,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9642269828866038,
+      "r_max": 1.04388244551955,
+      "radius_range": 0.07630692802128772,
+      "inner_radius": 0.03321030499046515,
+      "normal_miss_min": 0.0002497309799145331,
+      "normal_miss_median": 0.0664206099809303,
+      "normal_miss_max": 0.18575731140879598,
+      "normal_miss_ge_inner_fraction": 0.85,
+      "normals_near_com": 480,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.0664531390980205,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0404,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6778566837310791,
+      "k_min_confirm": 0.0005595231418738052,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707961341024477,
+          "phi": 2.8274325196444376,
+          "radius": 0.9642256706464295
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963269967713,
+          "phi": 5.969026042778488,
+          "radius": 1.0439207910881085
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.1847267688296625,
+      "com": [
+        -8.918673197956072e-11,
+        2.8978512709326876e-11,
+        1.1892430705852948e-16
+      ],
+      "com_offset": 9.377647551519923e-11,
+      "k_min": 0.00167703503656987,
+      "k_max": 1.6598421890093782,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9638938633221018,
+      "r_max": 1.0432680561082697,
+      "radius_range": 0.07608226123807481,
+      "inner_radius": 0.033076583408272714,
+      "normal_miss_min": 0.0007497050885326038,
+      "normal_miss_median": 0.06615316681654543,
+      "normal_miss_max": 0.1845916276622869,
+      "normal_miss_ge_inner_fraction": 0.8525,
+      "normals_near_com": 472,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06609840889466888,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0402,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6000328063964844,
+      "k_min_confirm": 0.0013899164938976439,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963291425786,
+          "phi": 2.827433398832186,
+          "radius": 0.9638908506397157
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.570796333593808,
+          "phi": 5.96902607482456,
+          "radius": 1.0433049343001413
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184713640583328,
+      "com": [
+        -8.918702855567535e-11,
+        2.897860715337872e-11,
+        3.186527720061311e-17
+      ],
+      "com_offset": 9.377678676059293e-11,
+      "k_min": 0.0044872182794468375,
+      "k_max": 1.659645122381203,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9641719909448776,
+      "r_max": 1.0434874350935042,
+      "radius_range": 0.07600996569883883,
+      "inner_radius": 0.03305361710958608,
+      "normal_miss_min": 0.0003551623277304645,
+      "normal_miss_median": 0.06610723421917215,
+      "normal_miss_max": 0.18474210985176434,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06593330784211177,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0402,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6561849117279053,
+      "k_min_confirm": 0.004228293662635238,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796360411402,
+          "phi": 2.827433539789391,
+          "radius": 0.9641698915312426
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963249069603,
+          "phi": 5.969026032642345,
+          "radius": 1.0435250083382206
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184699866878177,
+      "com": [
+        -8.918731312922347e-11,
+        2.8978737116203316e-11,
+        5.084438133507904e-17
+      ],
+      "com_offset": 9.377709756685137e-11,
+      "k_min": 0.007289251828274406,
+      "k_max": 1.6594482765931307,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9644498780874226,
+      "r_max": 1.0437066758016325,
+      "radius_range": 0.07593780853546395,
+      "inner_radius": 0.03301175609066474,
+      "normal_miss_min": 0.0002774580657720344,
+      "normal_miss_median": 0.06602351218132949,
+      "normal_miss_max": 0.18489243220868395,
+      "normal_miss_ge_inner_fraction": 0.850625,
+      "normals_near_com": 478,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06608388764350295,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0402,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6979315280914307,
+      "k_min_confirm": 0.007058274007367849,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707955034552388,
+          "phi": 2.827429678349178,
+          "radius": 0.964448690360809
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963245423033,
+          "phi": 5.969026030773757,
+          "radius": 1.0437449432268908
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184760210874131,
+      "com": [
+        -8.874230182111084e-11,
+        2.883410661742678e-11,
+        -3.3798081508537516e-17
+      ],
+      "com_offset": 9.330917338040997e-11,
+      "k_min": 0.00817353069776872,
+      "k_max": 1.6571730525080501,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9641169895920779,
+      "r_max": 1.0430919755657195,
+      "radius_range": 0.07571238953382767,
+      "inner_radius": 0.03288044843504849,
+      "normal_miss_min": 0.0006955935494315246,
+      "normal_miss_median": 0.06576089687009698,
+      "normal_miss_max": 0.18372518188295417,
+      "normal_miss_ge_inner_fraction": 0.853125,
+      "normals_near_com": 470,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06574205236553482,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.8830804824829102,
+      "k_min_confirm": 0.007899266723839142,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963253474566,
+          "phi": 2.8274333817156734,
+          "radius": 0.9641141027335821
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963194413526,
+          "phi": 5.969026005325285,
+          "radius": 1.0431287747439602
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184747066718037,
+      "com": [
+        -8.874261011405805e-11,
+        2.8834215136469723e-11,
+        6.290396277944249e-17
+      ],
+      "com_offset": 9.330950011866902e-11,
+      "k_min": 0.010969719337381565,
+      "k_max": 1.6569789402966382,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9643949242689966,
+      "r_max": 1.0433114656206597,
+      "radius_range": 0.07564044290907516,
+      "inner_radius": 0.032868444426253716,
+      "normal_miss_min": 0.0003126998644142617,
+      "normal_miss_median": 0.06573688885250743,
+      "normal_miss_max": 0.1838762859688197,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06567172417699552,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6585671901702881,
+      "k_min_confirm": 0.010723545931928641,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796329849603,
+          "phi": 2.827433402028081,
+          "radius": 0.9643929499363388
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963257290465,
+          "phi": 5.969026036660956,
+          "radius": 1.0433489602495716
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.18473327715739,
+      "com": [
+        -8.874288327891773e-11,
+        2.8834299784832128e-11,
+        5.615065530211003e-17
+      ],
+      "com_offset": 9.330978607166742e-11,
+      "k_min": 0.013757825007225515,
+      "k_max": 1.6567849873390932,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9646726188545474,
+      "r_max": 1.0435308172351543,
+      "radius_range": 0.07556863398585827,
+      "inner_radius": 0.032813251508017074,
+      "normal_miss_min": 0.00031276752846868617,
+      "normal_miss_median": 0.06562650301603415,
+      "normal_miss_max": 0.1840272293136112,
+      "normal_miss_ge_inner_fraction": 0.85125,
+      "normals_near_com": 476,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06566985403118894,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 1.0099375247955322,
+      "k_min_confirm": 0.013539467942661733,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707962411144352,
+          "phi": 2.827433002254624,
+          "radius": 0.9646715554687757
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963276799837,
+          "phi": 5.969026046308307,
+          "radius": 1.0435690064413365
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184793483763313,
+      "com": [
+        -8.829795973998033e-11,
+        2.8689715232813787e-11,
+        -9.726381138118225e-17
+      ],
+      "com_offset": 9.284195955704832e-11,
+      "k_min": 0.014652541593635824,
+      "k_max": 1.6544991695198092,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9643399610547152,
+      "r_max": 1.042915805807447,
+      "radius_range": 0.07534246227277837,
+      "inner_radius": 0.03271173290605332,
+      "normal_miss_min": 0.000641967217086424,
+      "normal_miss_median": 0.06542346581210665,
+      "normal_miss_max": 0.18285841375624567,
+      "normal_miss_ge_inner_fraction": 0.853125,
+      "normals_near_com": 470,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06534449060226186,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0398,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6172475814819336,
+      "k_min_confirm": 0.014391002126176212,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707966130008308,
+          "phi": 2.8274346802277215,
+          "radius": 0.9643371998450614
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963181725724,
+          "phi": 5.969025999934242,
+          "radius": 1.0429525258951013
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184780323781028,
+      "com": [
+        -8.829819201419297e-11,
+        2.868980513454847e-11,
+        -8.519511268974441e-17
+      ],
+      "com_offset": 9.284220824410044e-11,
+      "k_min": 0.01743482248803562,
+      "k_max": 1.6543078826947584,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9646177030978109,
+      "r_max": 1.0431354070633934,
+      "radius_range": 0.07527086458183158,
+      "inner_radius": 0.032674376386251786,
+      "normal_miss_min": 0.00027524501547415226,
+      "normal_miss_median": 0.06534875277250357,
+      "normal_miss_max": 0.1830101400332741,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06534776260023031,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0398,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6445934772491455,
+      "k_min_confirm": 0.01720124147071597,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707967863061405,
+          "phi": 2.8274354652777216,
+          "radius": 0.9646158536724606
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963251213521,
+          "phi": 5.969026033444654,
+          "radius": 1.04317282300007
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.1847665184481615,
+      "com": [
+        -8.82984806223793e-11,
+        2.8689921009558634e-11,
+        4.654201291331277e-17
+      ],
+      "com_offset": 9.284251853411546e-11,
+      "k_min": 0.02020904303179419,
+      "k_max": 1.6541168515078766,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9648952054374142,
+      "r_max": 1.0433548697152508,
+      "radius_range": 0.0751994039182944,
+      "inner_radius": 0.03263434905597133,
+      "normal_miss_min": 0.00035335864691268663,
+      "normal_miss_median": 0.06526869811194266,
+      "normal_miss_max": 0.18316170464499296,
+      "normal_miss_ge_inner_fraction": 0.851875,
+      "normals_near_com": 474,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06532369893079662,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0398,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.7433574199676514,
+      "k_min_confirm": 0.020003143863724503,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796345846548,
+          "phi": 2.8274334742762104,
+          "radius": 0.9648942662201857
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963253491852,
+          "phi": 5.969026034605597,
+          "radius": 1.0433929806264495
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184826587533217,
+      "com": [
+        -8.785353614716016e-11,
+        2.854530623244785e-11,
+        5.1137688381310523e-17
+      ],
+      "com_offset": 9.237466276781322e-11,
+      "k_min": 0.02111416412339197,
+      "k_max": 1.6518203822171846,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9645627779603981,
+      "r_max": 1.0427395467279057,
+      "radius_range": 0.07497247899806293,
+      "inner_radius": 0.03254691874988745,
+      "normal_miss_min": 0.0005889367685268271,
+      "normal_miss_median": 0.0650938374997749,
+      "normal_miss_max": 0.18199132521415598,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06495929773025542,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039599999999999996,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.624647855758667,
+      "k_min_confirm": 0.020865183578910932,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963174987072,
+          "phi": 2.8274333462313628,
+          "radius": 0.9645601422249629
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.570796326467662,
+          "phi": 5.96902604019601,
+          "radius": 1.042776187647884
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184813411808243,
+      "com": [
+        -8.785379075371484e-11,
+        2.8545455789708375e-11,
+        1.1781897356405197e-16
+      ],
+      "com_offset": 9.237495112882923e-11,
+      "k_min": 0.023882561260223308,
+      "k_max": 1.651632082443734,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9648403276809125,
+      "r_max": 1.0429592593164028,
+      "radius_range": 0.074901230261566,
+      "inner_radius": 0.032480473511107534,
+      "normal_miss_min": 0.0002450527556923602,
+      "normal_miss_median": 0.06496094702221507,
+      "normal_miss_max": 0.1821436739436284,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06500753827561648,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039599999999999996,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6707119941711426,
+      "k_min_confirm": 0.023661410054477004,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.57079731729455,
+          "phi": 2.827437856693381,
+          "radius": 0.9648386029896215
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963269160663,
+          "phi": 5.969026042377031,
+          "radius": 1.0429965964842804
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185042544668939,
+      "com": [
+        -8.65179367991965e-11,
+        2.811135837945252e-11,
+        -1.8675782931033192e-17
+      ],
+      "com_offset": 9.097033504350813e-11,
+      "k_min": 0.0006650126411463499,
+      "k_max": 1.6463033816058974,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9613273813565211,
+      "r_max": 1.0391148305219278,
+      "radius_range": 0.07485933881468666,
+      "inner_radius": 0.031520560521897445,
+      "normal_miss_min": 0.0006972865430528917,
+      "normal_miss_median": 0.06304112104379489,
+      "normal_miss_max": 0.1775938505063725,
+      "normal_miss_ge_inner_fraction": 0.855,
+      "normals_near_com": 464,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06291067578528986,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039,
+        "polar": -0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.8177902698516846,
+      "k_min_confirm": 0.0007476325904476568,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963271540315,
+          "phi": 2.8274333899013833,
+          "radius": 0.961312230324692
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.570796327917266,
+          "phi": 5.969026047135097,
+          "radius": 1.0391413758172885
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.18479959078637,
+      "com": [
+        -8.785408449318407e-11,
+        2.854552024965331e-11,
+        1.0236545145226198e-16
+      ],
+      "com_offset": 9.237525041086152e-11,
+      "k_min": 0.0266429507877748,
+      "k_max": 1.6514440948568525,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9651176380848268,
+      "r_max": 1.0431788331368639,
+      "radius_range": 0.07483011787854747,
+      "inner_radius": 0.032468458128562756,
+      "normal_miss_min": 0.00039758599611702583,
+      "normal_miss_median": 0.06493691625712551,
+      "normal_miss_max": 0.18229586011031187,
+      "normal_miss_ge_inner_fraction": 0.851875,
+      "normals_near_com": 474,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06501234672115969,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039599999999999996,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.780846357345581,
+      "k_min_confirm": 0.026449386088885325,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707961073887686,
+          "phi": 2.8274324002910234,
+          "radius": 0.9651168228642589
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963273393866,
+          "phi": 5.969026044421715,
+          "radius": 1.043216865677038
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184859522219659,
+      "com": [
+        -8.740911749255757e-11,
+        2.8400943178063056e-11,
+        3.931104055251093e-17
+      ],
+      "com_offset": 9.19073848732127e-11,
+      "k_min": 0.02755838962742268,
+      "k_max": 1.6491368389181233,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9647854405588754,
+      "r_max": 1.0425631982213537,
+      "radius_range": 0.07460243925276631,
+      "inner_radius": 0.032402643315998035,
+      "normal_miss_min": 0.000536655002949707,
+      "normal_miss_median": 0.06480528663199607,
+      "normal_miss_max": 0.18112391819762813,
+      "normal_miss_ge_inner_fraction": 0.853125,
+      "normals_near_com": 470,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06464588046862116,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0394,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6371982097625732,
+      "k_min_confirm": 0.027321864313606246,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963273259846,
+          "phi": 2.8274333906525104,
+          "radius": 0.9647829301234593
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963252792312,
+          "phi": 5.969026034418323,
+          "radius": 1.042599759896431
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184846330835431,
+      "com": [
+        -8.740939838072754e-11,
+        2.8401012667799804e-11,
+        5.696982814900746e-17
+      ],
+      "com_offset": 9.190767348725843e-11,
+      "k_min": 0.030312974289147178,
+      "k_max": 1.6489515139736004,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9650627982672612,
+      "r_max": 1.0427830222741907,
+      "radius_range": 0.07453153949268433,
+      "inner_radius": 0.032298722780837216,
+      "normal_miss_min": 0.00022500927028418322,
+      "normal_miss_median": 0.06459744556167443,
+      "normal_miss_max": 0.18127688964856556,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06467599112309522,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0394,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.9062943458557129,
+      "k_min_confirm": 0.03010413717787652,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570794778677501,
+          "phi": 2.8274264064262784,
+          "radius": 0.9650611981372005
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.570796327647632,
+          "phi": 5.9690260459658475,
+          "radius": 1.0428202805965712
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.1848324942077015,
+      "com": [
+        -8.740967165293446e-11,
+        2.8401113432401337e-11,
+        1.9749114585428518e-16
+      ],
+      "com_offset": 9.190796452273843e-11,
+      "k_min": 0.03305960359258244,
+      "k_max": 1.6487664619308704,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.965339917044958,
+      "r_max": 1.0430027073947399,
+      "radius_range": 0.07446077541233957,
+      "inner_radius": 0.03229521300486181,
+      "normal_miss_min": 0.0004443374256897459,
+      "normal_miss_median": 0.06459042600972362,
+      "normal_miss_max": 0.1814296976270423,
+      "normal_miss_ge_inner_fraction": 0.8525,
+      "normals_near_com": 472,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06476138189286954,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0394,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 1.0157666206359863,
+      "k_min_confirm": 0.032878213972008644,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.57079633535843,
+          "phi": 2.827433426797006,
+          "radius": 0.9653392256495845
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963268588587,
+          "phi": 5.969026042145511,
+          "radius": 1.043040661487716
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184892287858257,
+      "com": [
+        -8.696474473324305e-11,
+        2.8256528204112704e-11,
+        -1.2201204742584253e-17
+      ],
+      "com_offset": 9.144013458360661e-11,
+      "k_min": 0.03398535681535584,
+      "k_max": 1.6464485768749537,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9650079490992625,
+      "r_max": 1.0423867601818515,
+      "radius_range": 0.07423234257991705,
+      "inner_radius": 0.03223457952096065,
+      "normal_miss_min": 0.00048533761329315396,
+      "normal_miss_median": 0.0644691590419213,
+      "normal_miss_max": 0.18025619461862208,
+      "normal_miss_ge_inner_fraction": 0.853125,
+      "normals_near_com": 470,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06428445749030859,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0392,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.946753978729248,
+      "k_min_confirm": 0.033761095135924936,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796327940349,
+          "phi": 2.8274333933997493,
+          "radius": 0.9650055637900878
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963251732655,
+          "phi": 5.969026033889815,
+          "radius": 1.0424232425346673
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184879080898149,
+      "com": [
+        -8.696502241277827e-11,
+        2.8256605727290805e-11,
+        5.994998775438232e-17
+      ],
+      "com_offset": 9.144042262854095e-11,
+      "k_min": 0.03672616415547517,
+      "k_max": 1.6462661552056455,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9652851151051849,
+      "r_max": 1.0426066958310631,
+      "radius_range": 0.07416179181953662,
+      "inner_radius": 0.03214273177614587,
+      "normal_miss_min": 0.00021787550376777922,
+      "normal_miss_median": 0.06428546355229174,
+      "normal_miss_max": 0.1804097890667187,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06439293481695563,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0392,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6431341171264648,
+      "k_min_confirm": 0.03652948880451503,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963138877037,
+          "phi": 2.827433330062174,
+          "radius": 0.9652836393639397
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963255271573,
+          "phi": 5.9690260354998745,
+          "radius": 1.0426438752311138
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184971333276838,
+      "com": [
+        -8.651940153685999e-11,
+        2.8111860330183173e-11,
+        -7.042720505975221e-18
+      ],
+      "com_offset": 9.097188320310945e-11,
+      "k_min": 0.029407402253982865,
+      "k_max": 1.644476449750844,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9641200141640109,
+      "r_max": 1.0413286462484581,
+      "radius_range": 0.07414434661199688,
+      "inner_radius": 0.031770379819074004,
+      "normal_miss_min": 0.0019519364766337661,
+      "normal_miss_median": 0.06354075963814801,
+      "normal_miss_max": 0.17876962694659485,
+      "normal_miss_ge_inner_fraction": 0.85875,
+      "normals_near_com": 452,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06355179093559335,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039,
+        "polar": -0.02,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.9534173011779785,
+      "k_min_confirm": 0.029082570764749183,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796326316717,
+          "phi": 2.8274333860580896,
+          "radius": 0.9641141027335821
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963243327512,
+          "phi": 5.969026030029406,
+          "radius": 1.041362250582417
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184865228747645,
+      "com": [
+        -8.696526752941237e-11,
+        2.82567394647251e-11,
+        2.9362411025858444e-17
+      ],
+      "com_offset": 9.14406970754296e-11,
+      "k_min": 0.03945904627668454,
+      "k_max": 1.64608408527253,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9655620425653533,
+      "r_max": 1.042826492383429,
+      "radius_range": 0.0740913760653358,
+      "inner_radius": 0.0321110470959958,
+      "normal_miss_min": 0.0004928703188681944,
+      "normal_miss_median": 0.0642220941919916,
+      "normal_miss_max": 0.18056321915028986,
+      "normal_miss_ge_inner_fraction": 0.8525,
+      "normals_near_com": 472,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06446552068283185,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0392,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.7617840766906738,
+      "k_min_confirm": 0.03928971559777154,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707964197684905,
+          "phi": 2.827433806696961,
+          "radius": 0.9655614748241218
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963272007375,
+          "phi": 5.969026043762491,
+          "radius": 1.0428643679529002
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185316210839813,
+      "com": [
+        -8.207570850911009e-11,
+        2.6667994928168236e-11,
+        9.743967651135337e-18
+      ],
+      "com_offset": 8.629950104584213e-11,
+      "k_min": 0.007554979666635753,
+      "k_max": 1.6218234716576696,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9579499357261426,
+      "r_max": 1.0328347746800535,
+      "radius_range": 0.0725041805230738,
+      "inner_radius": 0.029363514819161253,
+      "normal_miss_min": 0.0005241796227039794,
+      "normal_miss_median": 0.058727029638322506,
+      "normal_miss_max": 0.17222313153487023,
+      "normal_miss_ge_inner_fraction": 0.85875,
+      "normals_near_com": 452,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.05911132544276619,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.037,
+        "polar": 0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5488433837890625,
+      "k_min_confirm": 0.007503239494911506,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.570796330767062,
+          "phi": 5.9690260577883265,
+          "radius": 1.0328459847661542
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5707963266780292,
+          "phi": 2.827433387653958,
+          "radius": 0.9579173136322138
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185370427206367,
+      "com": [
+        -8.207469772601068e-11,
+        2.6667677104532885e-11,
+        8.489738061682662e-17
+      ],
+      "com_offset": 8.629844152112399e-11,
+      "k_min": 0.03753173897504175,
+      "k_max": 1.6202320022910552,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9607720372699692,
+      "r_max": 1.035089042965238,
+      "radius_range": 0.0717976933485563,
+      "inner_radius": 0.030016486756420116,
+      "normal_miss_min": 0.001692862054854375,
+      "normal_miss_median": 0.06003297351284023,
+      "normal_miss_max": 0.1692215357539324,
+      "normal_miss_ge_inner_fraction": 0.849375,
+      "normals_near_com": 482,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.059963736566575,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.037,
+        "polar": 0.0,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5948586463928223,
+      "k_min_confirm": 0.03758450619845713,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.5707963274358383,
+          "phi": 5.969026044851004,
+          "radius": 1.03510753976498
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5707963270599052,
+          "phi": 2.827433389462584,
+          "radius": 0.9607489061857661
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185361382036657,
+      "com": [
+        -8.207484863048956e-11,
+        2.6667749586557604e-11,
+        1.642029134974758e-16
+      ],
+      "com_offset": 8.62986074381046e-11,
+      "k_min": 0.06603304638863235,
+      "k_max": 1.6187996920608063,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9635694873860277,
+      "r_max": 1.037328678368125,
+      "radius_range": 0.07110493763474442,
+      "inner_radius": 0.02982849214353483,
+      "normal_miss_min": 0.0006449611204250012,
+      "normal_miss_median": 0.05965698428706966,
+      "normal_miss_max": 0.16877625209465416,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.059879035378485414,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.037,
+        "polar": -0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5444743633270264,
+      "k_min_confirm": 0.06596341248051936,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963268018652,
+          "phi": 2.8274333882505402,
+          "radius": 0.96355568135672
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963262570794,
+          "phi": 5.969026039284387,
+          "radius": 1.0373543676994705
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.1852886180758375,
+      "com": [
+        -8.207627461688922e-11,
+        2.6668200038279852e-11,
+        -1.2554839772695292e-16
+      ],
+      "com_offset": 8.630010282893344e-11,
+      "k_min": 0.0931095077431144,
+      "k_max": 1.6175757684322047,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9663427827413931,
+      "r_max": 1.039553900619882,
+      "radius_range": 0.07042551409295215,
+      "inner_radius": 0.03027046254081884,
+      "normal_miss_min": 0.001578002529927977,
+      "normal_miss_median": 0.06054092508163768,
+      "normal_miss_max": 0.1700472957715457,
+      "normal_miss_ge_inner_fraction": 0.8575,
+      "normals_near_com": 456,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.060570111137229536,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.037,
+        "polar": -0.02,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6809182167053223,
+      "k_min_confirm": 0.09290343903547406,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963277433452,
+          "phi": 2.8274333925401987,
+          "radius": 0.9663381408152636
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963133286347,
+          "phi": 5.969025978150194,
+          "radius": 1.039586690415236
+        }
+      ]
+    },
     {
       "name": "sloan2",
       "volume": 4.1855940014849375,
@@ -360,7 +2013,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.18418407440185547,
+      "seconds": 0.17270421981811523,
       "k_min_confirm": 0.0002506469612463486,
       "confirmed": true,
       "equilibria": [
@@ -375,6 +2028,270 @@
           "theta": 1.5707963263982443,
           "phi": 3.1415926555350038,
           "radius": 0.9623942878713141
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185767192630628,
+      "com": [
+        -7.54128336464292e-11,
+        2.4503100473930352e-11,
+        1.411085522887566e-16
+      ],
+      "com_offset": 7.929374131316697e-11,
+      "k_min": 0.10670661080234245,
+      "k_max": 1.578582515155875,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9613426359591567,
+      "r_max": 1.0301025808209938,
+      "radius_range": 0.06675058012866573,
+      "inner_radius": 0.026974186671723032,
+      "normal_miss_min": 0.0004974852215482933,
+      "normal_miss_median": 0.053948373343446064,
+      "normal_miss_max": 0.15867678225037973,
+      "normal_miss_ge_inner_fraction": 0.85875,
+      "normals_near_com": 452,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.05429634013195998,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.034,
+        "polar": 0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5984623432159424,
+      "k_min_confirm": 0.10665220805280924,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.5707963032900512,
+          "phi": 5.9690259324742385,
+          "radius": 1.030112358721409
+        },
+        {
+          "kind": "stable",
+          "theta": 1.570796326811689,
+          "phi": 2.8274333883175586,
+          "radius": 0.961312230324692
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185819093449228,
+      "com": [
+        -7.541189699361292e-11,
+        2.450279828776011e-11,
+        -1.7893503302021956e-17
+      ],
+      "com_offset": 7.92927571226166e-11,
+      "k_min": 0.13438965125025895,
+      "k_max": 1.577876678883227,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9641351365967106,
+      "r_max": 1.0323747551103641,
+      "radius_range": 0.06609965826446282,
+      "inner_radius": 0.027525583951028925,
+      "normal_miss_min": 0.0015678340810833461,
+      "normal_miss_median": 0.05505116790205785,
+      "normal_miss_max": 0.15566419327801947,
+      "normal_miss_ge_inner_fraction": 0.85125,
+      "normals_near_com": 476,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.054958011657025636,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.034,
+        "polar": 0.0,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.655207633972168,
+      "k_min_confirm": 0.1343312827253038,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.5707963272969971,
+          "phi": 5.969026044222649,
+          "radius": 1.0323918866195811
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5707963288182794,
+          "phi": 2.827433397803633,
+          "radius": 0.9641141027335821
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185807806487448,
+      "com": [
+        -7.541211522794944e-11,
+        2.4502863030140947e-11,
+        -2.3289592103295176e-17
+      ],
+      "com_offset": 7.929298468230286e-11,
+      "k_min": 0.16078547874698867,
+      "k_max": 1.5771682202156492,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9669035815048156,
+      "r_max": 1.0346320250681238,
+      "radius_range": 0.06546138329600684,
+      "inner_radius": 0.027400218909663904,
+      "normal_miss_min": 0.0006010846104268958,
+      "normal_miss_median": 0.05480043781932781,
+      "normal_miss_max": 0.1554862900264586,
+      "normal_miss_ge_inner_fraction": 0.855625,
+      "normals_near_com": 462,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.054924149213372256,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.034,
+        "polar": -0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5976405143737793,
+      "k_min_confirm": 0.1605241619699194,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963270845948,
+          "phi": 2.8274333895606336,
+          "radius": 0.9668917578517356
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963268502774,
+          "phi": 5.969026042072484,
+          "radius": 1.034656414122974
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185732873528387,
+      "com": [
+        -7.541348845066414e-11,
+        2.4503293950908253e-11,
+        4.641858068200566e-17
+      ],
+      "com_offset": 7.929442385656904e-11,
+      "k_min": 0.18552407136370577,
+      "k_max": 1.5764616246537186,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9696484487260475,
+      "r_max": 1.0368746168365324,
+      "radius_range": 0.06483538801980661,
+      "inner_radius": 0.027852894679969105,
+      "normal_miss_min": 0.0007469132966690625,
+      "normal_miss_median": 0.05570578935993821,
+      "normal_miss_max": 0.15700762104626848,
+      "normal_miss_ge_inner_fraction": 0.854375,
+      "normals_near_com": 466,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.055511467292160346,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.034,
+        "polar": -0.02,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6470458507537842,
+      "k_min_confirm": 0.18547147294343228,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796337946979,
+          "phi": 2.8274334388755147,
+          "radius": 0.969645678525642
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963279349375,
+          "phi": 5.969026047261367,
+          "radius": 1.0369061695530841
         }
       ]
     },
@@ -419,7 +2336,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5094809532165527,
+      "seconds": 0.568289041519165,
       "k_min_confirm": 0.00014876661264964143,
       "confirmed": true,
       "equilibria": [
@@ -478,7 +2395,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.533625602722168,
+      "seconds": 0.7254757881164551,
       "k_min_confirm": 0.011713325760288431,
       "confirmed": true,
       "equilibria": [
@@ -537,7 +2454,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5216436386108398,
+      "seconds": 0.5087757110595703,
       "k_min_confirm": 0.15917172691996542,
       "confirmed": true,
       "equilibria": [
@@ -596,7 +2513,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.5577292442321777,
+      "seconds": 0.5490491390228271,
       "k_min_confirm": 0.2860647259840582,
       "confirmed": true,
       "equilibria": [
@@ -655,7 +2572,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.5660429000854492,
+      "seconds": 0.8530285358428955,
       "k_min_confirm": 0.3555512405468838,
       "confirmed": true,
       "equilibria": [
@@ -714,7 +2631,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5280227661132812,
+      "seconds": 0.5107760429382324,
       "k_min_confirm": 0.2988839783382109,
       "confirmed": true,
       "equilibria": [
@@ -773,7 +2690,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5157008171081543,
+      "seconds": 0.5107324123382568,
       "k_min_confirm": 0.431340417674155,
       "confirmed": true,
       "equilibria": [
@@ -832,7 +2749,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.5737111568450928,
+      "seconds": 0.7468714714050293,
       "k_min_confirm": 0.5432312910145342,
       "confirmed": true,
       "equilibria": [
@@ -891,7 +2808,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5012266635894775,
+      "seconds": 0.49355053901672363,
       "k_min_confirm": 0.1330937023384473,
       "confirmed": true,
       "equilibria": [
@@ -950,7 +2867,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5348927974700928,
+      "seconds": 0.7794899940490723,
       "k_min_confirm": 0.5570228661685778,
       "confirmed": true,
       "equilibria": [
@@ -1009,7 +2926,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5041952133178711,
+      "seconds": 0.49843835830688477,
       "k_min_confirm": 0.36639837649165646,
       "confirmed": true,
       "equilibria": [
@@ -1068,7 +2985,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5177922248840332,
+      "seconds": 0.5037639141082764,
       "k_min_confirm": 0.6763539568299798,
       "confirmed": true,
       "equilibria": [
@@ -1127,7 +3044,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.6728041172027588,
+      "seconds": 0.6501283645629883,
       "k_min_confirm": 0.7420429170932904,
       "confirmed": true,
       "equilibria": [
@@ -1186,7 +3103,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5524983406066895,
+      "seconds": 0.5405290126800537,
       "k_min_confirm": 0.31943927407791034,
       "confirmed": true,
       "equilibria": [
@@ -1245,7 +3162,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5674111843109131,
+      "seconds": 0.8153014183044434,
       "k_min_confirm": 0.5881952287153109,
       "confirmed": true,
       "equilibria": [
@@ -1304,7 +3221,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.521003007888794,
+      "seconds": 0.5064446926116943,
       "k_min_confirm": 0.7897241756549872,
       "confirmed": true,
       "equilibria": [
@@ -1324,60 +3241,68 @@
     }
   ],
   "best": {
-    "name": "sloan2",
-    "volume": 4.1855940014849375,
+    "name": "shaped_helical",
+    "volume": 4.184666287574449,
     "com": [
-      -1.1116951154368958e-09,
-      -2.323951451620665e-17,
-      1.1483545774530272e-17
+      -8.963176472319361e-11,
+      2.912309011979323e-11,
+      -2.8692572138628885e-18
     ],
-    "com_offset": 1.1116951154368962e-09,
-    "k_min": 0.0015138004085266032,
-    "k_max": 1.6405209622422612,
+    "com_offset": 9.424440368276271e-11,
+    "k_min": 0.0008032508940878319,
+    "k_max": 1.6621069146169754,
     "k_neg_fraction": 0.0,
     "plane_violation": 0.0,
     "convex": true,
-    "r_min": 0.9624279487353794,
-    "r_max": 1.0337588184947144,
-    "radius_range": 0.06900146193016463,
-    "inner_radius": 0.01818100657426464,
-    "normal_miss_min": 0.0023769369733225363,
-    "normal_miss_median": 0.03636201314852928,
-    "normal_miss_max": 0.16930025431261622,
-    "normal_miss_ge_inner_fraction": 0.95125,
-    "normals_near_com": 156,
+    "r_min": 0.9642269828866038,
+    "r_max": 1.04388244551955,
+    "radius_range": 0.07630692802128772,
+    "inner_radius": 0.03321030499046515,
+    "normal_miss_min": 0.0002497309799145331,
+    "normal_miss_median": 0.0664206099809303,
+    "normal_miss_max": 0.18575731140879598,
+    "normal_miss_ge_inner_fraction": 0.85,
+    "normals_near_com": 480,
     "counts": {
       "stable": 1,
       "unstable": 1,
       "saddle": 0,
       "degenerate": 0
     },
-    "median_grad": 0.03636761533544905,
+    "median_grad": 0.0664531390980205,
     "kept": true,
     "reasons": [],
     "solved": false,
     "certificate": "continuous-radial",
     "params": {
-      "family": "sloan2",
-      "beta": 0.03553710937500001,
-      "power": 4.0,
-      "polar": 0.0
+      "family": "shaped_helical",
+      "beta": 0.0404,
+      "polar": -0.026,
+      "envelope_power": 1.0,
+      "winding": 3.8,
+      "phase_coeffs": [
+        -0.402195258,
+        -2.82324964e-05,
+        0.000112730609,
+        -0.0129986498
+      ],
+      "power": 4.0
     },
-    "seconds": 0.18418407440185547,
-    "k_min_confirm": 0.0002506469612463486,
+    "seconds": 0.6778566837310791,
+    "k_min_confirm": 0.0005595231418738052,
     "confirmed": true,
     "equilibria": [
       {
-        "kind": "unstable",
-        "theta": 1.5707963046440967,
-        "phi": 1.0955151184003026e-07,
-        "radius": 1.0337859786568024
+        "kind": "stable",
+        "theta": 1.5707961341024477,
+        "phi": 2.8274325196444376,
+        "radius": 0.9642256706464295
       },
       {
-        "kind": "stable",
-        "theta": 1.5707963263982443,
-        "phi": 3.1415926555350038,
-        "radius": 0.9623942878713141
+        "kind": "unstable",
+        "theta": 1.5707963269967713,
+        "phi": 5.969026042778488,
+        "radius": 1.0439207910881085
       }
     ]
   },
@@ -1426,7 +3351,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5215215682983398,
+      "seconds": 0.5048818588256836,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -1497,7 +3422,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.521003007888794,
+      "seconds": 0.5064446926116943,
       "k_min_confirm": 0.7897241756549872,
       "confirmed": true,
       "equilibria": [
@@ -1556,7 +3481,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5177922248840332,
+      "seconds": 0.5037639141082764,
       "k_min_confirm": 0.6763539568299798,
       "confirmed": true,
       "equilibria": [
@@ -1615,7 +3540,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5348927974700928,
+      "seconds": 0.7794899940490723,
       "k_min_confirm": 0.5570228661685778,
       "confirmed": true,
       "equilibria": [
@@ -1674,7 +3599,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5157008171081543,
+      "seconds": 0.5107324123382568,
       "k_min_confirm": 0.431340417674155,
       "confirmed": true,
       "equilibria": [
@@ -1733,7 +3658,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5280227661132812,
+      "seconds": 0.5107760429382324,
       "k_min_confirm": 0.2988839783382109,
       "confirmed": true,
       "equilibria": [
@@ -1792,7 +3717,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5216436386108398,
+      "seconds": 0.5087757110595703,
       "k_min_confirm": 0.15917172691996542,
       "confirmed": true,
       "equilibria": [
@@ -1851,7 +3776,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.533625602722168,
+      "seconds": 0.7254757881164551,
       "k_min_confirm": 0.011713325760288431,
       "confirmed": true,
       "equilibria": [
@@ -1912,7 +3837,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5349032878875732,
+      "seconds": 0.5117576122283936,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -1973,7 +3898,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.6077597141265869,
+      "seconds": 0.5151817798614502,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2034,7 +3959,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5824060440063477,
+      "seconds": 0.5079813003540039,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2105,7 +4030,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5674111843109131,
+      "seconds": 0.8153014183044434,
       "k_min_confirm": 0.5881952287153109,
       "confirmed": true,
       "equilibria": [
@@ -2164,7 +4089,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5041952133178711,
+      "seconds": 0.49843835830688477,
       "k_min_confirm": 0.36639837649165646,
       "confirmed": true,
       "equilibria": [
@@ -2223,7 +4148,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5012266635894775,
+      "seconds": 0.49355053901672363,
       "k_min_confirm": 0.1330937023384473,
       "confirmed": true,
       "equilibria": [
@@ -2284,7 +4209,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5079059600830078,
+      "seconds": 0.4941229820251465,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2345,7 +4270,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.520129919052124,
+      "seconds": 0.7716407775878906,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2406,7 +4331,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5081605911254883,
+      "seconds": 0.49800920486450195,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2467,7 +4392,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5092723369598389,
+      "seconds": 0.4987046718597412,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2528,7 +4453,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5495655536651611,
+      "seconds": 0.5303475856781006,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2589,7 +4514,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5653469562530518,
+      "seconds": 0.664567232131958,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2650,7 +4575,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5565340518951416,
+      "seconds": 0.540647029876709,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2721,7 +4646,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5524983406066895,
+      "seconds": 0.5405290126800537,
       "k_min_confirm": 0.31943927407791034,
       "confirmed": true,
       "equilibria": [
@@ -2782,7 +4707,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5053036212921143,
+      "seconds": 0.48943567276000977,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2843,7 +4768,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5254969596862793,
+      "seconds": 0.7401754856109619,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2904,7 +4829,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5094497203826904,
+      "seconds": 0.5046114921569824,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -2965,7 +4890,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5139193534851074,
+      "seconds": 0.49935364723205566,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3026,7 +4951,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5164225101470947,
+      "seconds": 0.4980480670928955,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3087,7 +5012,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5711615085601807,
+      "seconds": 0.5455729961395264,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3148,7 +5073,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5332071781158447,
+      "seconds": 0.8030469417572021,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3209,7 +5134,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5030758380889893,
+      "seconds": 0.5101380348205566,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3270,7 +5195,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5741899013519287,
+      "seconds": 0.5667586326599121,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3343,7 +5268,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5930283069610596,
+      "seconds": 0.5585474967956543,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3404,7 +5329,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.565352201461792,
+      "seconds": 0.8472988605499268,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3465,7 +5390,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5744109153747559,
+      "seconds": 0.5610878467559814,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3526,7 +5451,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5660295486450195,
+      "seconds": 0.5596842765808105,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3587,7 +5512,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5921041965484619,
+      "seconds": 0.5621180534362793,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3648,7 +5573,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5700912475585938,
+      "seconds": 0.8423047065734863,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3709,7 +5634,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.6053967475891113,
+      "seconds": 0.6101131439208984,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3770,7 +5695,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5547618865966797,
+      "seconds": 0.5408539772033691,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3831,7 +5756,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.6047687530517578,
+      "seconds": 0.5604970455169678,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -3890,7 +5815,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5112748146057129,
+      "seconds": 0.7882673740386963,
       "k_min_confirm": 0.08644302821815221,
       "confirmed": true,
       "equilibria": [
@@ -3951,7 +5876,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.6385650634765625,
+      "seconds": 0.5001177787780762,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -4012,7 +5937,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5763063430786133,
+      "seconds": 0.49359774589538574,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -4073,7 +5998,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5378599166870117,
+      "seconds": 0.4980771541595459,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -4132,7 +6057,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5218582153320312,
+      "seconds": 0.49561023712158203,
       "k_min_confirm": 0.03997576549324567,
       "confirmed": true,
       "equilibria": [
@@ -4191,7 +6116,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5104901790618896,
+      "seconds": 0.7521638870239258,
       "k_min_confirm": 0.01644383010571894,
       "confirmed": true,
       "equilibria": [
@@ -4250,7 +6175,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5075407028198242,
+      "seconds": 0.5013670921325684,
       "k_min_confirm": 0.004602360983115005,
       "confirmed": true,
       "equilibria": [
@@ -4311,7 +6236,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.532630443572998,
+      "seconds": 0.4989147186279297,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -4370,7 +6295,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5058305263519287,
+      "seconds": 0.49581122398376465,
       "k_min_confirm": 0.0016340901410331528,
       "confirmed": true,
       "equilibria": [
@@ -4429,7 +6354,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5094809532165527,
+      "seconds": 0.568289041519165,
       "k_min_confirm": 0.00014876661264964143,
       "confirmed": true,
       "equilibria": [
@@ -4490,7 +6415,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5349507331848145,
+      "seconds": 0.4975593090057373,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -4551,7 +6476,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.5386910438537598,
+      "seconds": 0.5683677196502686,
       "k_min_confirm": -0.00022270256147508338,
       "confirmed": false,
       "equilibria": [
@@ -4609,7 +6534,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.19162964820861816,
+      "seconds": 0.171950101852417,
       "k_min_confirm": 0.18860849216157946,
       "confirmed": true,
       "equilibria": [
@@ -4669,7 +6594,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.18749022483825684,
+      "seconds": 0.16915440559387207,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -4727,7 +6652,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.1880495548248291,
+      "seconds": 0.17086029052734375,
       "k_min_confirm": 0.019155927216254642,
       "confirmed": true,
       "equilibria": [
@@ -4787,7 +6712,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.18644070625305176,
+      "seconds": 0.36144375801086426,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -4847,7 +6772,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.184767484664917,
+      "seconds": 0.18026971817016602,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -4907,7 +6832,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.18297290802001953,
+      "seconds": 0.16948890686035156,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -4965,7 +6890,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.1863875389099121,
+      "seconds": 0.17035627365112305,
       "k_min_confirm": 0.00817357541580653,
       "confirmed": true,
       "equilibria": [
@@ -5023,7 +6948,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.18188166618347168,
+      "seconds": 0.16726899147033691,
       "k_min_confirm": 0.002664577256875716,
       "confirmed": true,
       "equilibria": [
@@ -5083,7 +7008,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.20241045951843262,
+      "seconds": 0.1701982021331787,
       "k_min_confirm": -9.439349340946424e-05,
       "confirmed": false,
       "equilibria": [
@@ -5141,7 +7066,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.18239712715148926,
+      "seconds": 0.16890788078308105,
       "k_min_confirm": 0.0012854603591206488,
       "confirmed": true,
       "equilibria": [
@@ -5199,7 +7124,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.18828463554382324,
+      "seconds": 0.16994237899780273,
       "k_min_confirm": 0.0005956388171558843,
       "confirmed": true,
       "equilibria": [
@@ -5257,7 +7182,7 @@
         "power": 4.0,
         "polar": 0.0
       },
-      "seconds": 0.18418407440185547,
+      "seconds": 0.17270421981811523,
       "k_min_confirm": 0.0002506469612463486,
       "confirmed": true,
       "equilibria": [
@@ -5318,7 +7243,7 @@
         "power": 4.0,
         "polar": -0.04
       },
-      "seconds": 0.2986867427825928,
+      "seconds": 0.27191948890686035,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -5391,7 +7316,7 @@
         "power": 4.0,
         "polar": -0.04
       },
-      "seconds": 0.5151433944702148,
+      "seconds": 0.4975733757019043,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -5464,7 +7389,7 @@
         "power": 4.0,
         "polar": -0.04
       },
-      "seconds": 0.5779178142547607,
+      "seconds": 0.6923511028289795,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -5537,7 +7462,7 @@
         "power": 4.0,
         "polar": -0.02
       },
-      "seconds": 0.5401840209960938,
+      "seconds": 0.5101606845855713,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -5610,7 +7535,7 @@
         "power": 4.0,
         "polar": -0.02
       },
-      "seconds": 0.526630163192749,
+      "seconds": 0.5159413814544678,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -5683,7 +7608,7 @@
         "power": 4.0,
         "polar": -0.02
       },
-      "seconds": 0.6563751697540283,
+      "seconds": 0.6473865509033203,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -5750,7 +7675,7 @@
         "power": 4.0,
         "polar": 0.02
       },
-      "seconds": 0.572260856628418,
+      "seconds": 0.724083423614502,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -5823,7 +7748,7 @@
         "power": 4.0,
         "polar": 0.02
       },
-      "seconds": 0.6125278472900391,
+      "seconds": 0.6691606044769287,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -5896,7 +7821,7 @@
         "power": 4.0,
         "polar": 0.02
       },
-      "seconds": 0.8516874313354492,
+      "seconds": 0.8128938674926758,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -5963,7 +7888,7 @@
         "power": 4.0,
         "polar": 0.04
       },
-      "seconds": 0.3474466800689697,
+      "seconds": 0.39945387840270996,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -6036,7 +7961,7 @@
         "power": 4.0,
         "polar": 0.04
       },
-      "seconds": 0.5833837985992432,
+      "seconds": 0.5446884632110596,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -6110,7 +8035,7 @@
         "power": 4.0,
         "polar": 0.04
       },
-      "seconds": 0.7345643043518066,
+      "seconds": 0.5693888664245605,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -6181,7 +8106,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.6728041172027588,
+      "seconds": 0.6501283645629883,
       "k_min_confirm": 0.7420429170932904,
       "confirmed": true,
       "equilibria": [
@@ -6240,7 +8165,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.5737111568450928,
+      "seconds": 0.7468714714050293,
       "k_min_confirm": 0.5432312910145342,
       "confirmed": true,
       "equilibria": [
@@ -6299,7 +8224,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.5577292442321777,
+      "seconds": 0.5490491390228271,
       "k_min_confirm": 0.2860647259840582,
       "confirmed": true,
       "equilibria": [
@@ -6360,7 +8285,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.4987833499908447,
+      "seconds": 0.4473428726196289,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -6445,7 +8370,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.5210833549499512,
+      "seconds": 0.5116338729858398,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -6528,7 +8453,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.5660429000854492,
+      "seconds": 0.8530285358428955,
       "k_min_confirm": 0.3555512405468838,
       "confirmed": true,
       "equilibria": [
@@ -6589,7 +8514,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.4127349853515625,
+      "seconds": 0.40781331062316895,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -6674,7 +8599,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.4583418369293213,
+      "seconds": 0.4477498531341553,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -6759,7 +8684,7 @@
         "k1": 5.0,
         "k2": 7.0
       },
-      "seconds": 0.5744814872741699,
+      "seconds": 0.5224285125732422,
       "k_min_confirm": null,
       "confirmed": false,
       "equilibria": [
@@ -6798,6 +8723,3186 @@
           "theta": 2.124809432307253,
           "phi": 0.9142096840777469,
           "radius": 0.9776111054026541
+        }
+      ]
+    },
+    {
+      "name": "helical",
+      "volume": 4.182548350382925,
+      "com": [
+        -3.658185177502915e-17,
+        -0.015338120022693906,
+        -1.3621125143925285e-16
+      ],
+      "com_offset": 0.015338120022693906,
+      "k_min": 0.31760553127797786,
+      "k_max": 1.5224301253974655,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9498200054597379,
+      "r_max": 1.045207551373463,
+      "radius_range": 0.09126182238961102,
+      "inner_radius": 0.03964292897700457,
+      "normal_miss_min": 0.0019640553882792153,
+      "normal_miss_median": 0.07928585795400914,
+      "normal_miss_max": 0.1609903699028737,
+      "normal_miss_ge_inner_fraction": 0.88375,
+      "normals_near_com": 372,
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "median_grad": 0.07962470134769718,
+      "kept": false,
+      "reasons": [
+        "equilibrium counts S=2 U=2 saddle=2 degenerate=0"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "helical",
+        "beta": 0.052,
+        "winding": 3.0,
+        "power": 4.0,
+        "polar": 0.0
+      },
+      "seconds": 104.63401079177856,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 2.1905594995388094,
+          "phi": 0.5956786747182177,
+          "radius": 1.0452243770764587
+        },
+        {
+          "kind": "stable",
+          "theta": 0.9847807860597445,
+          "phi": 5.885715219998854,
+          "radius": 0.9497789900144814
+        },
+        {
+          "kind": "unstable",
+          "theta": 0.9510331473518185,
+          "phi": 2.5459139546977303,
+          "radius": 1.0452243770764584
+        },
+        {
+          "kind": "stable",
+          "theta": 2.156811867018582,
+          "phi": 3.5390627389992995,
+          "radius": 0.9497789900144814
+        },
+        {
+          "kind": "saddle",
+          "theta": 1.5707963269878344,
+          "phi": 1.5707963274388288,
+          "radius": 0.9587064565972683
+        },
+        {
+          "kind": "saddle",
+          "theta": 1.5707963268625267,
+          "phi": 4.712388980653194,
+          "radius": 1.033037067170673
+        }
+      ]
+    },
+    {
+      "name": "helical",
+      "volume": 4.181146709342122,
+      "com": [
+        -2.6628387859083788e-17,
+        -0.017113638165072956,
+        -4.114350205356862e-17
+      ],
+      "com_offset": 0.017113638165072956,
+      "k_min": 0.20051793160589176,
+      "k_max": 1.5898747650089111,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9435996489607701,
+      "r_max": 1.0501680739062644,
+      "radius_range": 0.10147749450151956,
+      "inner_radius": 0.04422204354578489,
+      "normal_miss_min": 0.0022762023291558993,
+      "normal_miss_median": 0.08844408709156978,
+      "normal_miss_max": 0.17974392540464137,
+      "normal_miss_ge_inner_fraction": 0.885,
+      "normals_near_com": 368,
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "median_grad": 0.0887473659667389,
+      "kept": false,
+      "reasons": [
+        "equilibrium counts S=2 U=2 saddle=2 degenerate=0"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "helical",
+        "beta": 0.058,
+        "winding": 3.0,
+        "power": 4.0,
+        "polar": 0.0
+      },
+      "seconds": 111.42910265922546,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 2.1916749093141576,
+          "phi": 0.6043336093766998,
+          "radius": 1.0501930079214157
+        },
+        {
+          "kind": "stable",
+          "theta": 0.9880332073589414,
+          "phi": 5.9013833112836345,
+          "radius": 0.9435647172515887
+        },
+        {
+          "kind": "unstable",
+          "theta": 0.949917744680133,
+          "phi": 2.537259045601805,
+          "radius": 1.0501930079214161
+        },
+        {
+          "kind": "saddle",
+          "theta": 1.5707963284825652,
+          "phi": 1.5707963327138634,
+          "radius": 0.9532525658933593
+        },
+        {
+          "kind": "saddle",
+          "theta": 1.5707963267236063,
+          "phi": 4.712388980193874,
+          "radius": 1.0364303590371933
+        },
+        {
+          "kind": "stable",
+          "theta": 2.153559439961254,
+          "phi": 3.5233946275017005,
+          "radius": 0.9435647172515889
+        }
+      ]
+    },
+    {
+      "name": "helical",
+      "volume": 4.181146709342122,
+      "com": [
+        0.0071515121706016115,
+        -0.0071515121706016115,
+        2.0710641272702754e-17
+      ],
+      "com_offset": 0.01011376550314105,
+      "k_min": -0.07973741950019854,
+      "k_max": 1.7002255476003283,
+      "k_neg_fraction": 0.016581632653061226,
+      "plane_violation": 0.0,
+      "convex": false,
+      "r_min": 0.9425008009578044,
+      "r_max": 1.049839083553357,
+      "radius_range": 0.10224260486878445,
+      "inner_radius": 0.04649298637677256,
+      "normal_miss_min": 0.0013462490843808178,
+      "normal_miss_median": 0.09298597275354512,
+      "normal_miss_max": 0.20795853689192872,
+      "normal_miss_ge_inner_fraction": 0.858125,
+      "normals_near_com": 454,
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "median_grad": 0.09303067389427239,
+      "kept": false,
+      "reasons": [
+        "not strictly convex",
+        "equilibrium counts S=2 U=2 saddle=2 degenerate=0"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "helical",
+        "beta": 0.058,
+        "winding": 3.5,
+        "power": 4.0,
+        "polar": 0.0
+      },
+      "seconds": 127.37854719161987,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "saddle",
+          "theta": 1.5707963270516507,
+          "phi": 5.497787144684126,
+          "radius": 1.043430231699125
+        },
+        {
+          "kind": "stable",
+          "theta": 1.1087433412063437,
+          "phi": 0.6089136577913958,
+          "radius": 0.9424445221419673
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.0450833103272323,
+          "phi": 3.4607662894619,
+          "radius": 1.0499152469122315
+        },
+        {
+          "kind": "saddle",
+          "theta": 1.5707962986384538,
+          "phi": 2.3561943825662914,
+          "radius": 0.9462526932314275
+        },
+        {
+          "kind": "unstable",
+          "theta": 2.096509342735256,
+          "phi": 1.2516226888847184,
+          "radius": 1.049915246912232
+        },
+        {
+          "kind": "stable",
+          "theta": 2.0328493123706672,
+          "phi": 4.103475322674106,
+          "radius": 0.9424445221419674
+        }
+      ]
+    },
+    {
+      "name": "helical",
+      "volume": 4.182548350382925,
+      "com": [
+        0.004463796142236337,
+        -5.754635538684329e-18,
+        7.536371439026012e-17
+      ],
+      "com_offset": 0.004463796142236337,
+      "k_min": -0.1989936704767742,
+      "k_max": 1.7203069143275018,
+      "k_neg_fraction": 0.042091836734693876,
+      "plane_violation": 0.0029501207339990287,
+      "convex": false,
+      "r_min": 0.9475300637461846,
+      "r_max": 1.0451348678815902,
+      "radius_range": 0.09338967355786637,
+      "inner_radius": 0.0440621872668705,
+      "normal_miss_min": 0.000774226910695891,
+      "normal_miss_median": 0.088124374533741,
+      "normal_miss_max": 0.21148258809556672,
+      "normal_miss_ge_inner_fraction": 0.826875,
+      "normals_near_com": 554,
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "median_grad": 0.08823196709876183,
+      "kept": false,
+      "reasons": [
+        "not strictly convex",
+        "equilibrium counts S=2 U=2 saddle=2 degenerate=0"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "helical",
+        "beta": 0.052,
+        "winding": 4.0,
+        "power": 4.0,
+        "polar": 0.0
+      },
+      "seconds": 120.1888313293457,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.1966473066414887,
+          "phi": 4.683748113791575,
+          "radius": 1.0451440638896705
+        },
+        {
+          "kind": "stable",
+          "theta": 1.3077370898025662,
+          "phi": 2.026355117230649,
+          "radius": 0.9475145554926896
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.9449453333062943,
+          "phi": 1.5994371353903576,
+          "radius": 1.0451440638896707
+        },
+        {
+          "kind": "saddle",
+          "theta": 1.5707963262710103,
+          "phi": 3.1415926513677275,
+          "radius": 0.9478321327168108
+        },
+        {
+          "kind": "saddle",
+          "theta": 1.570796325723151,
+          "phi": 6.283185302701539,
+          "radius": 1.0439113910511306
+        },
+        {
+          "kind": "stable",
+          "theta": 1.83385555378368,
+          "phi": 4.256830147587948,
+          "radius": 0.9475145554926895
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185657161103393,
+      "com": [
+        -7.5414839568719e-11,
+        2.450374271887747e-11,
+        1.6092425217694468e-16
+      ],
+      "com_offset": 7.929584752327491e-11,
+      "k_min": 0.19999260033352287,
+      "k_max": 1.5760389749940489,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9709406358988915,
+      "r_max": 1.0382132184352957,
+      "radius_range": 0.06479649973807075,
+      "inner_radius": 0.027825725260168046,
+      "normal_miss_min": 0.0007362489261165761,
+      "normal_miss_median": 0.05565145052033609,
+      "normal_miss_max": 0.15819871070827501,
+      "normal_miss_ge_inner_fraction": 0.851875,
+      "normals_near_com": 474,
+      "counts": {
+        "stable": 2,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "median_grad": 0.05611604501180925,
+      "kept": false,
+      "reasons": [
+        "equilibrium counts S=2 U=1 saddle=1 degenerate=0"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.034,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.9519312381744385,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.058854425868971,
+          "phi": 0.5279553522929499,
+          "radius": 0.9709368581466602
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963235482707,
+          "phi": 5.969026026399126,
+          "radius": 1.0382490251654222
+        },
+        {
+          "kind": "saddle",
+          "theta": 1.5707963949954213,
+          "phi": 2.827433693143069,
+          "radius": 0.9712868336416696
+        },
+        {
+          "kind": "stable",
+          "theta": 2.082738222011419,
+          "phi": 5.1269113991966595,
+          "radius": 0.9709368581466602
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185214172471932,
+      "com": [
+        -8.207778063290296e-11,
+        2.666866912552307e-11,
+        -2.3369973341679254e-17
+      ],
+      "com_offset": 8.630168009112056e-11,
+      "k_min": 0.10873434429888705,
+      "k_max": 1.6168425015953678,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9679444996816735,
+      "r_max": 1.0408822051368822,
+      "radius_range": 0.07007296800276933,
+      "inner_radius": 0.030247706338705084,
+      "normal_miss_min": 0.0006414350042440527,
+      "normal_miss_median": 0.06049541267741017,
+      "normal_miss_max": 0.17102885445339155,
+      "normal_miss_ge_inner_fraction": 0.854375,
+      "normals_near_com": 466,
+      "counts": {
+        "stable": 2,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "median_grad": 0.06076307219573582,
+      "kept": false,
+      "reasons": [
+        "equilibrium counts S=2 U=1 saddle=1 degenerate=0"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.037,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6115436553955078,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.2491553770987047,
+          "phi": 1.3710814861939227,
+          "radius": 0.9679396042419819
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963247958483,
+          "phi": 5.969026031886935,
+          "radius": 1.0409192118731034
+        },
+        {
+          "kind": "saddle",
+          "theta": 1.5707963268141614,
+          "phi": 2.8274333883167735,
+          "radius": 0.9679961477246685
+        },
+        {
+          "kind": "stable",
+          "theta": 1.8924372844816477,
+          "phi": 4.283785326510535,
+          "radius": 0.9679396042419819
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184897794441498,
+      "com": [
+        -8.652095053720469e-11,
+        2.8112352149145855e-11,
+        3.528990238554319e-17
+      ],
+      "com_offset": 9.097350837040556e-11,
+      "k_min": 0.04584136354701791,
+      "k_max": 1.643400851196999,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9657840148929314,
+      "r_max": 1.042650187997286,
+      "radius_range": 0.0737219193831428,
+      "inner_radius": 0.03190670512771356,
+      "normal_miss_min": 0.0005426844323875031,
+      "normal_miss_median": 0.06381341025542712,
+      "normal_miss_max": 0.1796964265728772,
+      "normal_miss_ge_inner_fraction": 0.854375,
+      "normals_near_com": 466,
+      "counts": {
+        "stable": 2,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06410964613659981,
+      "kept": false,
+      "reasons": [
+        "equilibrium counts S=2 U=1 saddle=0 degenerate=0"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.9879105091094971,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5659877901206842,
+          "phi": 2.8057967689424466,
+          "radius": 0.965783570638096
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963281693496,
+          "phi": 5.969026048496177,
+          "radius": 1.042687984966812
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5772144858203443,
+          "phi": 2.856312789832084,
+          "radius": 0.9657835706443855
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.18473327715739,
+      "com": [
+        -8.874288327891773e-11,
+        2.8834299784832128e-11,
+        5.615065530211003e-17
+      ],
+      "com_offset": 9.330978607166742e-11,
+      "k_min": 0.013757825007225515,
+      "k_max": 1.6567849873390932,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9646726188545474,
+      "r_max": 1.0435308172351543,
+      "radius_range": 0.07556863398585827,
+      "inner_radius": 0.032813251508017074,
+      "normal_miss_min": 0.00031276752846868617,
+      "normal_miss_median": 0.06562650301603415,
+      "normal_miss_max": 0.1840272293136112,
+      "normal_miss_ge_inner_fraction": 0.85125,
+      "normals_near_com": 476,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06566985403118894,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 1.0099375247955322,
+      "k_min_confirm": 0.013539467942661733,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707962411144352,
+          "phi": 2.827433002254624,
+          "radius": 0.9646715554687757
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963276799837,
+          "phi": 5.969026046308307,
+          "radius": 1.0435690064413365
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185732873528387,
+      "com": [
+        -7.541348845066414e-11,
+        2.4503293950908253e-11,
+        4.641858068200566e-17
+      ],
+      "com_offset": 7.929442385656904e-11,
+      "k_min": 0.18552407136370577,
+      "k_max": 1.5764616246537186,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9696484487260475,
+      "r_max": 1.0368746168365324,
+      "radius_range": 0.06483538801980661,
+      "inner_radius": 0.027852894679969105,
+      "normal_miss_min": 0.0007469132966690625,
+      "normal_miss_median": 0.05570578935993821,
+      "normal_miss_max": 0.15700762104626848,
+      "normal_miss_ge_inner_fraction": 0.854375,
+      "normals_near_com": 466,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.055511467292160346,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.034,
+        "polar": -0.02,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6470458507537842,
+      "k_min_confirm": 0.18547147294343228,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796337946979,
+          "phi": 2.8274334388755147,
+          "radius": 0.969645678525642
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963279349375,
+          "phi": 5.969026047261367,
+          "radius": 1.0369061695530841
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.1852886180758375,
+      "com": [
+        -8.207627461688922e-11,
+        2.6668200038279852e-11,
+        -1.2554839772695292e-16
+      ],
+      "com_offset": 8.630010282893344e-11,
+      "k_min": 0.0931095077431144,
+      "k_max": 1.6175757684322047,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9663427827413931,
+      "r_max": 1.039553900619882,
+      "radius_range": 0.07042551409295215,
+      "inner_radius": 0.03027046254081884,
+      "normal_miss_min": 0.001578002529927977,
+      "normal_miss_median": 0.06054092508163768,
+      "normal_miss_max": 0.1700472957715457,
+      "normal_miss_ge_inner_fraction": 0.8575,
+      "normals_near_com": 456,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.060570111137229536,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.037,
+        "polar": -0.02,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6809182167053223,
+      "k_min_confirm": 0.09290343903547406,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963277433452,
+          "phi": 2.8274333925401987,
+          "radius": 0.9663381408152636
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963133286347,
+          "phi": 5.969025978150194,
+          "radius": 1.039586690415236
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184971333276838,
+      "com": [
+        -8.651940153685999e-11,
+        2.8111860330183173e-11,
+        -7.042720505975221e-18
+      ],
+      "com_offset": 9.097188320310945e-11,
+      "k_min": 0.029407402253982865,
+      "k_max": 1.644476449750844,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9641200141640109,
+      "r_max": 1.0413286462484581,
+      "radius_range": 0.07414434661199688,
+      "inner_radius": 0.031770379819074004,
+      "normal_miss_min": 0.0019519364766337661,
+      "normal_miss_median": 0.06354075963814801,
+      "normal_miss_max": 0.17876962694659485,
+      "normal_miss_ge_inner_fraction": 0.85875,
+      "normals_near_com": 452,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06355179093559335,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039,
+        "polar": -0.02,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.9534173011779785,
+      "k_min_confirm": 0.029082570764749183,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796326316717,
+          "phi": 2.8274333860580896,
+          "radius": 0.9641141027335821
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963243327512,
+          "phi": 5.969026030029406,
+          "radius": 1.041362250582417
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184806343804524,
+      "com": [
+        -8.87413267532518e-11,
+        2.88338094482212e-11,
+        2.920693938370136e-17
+      ],
+      "com_offset": 9.330815420543151e-11,
+      "k_min": -0.003092676833144495,
+      "k_max": 1.6579532114135584,
+      "k_neg_fraction": 0.0015943877551020409,
+      "plane_violation": 0.0,
+      "convex": false,
+      "r_min": 0.9630028402493178,
+      "r_max": 1.0422126268534817,
+      "radius_range": 0.07600156106657832,
+      "inner_radius": 0.03255587203140485,
+      "normal_miss_min": 0.0019144266050074251,
+      "normal_miss_median": 0.0651117440628097,
+      "normal_miss_max": 0.1831191524144246,
+      "normal_miss_ge_inner_fraction": 0.858125,
+      "normals_near_com": 454,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.0652588007601681,
+      "kept": false,
+      "reasons": [
+        "not strictly convex"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": -0.02,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6664056777954102,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707966005435798,
+          "phi": 2.827434635891425,
+          "radius": 0.962996287401759
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963312827131,
+          "phi": 5.969026063396009,
+          "radius": 1.0422466354563211
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185807806487448,
+      "com": [
+        -7.541211522794944e-11,
+        2.4502863030140947e-11,
+        -2.3289592103295176e-17
+      ],
+      "com_offset": 7.929298468230286e-11,
+      "k_min": 0.16078547874698867,
+      "k_max": 1.5771682202156492,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9669035815048156,
+      "r_max": 1.0346320250681238,
+      "radius_range": 0.06546138329600684,
+      "inner_radius": 0.027400218909663904,
+      "normal_miss_min": 0.0006010846104268958,
+      "normal_miss_median": 0.05480043781932781,
+      "normal_miss_max": 0.1554862900264586,
+      "normal_miss_ge_inner_fraction": 0.855625,
+      "normals_near_com": 462,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.054924149213372256,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.034,
+        "polar": -0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5976405143737793,
+      "k_min_confirm": 0.1605241619699194,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963270845948,
+          "phi": 2.8274333895606336,
+          "radius": 0.9668917578517356
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963268502774,
+          "phi": 5.969026042072484,
+          "radius": 1.034656414122974
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185361382036657,
+      "com": [
+        -8.207484863048956e-11,
+        2.6667749586557604e-11,
+        1.642029134974758e-16
+      ],
+      "com_offset": 8.62986074381046e-11,
+      "k_min": 0.06603304638863235,
+      "k_max": 1.6187996920608063,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9635694873860277,
+      "r_max": 1.037328678368125,
+      "radius_range": 0.07110493763474442,
+      "inner_radius": 0.02982849214353483,
+      "normal_miss_min": 0.0006449611204250012,
+      "normal_miss_median": 0.05965698428706966,
+      "normal_miss_max": 0.16877625209465416,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.059879035378485414,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.037,
+        "polar": -0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5444743633270264,
+      "k_min_confirm": 0.06596341248051936,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963268018652,
+          "phi": 2.8274333882505402,
+          "radius": 0.96355568135672
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963262570794,
+          "phi": 5.969026039284387,
+          "radius": 1.0373543676994705
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185042544668939,
+      "com": [
+        -8.65179367991965e-11,
+        2.811135837945252e-11,
+        -1.8675782931033192e-17
+      ],
+      "com_offset": 9.097033504350813e-11,
+      "k_min": 0.0006650126411463499,
+      "k_max": 1.6463033816058974,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9613273813565211,
+      "r_max": 1.0391148305219278,
+      "radius_range": 0.07485933881468666,
+      "inner_radius": 0.031520560521897445,
+      "normal_miss_min": 0.0006972865430528917,
+      "normal_miss_median": 0.06304112104379489,
+      "normal_miss_max": 0.1775938505063725,
+      "normal_miss_ge_inner_fraction": 0.855,
+      "normals_near_com": 464,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06291067578528986,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039,
+        "polar": -0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.8177902698516846,
+      "k_min_confirm": 0.0007476325904476568,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963271540315,
+          "phi": 2.8274333899013833,
+          "radius": 0.961312230324692
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.570796327917266,
+          "phi": 5.969026047135097,
+          "radius": 1.0391413758172885
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184876746703805,
+      "com": [
+        -8.87398667843631e-11,
+        2.8833312067838757e-11,
+        7.165637615350393e-17
+      ],
+      "com_offset": 9.330661199354e-11,
+      "k_min": -0.03270190506719074,
+      "k_max": 1.6599447928994073,
+      "k_neg_fraction": 0.011639030612244899,
+      "plane_violation": 0.0,
+      "convex": false,
+      "r_min": 0.9602004201367604,
+      "r_max": 1.0400044634166943,
+      "radius_range": 0.07673432767562949,
+      "inner_radius": 0.03236512904095849,
+      "normal_miss_min": 0.000729304223453396,
+      "normal_miss_median": 0.06473025808191699,
+      "normal_miss_max": 0.18198919343202852,
+      "normal_miss_ge_inner_fraction": 0.854375,
+      "normals_near_com": 466,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06465183139431249,
+      "kept": false,
+      "reasons": [
+        "not strictly convex"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": -0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5474691390991211,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963271365288,
+          "phi": 2.8274333898120947,
+          "radius": 0.9601845894041878
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963264228044,
+          "phi": 5.969026040059654,
+          "radius": 1.0400314334861216
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185819093449228,
+      "com": [
+        -7.541189699361292e-11,
+        2.450279828776011e-11,
+        -1.7893503302021956e-17
+      ],
+      "com_offset": 7.92927571226166e-11,
+      "k_min": 0.13438965125025895,
+      "k_max": 1.577876678883227,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9641351365967106,
+      "r_max": 1.0323747551103641,
+      "radius_range": 0.06609965826446282,
+      "inner_radius": 0.027525583951028925,
+      "normal_miss_min": 0.0015678340810833461,
+      "normal_miss_median": 0.05505116790205785,
+      "normal_miss_max": 0.15566419327801947,
+      "normal_miss_ge_inner_fraction": 0.85125,
+      "normals_near_com": 476,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.054958011657025636,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.034,
+        "polar": 0.0,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.655207633972168,
+      "k_min_confirm": 0.1343312827253038,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.5707963272969971,
+          "phi": 5.969026044222649,
+          "radius": 1.0323918866195811
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5707963288182794,
+          "phi": 2.827433397803633,
+          "radius": 0.9641141027335821
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185370427206367,
+      "com": [
+        -8.207469772601068e-11,
+        2.6667677104532885e-11,
+        8.489738061682662e-17
+      ],
+      "com_offset": 8.629844152112399e-11,
+      "k_min": 0.03753173897504175,
+      "k_max": 1.6202320022910552,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9607720372699692,
+      "r_max": 1.035089042965238,
+      "radius_range": 0.0717976933485563,
+      "inner_radius": 0.030016486756420116,
+      "normal_miss_min": 0.001692862054854375,
+      "normal_miss_median": 0.06003297351284023,
+      "normal_miss_max": 0.1692215357539324,
+      "normal_miss_ge_inner_fraction": 0.849375,
+      "normals_near_com": 482,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.059963736566575,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.037,
+        "polar": 0.0,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5948586463928223,
+      "k_min_confirm": 0.03758450619845713,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.5707963274358383,
+          "phi": 5.969026044851004,
+          "radius": 1.03510753976498
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5707963270599052,
+          "phi": 2.827433389462584,
+          "radius": 0.9607489061857661
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185049985113539,
+      "com": [
+        -8.651777869302329e-11,
+        2.8111331047238992e-11,
+        3.835880484946636e-17
+      ],
+      "com_offset": 9.097017622948682e-11,
+      "k_min": -0.029310885238199125,
+      "k_max": 1.648175706016908,
+      "k_neg_fraction": 0.010841836734693877,
+      "plane_violation": 0.0,
+      "convex": false,
+      "r_min": 0.9585101966401467,
+      "r_max": 1.0368867741833743,
+      "radius_range": 0.07558836653592672,
+      "inner_radius": 0.03164227949093175,
+      "normal_miss_min": 0.0017751557419993292,
+      "normal_miss_median": 0.0632845589818635,
+      "normal_miss_max": 0.17822479328099455,
+      "normal_miss_ge_inner_fraction": 0.85,
+      "normals_near_com": 480,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06325837666752554,
+      "kept": false,
+      "reasons": [
+        "not strictly convex"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039,
+        "polar": 0.0,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.8809044361114502,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.570796327247179,
+          "phi": 5.969026043967774,
+          "radius": 1.036906169553084
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5707963264264944,
+          "phi": 2.8274333864954624,
+          "radius": 0.958485642160835
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184883351478625,
+      "com": [
+        -8.873968617443337e-11,
+        2.883325483293041e-11,
+        4.1345052254642903e-17
+      ],
+      "com_offset": 9.330642253671145e-11,
+      "k_min": -0.06343738946145554,
+      "k_max": 1.661976026021931,
+      "k_neg_fraction": 0.018176020408163265,
+      "plane_violation": 1.6972892527333805e-05,
+      "convex": false,
+      "r_min": 0.9573732456795763,
+      "r_max": 1.0377821444233903,
+      "radius_range": 0.07748148219344306,
+      "inner_radius": 0.03241971926726432,
+      "normal_miss_min": 0.0018159907998432875,
+      "normal_miss_median": 0.06483943853452864,
+      "normal_miss_max": 0.18271508736544642,
+      "normal_miss_ge_inner_fraction": 0.85,
+      "normals_near_com": 480,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06487409976871181,
+      "kept": false,
+      "reasons": [
+        "not strictly convex"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": 0.0,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6090183258056641,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.5707963292831555,
+          "phi": 5.969026053458467,
+          "radius": 1.0378019856537666
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5707963266752152,
+          "phi": 2.827433387686181,
+          "radius": 0.9573479717381596
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185767192630628,
+      "com": [
+        -7.54128336464292e-11,
+        2.4503100473930352e-11,
+        1.411085522887566e-16
+      ],
+      "com_offset": 7.929374131316697e-11,
+      "k_min": 0.10670661080234245,
+      "k_max": 1.578582515155875,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9613426359591567,
+      "r_max": 1.0301025808209938,
+      "radius_range": 0.06675058012866573,
+      "inner_radius": 0.026974186671723032,
+      "normal_miss_min": 0.0004974852215482933,
+      "normal_miss_median": 0.053948373343446064,
+      "normal_miss_max": 0.15867678225037973,
+      "normal_miss_ge_inner_fraction": 0.85875,
+      "normals_near_com": 452,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.05429634013195998,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.034,
+        "polar": 0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5984623432159424,
+      "k_min_confirm": 0.10665220805280924,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.5707963032900512,
+          "phi": 5.9690259324742385,
+          "radius": 1.030112358721409
+        },
+        {
+          "kind": "stable",
+          "theta": 1.570796326811689,
+          "phi": 2.8274333883175586,
+          "radius": 0.961312230324692
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185316210839813,
+      "com": [
+        -8.207570850911009e-11,
+        2.6667994928168236e-11,
+        9.743967651135337e-18
+      ],
+      "com_offset": 8.629950104584213e-11,
+      "k_min": 0.007554979666635753,
+      "k_max": 1.6218234716576696,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9579499357261426,
+      "r_max": 1.0328347746800535,
+      "radius_range": 0.0725041805230738,
+      "inner_radius": 0.029363514819161253,
+      "normal_miss_min": 0.0005241796227039794,
+      "normal_miss_median": 0.058727029638322506,
+      "normal_miss_max": 0.17222313153487023,
+      "normal_miss_ge_inner_fraction": 0.85875,
+      "normals_near_com": 452,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.05911132544276619,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.037,
+        "polar": 0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5488433837890625,
+      "k_min_confirm": 0.007503239494911506,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.570796330767062,
+          "phi": 5.9690260577883265,
+          "radius": 1.0328459847661542
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5707963266780292,
+          "phi": 2.827433387653958,
+          "radius": 0.9579173136322138
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184994111170657,
+      "com": [
+        -8.651896137015157e-11,
+        2.8111672072286955e-11,
+        7.31551166799856e-17
+      ],
+      "com_offset": 9.097140640484201e-11,
+      "k_min": -0.060906462857846976,
+      "k_max": 1.6500970402922457,
+      "k_neg_fraction": 0.017538265306122448,
+      "plane_violation": 1.3684640460698283e-05,
+      "convex": false,
+      "r_min": 0.955667950378048,
+      "r_max": 1.0346442616386637,
+      "radius_range": 0.07633185065515517,
+      "inner_radius": 0.030920083818339612,
+      "normal_miss_min": 0.0005598582023090668,
+      "normal_miss_median": 0.061840167636679225,
+      "normal_miss_max": 0.1812166967646,
+      "normal_miss_ge_inner_fraction": 0.85875,
+      "normals_near_com": 452,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.062218071148006024,
+      "kept": false,
+      "reasons": [
+        "not strictly convex"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039,
+        "polar": 0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.8321471214294434,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.5707962661407433,
+          "phi": 5.969025760421635,
+          "radius": 1.034656414122974
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5707963265735647,
+          "phi": 2.8274333871680426,
+          "radius": 0.9556338234629779
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184826614325128,
+      "com": [
+        -8.874089911458643e-11,
+        2.8833664953252083e-11,
+        5.0158273537396465e-17
+      ],
+      "com_offset": 9.330770284549995e-11,
+      "k_min": -0.09587798219723957,
+      "k_max": 1.6640493699857548,
+      "k_neg_fraction": 0.0234375,
+      "plane_violation": 0.000148685543178817,
+      "convex": false,
+      "r_min": 0.9545208005824992,
+      "r_max": 1.0355454563081778,
+      "radius_range": 0.07824345636601947,
+      "inner_radius": 0.03167266593008048,
+      "normal_miss_min": 0.0005820106669194729,
+      "normal_miss_median": 0.06334533186016096,
+      "normal_miss_max": 0.18570144118977425,
+      "normal_miss_ge_inner_fraction": 0.858125,
+      "normals_near_com": 454,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06382517844792535,
+      "kept": false,
+      "reasons": [
+        "not strictly convex"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": 0.01,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5795421600341797,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "unstable",
+          "theta": 1.5707963375723997,
+          "phi": 5.969026091509759,
+          "radius": 1.0355580763416221
+        },
+        {
+          "kind": "stable",
+          "theta": 1.5707963271387075,
+          "phi": 2.827433389872718,
+          "radius": 0.9544859128947005
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.185475488212784,
+      "com": [
+        0.0003861265902985242,
+        -0.0001254601344272678,
+        4.157519522326596e-17
+      ],
+      "com_offset": 0.0004059975234728316,
+      "k_min": 0.1357268308756563,
+      "k_max": 1.6070471869258587,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9693156137181245,
+      "r_max": 1.0395906637850518,
+      "radius_range": 0.06759876989570347,
+      "inner_radius": 0.027494326776796304,
+      "normal_miss_min": 0.00027425654977283523,
+      "normal_miss_median": 0.05498865355359261,
+      "normal_miss_max": 0.16603736895730584,
+      "normal_miss_ge_inner_fraction": 0.783125,
+      "normals_near_com": 694,
+      "counts": {
+        "stable": 2,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "median_grad": 0.05533698779062409,
+      "kept": false,
+      "reasons": [
+        "equilibrium counts S=2 U=1 saddle=1 degenerate=0"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.036,
+        "polar": -0.026,
+        "envelope_power": 1.15,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 84.74441957473755,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.2142227726319557,
+          "phi": 1.2032822625374324,
+          "radius": 0.9693151613867277
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.570796319294397,
+          "phi": 5.969026004562644,
+          "radius": 1.0396254359626487
+        },
+        {
+          "kind": "stable",
+          "theta": 1.9273698640254011,
+          "phi": 4.451584436770652,
+          "radius": 0.9693151613867279
+        },
+        {
+          "kind": "saddle",
+          "theta": 1.5707963435891616,
+          "phi": 2.827433464035901,
+          "radius": 0.9695027680009685
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184892287858257,
+      "com": [
+        -8.696474473324305e-11,
+        2.8256528204112704e-11,
+        -1.2201204742584253e-17
+      ],
+      "com_offset": 9.144013458360661e-11,
+      "k_min": 0.03398535681535584,
+      "k_max": 1.6464485768749537,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9650079490992625,
+      "r_max": 1.0423867601818515,
+      "radius_range": 0.07423234257991705,
+      "inner_radius": 0.03223457952096065,
+      "normal_miss_min": 0.00048533761329315396,
+      "normal_miss_median": 0.0644691590419213,
+      "normal_miss_max": 0.18025619461862208,
+      "normal_miss_ge_inner_fraction": 0.853125,
+      "normals_near_com": 470,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06428445749030859,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0392,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.946753978729248,
+      "k_min_confirm": 0.033761095135924936,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796327940349,
+          "phi": 2.8274333933997493,
+          "radius": 0.9650055637900878
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963251732655,
+          "phi": 5.969026033889815,
+          "radius": 1.0424232425346673
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184859522219659,
+      "com": [
+        -8.740911749255757e-11,
+        2.8400943178063056e-11,
+        3.931104055251093e-17
+      ],
+      "com_offset": 9.19073848732127e-11,
+      "k_min": 0.02755838962742268,
+      "k_max": 1.6491368389181233,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9647854405588754,
+      "r_max": 1.0425631982213537,
+      "radius_range": 0.07460243925276631,
+      "inner_radius": 0.032402643315998035,
+      "normal_miss_min": 0.000536655002949707,
+      "normal_miss_median": 0.06480528663199607,
+      "normal_miss_max": 0.18112391819762813,
+      "normal_miss_ge_inner_fraction": 0.853125,
+      "normals_near_com": 470,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06464588046862116,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0394,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6371982097625732,
+      "k_min_confirm": 0.027321864313606246,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963273259846,
+          "phi": 2.8274333906525104,
+          "radius": 0.9647829301234593
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963252792312,
+          "phi": 5.969026034418323,
+          "radius": 1.042599759896431
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184826587533217,
+      "com": [
+        -8.785353614716016e-11,
+        2.854530623244785e-11,
+        5.1137688381310523e-17
+      ],
+      "com_offset": 9.237466276781322e-11,
+      "k_min": 0.02111416412339197,
+      "k_max": 1.6518203822171846,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9645627779603981,
+      "r_max": 1.0427395467279057,
+      "radius_range": 0.07497247899806293,
+      "inner_radius": 0.03254691874988745,
+      "normal_miss_min": 0.0005889367685268271,
+      "normal_miss_median": 0.0650938374997749,
+      "normal_miss_max": 0.18199132521415598,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06495929773025542,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039599999999999996,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.624647855758667,
+      "k_min_confirm": 0.020865183578910932,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963174987072,
+          "phi": 2.8274333462313628,
+          "radius": 0.9645601422249629
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.570796326467662,
+          "phi": 5.96902604019601,
+          "radius": 1.042776187647884
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184793483763313,
+      "com": [
+        -8.829795973998033e-11,
+        2.8689715232813787e-11,
+        -9.726381138118225e-17
+      ],
+      "com_offset": 9.284195955704832e-11,
+      "k_min": 0.014652541593635824,
+      "k_max": 1.6544991695198092,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9643399610547152,
+      "r_max": 1.042915805807447,
+      "radius_range": 0.07534246227277837,
+      "inner_radius": 0.03271173290605332,
+      "normal_miss_min": 0.000641967217086424,
+      "normal_miss_median": 0.06542346581210665,
+      "normal_miss_max": 0.18285841375624567,
+      "normal_miss_ge_inner_fraction": 0.853125,
+      "normals_near_com": 470,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06534449060226186,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0398,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6172475814819336,
+      "k_min_confirm": 0.014391002126176212,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707966130008308,
+          "phi": 2.8274346802277215,
+          "radius": 0.9643371998450614
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963181725724,
+          "phi": 5.969025999934242,
+          "radius": 1.0429525258951013
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184760210874131,
+      "com": [
+        -8.874230182111084e-11,
+        2.883410661742678e-11,
+        -3.3798081508537516e-17
+      ],
+      "com_offset": 9.330917338040997e-11,
+      "k_min": 0.00817353069776872,
+      "k_max": 1.6571730525080501,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9641169895920779,
+      "r_max": 1.0430919755657195,
+      "radius_range": 0.07571238953382767,
+      "inner_radius": 0.03288044843504849,
+      "normal_miss_min": 0.0006955935494315246,
+      "normal_miss_median": 0.06576089687009698,
+      "normal_miss_max": 0.18372518188295417,
+      "normal_miss_ge_inner_fraction": 0.853125,
+      "normals_near_com": 470,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06574205236553482,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.8830804824829102,
+      "k_min_confirm": 0.007899266723839142,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963253474566,
+          "phi": 2.8274333817156734,
+          "radius": 0.9641141027335821
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963194413526,
+          "phi": 5.969026005325285,
+          "radius": 1.0431287747439602
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.1847267688296625,
+      "com": [
+        -8.918673197956072e-11,
+        2.8978512709326876e-11,
+        1.1892430705852948e-16
+      ],
+      "com_offset": 9.377647551519923e-11,
+      "k_min": 0.00167703503656987,
+      "k_max": 1.6598421890093782,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9638938633221018,
+      "r_max": 1.0432680561082697,
+      "radius_range": 0.07608226123807481,
+      "inner_radius": 0.033076583408272714,
+      "normal_miss_min": 0.0007497050885326038,
+      "normal_miss_median": 0.06615316681654543,
+      "normal_miss_max": 0.1845916276622869,
+      "normal_miss_ge_inner_fraction": 0.8525,
+      "normals_near_com": 472,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06609840889466888,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0402,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6000328063964844,
+      "k_min_confirm": 0.0013899164938976439,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963291425786,
+          "phi": 2.827433398832186,
+          "radius": 0.9638908506397157
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.570796333593808,
+          "phi": 5.96902607482456,
+          "radius": 1.0433049343001413
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184693157593704,
+      "com": [
+        -8.963120164037946e-11,
+        2.9122918955564346e-11,
+        2.833529483028264e-17
+      ],
+      "com_offset": 9.424381526652841e-11,
+      "k_min": -0.004837012070606366,
+      "k_max": 1.6625096057981048,
+      "k_neg_fraction": 0.002551020408163265,
+      "plane_violation": 0.0,
+      "convex": false,
+      "r_min": 0.963670581993764,
+      "r_max": 1.0434440475404474,
+      "radius_range": 0.07645207784233501,
+      "inner_radius": 0.0332237072042784,
+      "normal_miss_min": 0.0008042199791049427,
+      "normal_miss_median": 0.0664474144085568,
+      "normal_miss_max": 0.18545774916774013,
+      "normal_miss_ge_inner_fraction": 0.8525,
+      "normals_near_com": 472,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06644374047869442,
+      "kept": false,
+      "reasons": [
+        "not strictly convex"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0404,
+        "polar": -0.024,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.5947051048278809,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707964631529818,
+          "phi": 2.827434008389421,
+          "radius": 0.9636674433120131
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.570796339168915,
+          "phi": 5.969026101703706,
+          "radius": 1.0434810046691296
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184879080898149,
+      "com": [
+        -8.696502241277827e-11,
+        2.8256605727290805e-11,
+        5.994998775438232e-17
+      ],
+      "com_offset": 9.144042262854095e-11,
+      "k_min": 0.03672616415547517,
+      "k_max": 1.6462661552056455,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9652851151051849,
+      "r_max": 1.0426066958310631,
+      "radius_range": 0.07416179181953662,
+      "inner_radius": 0.03214273177614587,
+      "normal_miss_min": 0.00021787550376777922,
+      "normal_miss_median": 0.06428546355229174,
+      "normal_miss_max": 0.1804097890667187,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06439293481695563,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0392,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6431341171264648,
+      "k_min_confirm": 0.03652948880451503,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707963138877037,
+          "phi": 2.827433330062174,
+          "radius": 0.9652836393639397
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963255271573,
+          "phi": 5.9690260354998745,
+          "radius": 1.0426438752311138
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184846330835431,
+      "com": [
+        -8.740939838072754e-11,
+        2.8401012667799804e-11,
+        5.696982814900746e-17
+      ],
+      "com_offset": 9.190767348725843e-11,
+      "k_min": 0.030312974289147178,
+      "k_max": 1.6489515139736004,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9650627982672612,
+      "r_max": 1.0427830222741907,
+      "radius_range": 0.07453153949268433,
+      "inner_radius": 0.032298722780837216,
+      "normal_miss_min": 0.00022500927028418322,
+      "normal_miss_median": 0.06459744556167443,
+      "normal_miss_max": 0.18127688964856556,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06467599112309522,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0394,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.9062943458557129,
+      "k_min_confirm": 0.03010413717787652,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570794778677501,
+          "phi": 2.8274264064262784,
+          "radius": 0.9650611981372005
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.570796327647632,
+          "phi": 5.9690260459658475,
+          "radius": 1.0428202805965712
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184813411808243,
+      "com": [
+        -8.785379075371484e-11,
+        2.8545455789708375e-11,
+        1.1781897356405197e-16
+      ],
+      "com_offset": 9.237495112882923e-11,
+      "k_min": 0.023882561260223308,
+      "k_max": 1.651632082443734,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9648403276809125,
+      "r_max": 1.0429592593164028,
+      "radius_range": 0.074901230261566,
+      "inner_radius": 0.032480473511107534,
+      "normal_miss_min": 0.0002450527556923602,
+      "normal_miss_median": 0.06496094702221507,
+      "normal_miss_max": 0.1821436739436284,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06500753827561648,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039599999999999996,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6707119941711426,
+      "k_min_confirm": 0.023661410054477004,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.57079731729455,
+          "phi": 2.827437856693381,
+          "radius": 0.9648386029896215
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963269160663,
+          "phi": 5.969026042377031,
+          "radius": 1.0429965964842804
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184780323781028,
+      "com": [
+        -8.829819201419297e-11,
+        2.868980513454847e-11,
+        -8.519511268974441e-17
+      ],
+      "com_offset": 9.284220824410044e-11,
+      "k_min": 0.01743482248803562,
+      "k_max": 1.6543078826947584,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9646177030978109,
+      "r_max": 1.0431354070633934,
+      "radius_range": 0.07527086458183158,
+      "inner_radius": 0.032674376386251786,
+      "normal_miss_min": 0.00027524501547415226,
+      "normal_miss_median": 0.06534875277250357,
+      "normal_miss_max": 0.1830101400332741,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06534776260023031,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0398,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6445934772491455,
+      "k_min_confirm": 0.01720124147071597,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707967863061405,
+          "phi": 2.8274354652777216,
+          "radius": 0.9646158536724606
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963251213521,
+          "phi": 5.969026033444654,
+          "radius": 1.04317282300007
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184747066718037,
+      "com": [
+        -8.874261011405805e-11,
+        2.8834215136469723e-11,
+        6.290396277944249e-17
+      ],
+      "com_offset": 9.330950011866902e-11,
+      "k_min": 0.010969719337381565,
+      "k_max": 1.6569789402966382,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9643949242689966,
+      "r_max": 1.0433114656206597,
+      "radius_range": 0.07564044290907516,
+      "inner_radius": 0.032868444426253716,
+      "normal_miss_min": 0.0003126998644142617,
+      "normal_miss_median": 0.06573688885250743,
+      "normal_miss_max": 0.1838762859688197,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06567172417699552,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6585671901702881,
+      "k_min_confirm": 0.010723545931928641,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796329849603,
+          "phi": 2.827433402028081,
+          "radius": 0.9643929499363388
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963257290465,
+          "phi": 5.969026036660956,
+          "radius": 1.0433489602495716
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184713640583328,
+      "com": [
+        -8.918702855567535e-11,
+        2.897860715337872e-11,
+        3.186527720061311e-17
+      ],
+      "com_offset": 9.377678676059293e-11,
+      "k_min": 0.0044872182794468375,
+      "k_max": 1.659645122381203,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9641719909448776,
+      "r_max": 1.0434874350935042,
+      "radius_range": 0.07600996569883883,
+      "inner_radius": 0.03305361710958608,
+      "normal_miss_min": 0.0003551623277304645,
+      "normal_miss_median": 0.06610723421917215,
+      "normal_miss_max": 0.18474210985176434,
+      "normal_miss_ge_inner_fraction": 0.85375,
+      "normals_near_com": 468,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06593330784211177,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0402,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6561849117279053,
+      "k_min_confirm": 0.004228293662635238,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796360411402,
+          "phi": 2.827433539789391,
+          "radius": 0.9641698915312426
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963249069603,
+          "phi": 5.969026032642345,
+          "radius": 1.0435250083382206
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184680045340759,
+      "com": [
+        -8.963149765983459e-11,
+        2.9123027442468986e-11,
+        -1.3698991607557765e-16
+      ],
+      "com_offset": 9.424413032215058e-11,
+      "k_min": -0.0020127862383363666,
+      "k_max": 1.66230797660779,
+      "k_neg_fraction": 0.0011160714285714285,
+      "plane_violation": 0.0,
+      "convex": false,
+      "r_min": 0.9639489028752262,
+      "r_max": 1.0436633155870332,
+      "radius_range": 0.0763794334066152,
+      "inner_radius": 0.03322872040513154,
+      "normal_miss_min": 0.000401076563574847,
+      "normal_miss_median": 0.06645744081026309,
+      "normal_miss_max": 0.18560760973755347,
+      "normal_miss_ge_inner_fraction": 0.853125,
+      "normals_near_com": 470,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06621932847373632,
+      "kept": false,
+      "reasons": [
+        "not strictly convex"
+      ],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0404,
+        "polar": -0.025,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6399762630462646,
+      "k_min_confirm": null,
+      "confirmed": false,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707959643850673,
+          "phi": 2.827431752350389,
+          "radius": 0.9639466782065215
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963274090664,
+          "phi": 5.969026044770251,
+          "radius": 1.043700967371257
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184865228747645,
+      "com": [
+        -8.696526752941237e-11,
+        2.82567394647251e-11,
+        2.9362411025858444e-17
+      ],
+      "com_offset": 9.14406970754296e-11,
+      "k_min": 0.03945904627668454,
+      "k_max": 1.64608408527253,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9655620425653533,
+      "r_max": 1.042826492383429,
+      "radius_range": 0.0740913760653358,
+      "inner_radius": 0.0321110470959958,
+      "normal_miss_min": 0.0004928703188681944,
+      "normal_miss_median": 0.0642220941919916,
+      "normal_miss_max": 0.18056321915028986,
+      "normal_miss_ge_inner_fraction": 0.8525,
+      "normals_near_com": 472,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06446552068283185,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0392,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.7617840766906738,
+      "k_min_confirm": 0.03928971559777154,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707964197684905,
+          "phi": 2.827433806696961,
+          "radius": 0.9655614748241218
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963272007375,
+          "phi": 5.969026043762491,
+          "radius": 1.0428643679529002
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.1848324942077015,
+      "com": [
+        -8.740967165293446e-11,
+        2.8401113432401337e-11,
+        1.9749114585428518e-16
+      ],
+      "com_offset": 9.190796452273843e-11,
+      "k_min": 0.03305960359258244,
+      "k_max": 1.6487664619308704,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.965339917044958,
+      "r_max": 1.0430027073947399,
+      "radius_range": 0.07446077541233957,
+      "inner_radius": 0.03229521300486181,
+      "normal_miss_min": 0.0004443374256897459,
+      "normal_miss_median": 0.06459042600972362,
+      "normal_miss_max": 0.1814296976270423,
+      "normal_miss_ge_inner_fraction": 0.8525,
+      "normals_near_com": 472,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06476138189286954,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0394,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 1.0157666206359863,
+      "k_min_confirm": 0.032878213972008644,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.57079633535843,
+          "phi": 2.827433426797006,
+          "radius": 0.9653392256495845
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963268588587,
+          "phi": 5.969026042145511,
+          "radius": 1.043040661487716
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.18479959078637,
+      "com": [
+        -8.785408449318407e-11,
+        2.854552024965331e-11,
+        1.0236545145226198e-16
+      ],
+      "com_offset": 9.237525041086152e-11,
+      "k_min": 0.0266429507877748,
+      "k_max": 1.6514440948568525,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9651176380848268,
+      "r_max": 1.0431788331368639,
+      "radius_range": 0.07483011787854747,
+      "inner_radius": 0.032468458128562756,
+      "normal_miss_min": 0.00039758599611702583,
+      "normal_miss_median": 0.06493691625712551,
+      "normal_miss_max": 0.18229586011031187,
+      "normal_miss_ge_inner_fraction": 0.851875,
+      "normals_near_com": 474,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06501234672115969,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.039599999999999996,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.780846357345581,
+      "k_min_confirm": 0.026449386088885325,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707961073887686,
+          "phi": 2.8274324002910234,
+          "radius": 0.9651168228642589
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963273393866,
+          "phi": 5.969026044421715,
+          "radius": 1.043216865677038
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.1847665184481615,
+      "com": [
+        -8.82984806223793e-11,
+        2.8689921009558634e-11,
+        4.654201291331277e-17
+      ],
+      "com_offset": 9.284251853411546e-11,
+      "k_min": 0.02020904303179419,
+      "k_max": 1.6541168515078766,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9648952054374142,
+      "r_max": 1.0433548697152508,
+      "radius_range": 0.0751994039182944,
+      "inner_radius": 0.03263434905597133,
+      "normal_miss_min": 0.00035335864691268663,
+      "normal_miss_median": 0.06526869811194266,
+      "normal_miss_max": 0.18316170464499296,
+      "normal_miss_ge_inner_fraction": 0.851875,
+      "normals_near_com": 474,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06532369893079662,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0398,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.7433574199676514,
+      "k_min_confirm": 0.020003143863724503,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.570796345846548,
+          "phi": 2.8274334742762104,
+          "radius": 0.9648942662201857
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963253491852,
+          "phi": 5.969026034605597,
+          "radius": 1.0433929806264495
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.18473327715739,
+      "com": [
+        -8.874288327891773e-11,
+        2.8834299784832128e-11,
+        5.615065530211003e-17
+      ],
+      "com_offset": 9.330978607166742e-11,
+      "k_min": 0.013757825007225515,
+      "k_max": 1.6567849873390932,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9646726188545474,
+      "r_max": 1.0435308172351543,
+      "radius_range": 0.07556863398585827,
+      "inner_radius": 0.032813251508017074,
+      "normal_miss_min": 0.00031276752846868617,
+      "normal_miss_median": 0.06562650301603415,
+      "normal_miss_max": 0.1840272293136112,
+      "normal_miss_ge_inner_fraction": 0.85125,
+      "normals_near_com": 476,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06566985403118894,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.04,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.9984946250915527,
+      "k_min_confirm": 0.013539467942661733,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707962411144352,
+          "phi": 2.827433002254624,
+          "radius": 0.9646715554687757
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963276799837,
+          "phi": 5.969026046308307,
+          "radius": 1.0435690064413365
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184699866878177,
+      "com": [
+        -8.918731312922347e-11,
+        2.8978737116203316e-11,
+        5.084438133507904e-17
+      ],
+      "com_offset": 9.377709756685137e-11,
+      "k_min": 0.007289251828274406,
+      "k_max": 1.6594482765931307,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9644498780874226,
+      "r_max": 1.0437066758016325,
+      "radius_range": 0.07593780853546395,
+      "inner_radius": 0.03301175609066474,
+      "normal_miss_min": 0.0002774580657720344,
+      "normal_miss_median": 0.06602351218132949,
+      "normal_miss_max": 0.18489243220868395,
+      "normal_miss_ge_inner_fraction": 0.850625,
+      "normals_near_com": 478,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.06608388764350295,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0402,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6979315280914307,
+      "k_min_confirm": 0.007058274007367849,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707955034552388,
+          "phi": 2.827429678349178,
+          "radius": 0.964448690360809
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963245423033,
+          "phi": 5.969026030773757,
+          "radius": 1.0437449432268908
+        }
+      ]
+    },
+    {
+      "name": "shaped_helical",
+      "volume": 4.184666287574449,
+      "com": [
+        -8.963176472319361e-11,
+        2.912309011979323e-11,
+        -2.8692572138628885e-18
+      ],
+      "com_offset": 9.424440368276271e-11,
+      "k_min": 0.0008032508940878319,
+      "k_max": 1.6621069146169754,
+      "k_neg_fraction": 0.0,
+      "plane_violation": 0.0,
+      "convex": true,
+      "r_min": 0.9642269828866038,
+      "r_max": 1.04388244551955,
+      "radius_range": 0.07630692802128772,
+      "inner_radius": 0.03321030499046515,
+      "normal_miss_min": 0.0002497309799145331,
+      "normal_miss_median": 0.0664206099809303,
+      "normal_miss_max": 0.18575731140879598,
+      "normal_miss_ge_inner_fraction": 0.85,
+      "normals_near_com": 480,
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "median_grad": 0.0664531390980205,
+      "kept": true,
+      "reasons": [],
+      "solved": false,
+      "certificate": "continuous-radial",
+      "params": {
+        "family": "shaped_helical",
+        "beta": 0.0404,
+        "polar": -0.026,
+        "envelope_power": 1.0,
+        "winding": 3.8,
+        "phase_coeffs": [
+          -0.402195258,
+          -2.82324964e-05,
+          0.000112730609,
+          -0.0129986498
+        ],
+        "power": 4.0
+      },
+      "seconds": 0.6778566837310791,
+      "k_min_confirm": 0.0005595231418738052,
+      "confirmed": true,
+      "equilibria": [
+        {
+          "kind": "stable",
+          "theta": 1.5707961341024477,
+          "phi": 2.8274325196444376,
+          "radius": 0.9642256706464295
+        },
+        {
+          "kind": "unstable",
+          "theta": 1.5707963269967713,
+          "phi": 5.969026042778488,
+          "radius": 1.0439207910881085
         }
       ]
     }

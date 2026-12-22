@@ -26,6 +26,7 @@ if ROOT not in sys.path:
 from bodies.radial import (
     make_ellipsoid,
     make_helical,
+    make_shaped_helical,
     make_sloan1,
     make_sloan2,
     make_sphere,
@@ -198,6 +199,30 @@ def run_search():
         for beta in (0.012, 0.020, 0.028):
             consider(make_two_harmonic(beta, gamma))
 
+    # Slower windings raise the convex amplitude, but once the checker moves
+    # the origin to the true center of mass they gain extra equilibria.
+    # These checks recenter, so only a few representative trials are run.
+    for winding, beta in ((3.0, 0.052), (3.0, 0.058), (3.5, 0.058), (4.0, 0.052)):
+        consider(make_helical(beta, winding))
+
+    # COM-cancelled phase near winding 3.8, with polar shaping that does not
+    # add equilibria, and envelopes that concentrate or spread the ripple.
+    for polar in (-0.026, -0.020, -0.010, 0.0, 0.010):
+        for beta in (0.034, 0.037, 0.039, 0.040):
+            consider(make_shaped_helical(beta, polar=polar))
+    # A non-sine envelope shifts the center of mass. One trial records that
+    # the recentered body is still judged by the continuous checker.
+    consider(make_shaped_helical(0.036, polar=-0.026, envelope_power=1.15))
+
+    # Polar -0.026 adds equilibria at smaller amplitudes and is kept only in a
+    # narrow band below the convexity boundary. Scan that band directly.
+    shaped_beta = None
+    for polar in (-0.024, -0.025, -0.026):
+        for beta in np.linspace(0.0392, 0.0404, 7):
+            report = consider(make_shaped_helical(float(beta), polar=polar))
+            if report["kept"] and (shaped_beta is None or float(beta) > shaped_beta):
+                shaped_beta = float(beta)
+
     # Deduplicate kept bodies by family parameters and keep the largest range.
     unique = {}
     for body, report in kept:
@@ -214,17 +239,22 @@ def run_search():
         stl_path = os.path.join(ROOT, "results", "best_kept_candidate.stl")
         write_ascii_stl(stl_path, best[0].radius)
 
+    best_range = None if best is None else best[1]["radius_range"]
+    reached_range = bool(best_range is not None and best_range >= 0.10)
     summary = {
         "method": "helical sphere-normal perturbation with continuous radial checker",
         "certificate": "continuous-radial",
         "mesh_validator_used": False,
         "solved": False,
+        "reached_radius_range_0_10": reached_range,
+        "largest_kept_radius_range": best_range,
         "solved_reason": "radius range of every kept body is below 0.10, and no print was made",
         "n_trials": len(trials),
         "n_kept": len(kept_unique),
         "elapsed_seconds": time.time() - started,
         "sloan1_boundary_beta": sloan1_beta,
         "sloan2_boundary_beta": sloan2_beta,
+        "shaped_boundary_beta": shaped_beta,
         "controls": controls,
         "kept": [_public_report(report) for _, report in kept_unique],
         "best": None if best is None else _public_report(best[1]),

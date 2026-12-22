@@ -15,7 +15,16 @@ from analytic.bodies import (
     wrapped_cosine_radius,
 )
 from analytic.calibrate import calibrate_vd_c
-from analytic.jets import sloan1_body, sloan2_body, sloan_n_body, varkonyi_domokos_body
+from analytic.jets import (
+    mixed_phase_body,
+    phase_power_body,
+    sloan1_body,
+    sloan2_body,
+    sloan_n_body,
+    spheroid_wave_body,
+    varkonyi_domokos_body,
+    zonal_sloan_body,
+)
 from analytic.proofs import (
     sloan_com_integral,
     sloan_p_cubic,
@@ -195,6 +204,8 @@ def run_search():
         )
     )
 
+    _continue_range_search(consider)
+
     summary = {
         "definition": "convex homogeneous body with exactly one stable and one unstable equilibrium",
         "mesh_validator_used": False,
@@ -209,6 +220,130 @@ def run_search():
     (OUT_DIR / "search_summary.json").write_text(json.dumps(_jsonable(summary), indent=2) + "\n", encoding="utf-8")
     print("certified", summary["n_certified"], "best range", summary["best_certified_range"])
     return summary
+
+
+# Phase found by minimizing equatorial curvature while keeping the COM near the origin.
+# It is a trial family, not a published formula.
+LINEAR_PHASE_B = (2.48362049, -0.77244872, 0.35893107, 0.25649812, 0.01688372, -0.01932349)
+R4_PHASE_A = (3.2374, -0.3091, 0.2585, 0.0428, -0.0274)
+
+
+def _continue_range_search(consider):
+    """Search past Sloan formula 2. Keep a body only if certify() accepts it."""
+    notes = [
+        "Trial family for the range search. Not a published gömböc formula.",
+        "Kept only when the analytic validator certifies convexity and exactly two equilibria.",
+    ]
+
+    # Higher winding: COM can still vanish, but curvature fails at smaller amplitude.
+    for n, betas in (
+        (7, (0.012, 0.015, 0.018)),
+        (9, (0.010, 0.012)),
+        (11, (0.006, 0.008)),
+        (13, (0.004, 0.006)),
+    ):
+        for beta in betas:
+            consider(
+                certify(
+                    sloan_n_body(beta, n),
+                    f"sloan_n{n}_beta{beta:.3f}",
+                    {"beta": beta, "n": n, "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - n polar)"},
+                    proof_notes=notes,
+                )
+            )
+
+    # Mixed phases. The n=2 and n=3 amplitudes cancel the Sloan COM integral.
+    i2, i3, i4 = 0.8, 0.39269908169872414, 0.11428571428571427
+    for a2 in (0.030, 0.040, 0.046):
+        a3 = a2 * i2 / i3
+        consider(
+            certify(
+                mixed_phase_body((a3, a2), (3.0, 2.0), (0.0, -0.5 * np.pi)),
+                f"mixed_n2n3_a2_{a2:.3f}",
+                {"a2": a2, "a3": a3, "windings": [3, 2], "shifts": [0.0, -0.5 * np.pi]},
+                proof_notes=notes + ["Amplitudes chosen so the first-moment COM integral cancels."],
+            )
+        )
+    for a4 in (0.050, 0.056):
+        a3 = a4 * i4 / i3
+        consider(
+            certify(
+                mixed_phase_body((a3, a4), (3.0, 4.0), (0.0, 0.5 * np.pi)),
+                f"mixed_n3n4_a4_{a4:.3f}",
+                {"a3": a3, "a4": a4, "windings": [3, 4]},
+                proof_notes=notes,
+            )
+        )
+    consider(
+        certify(
+            mixed_phase_body((0.015, 0.008), (5.0, 7.0), (0.0, 0.0)),
+            "mixed_n5n7",
+            {"a5": 0.015, "a7": 0.008},
+            proof_notes=notes + ["Both windings have a vanishing Sloan COM integral."],
+        )
+    )
+
+    # Extra radial terms.
+    for kind, gamma, beta in (
+        ("p2", -0.08, 0.03),
+        ("p2", -0.12, 0.04),
+        ("p2", -0.02, 0.031),
+        ("cos", 0.08, 0.03),
+        ("cos3", 0.04, 0.02),
+    ):
+        consider(
+            certify(
+                zonal_sloan_body(beta, gamma, kind=kind),
+                f"zonal_{kind}_g{gamma:+.2f}_b{beta:.3f}",
+                {"beta": beta, "gamma": gamma, "kind": kind},
+                proof_notes=notes,
+            )
+        )
+    for axis_c, beta, n in ((0.90, 0.03, 5.0), (0.92, 0.04, 5.0), (0.90, 0.03, 7.0), (1.10, 0.03, 5.0)):
+        consider(
+            certify(
+                spheroid_wave_body(axis_c, beta, n=n),
+                f"spheroid_c{axis_c:.2f}_b{beta:.2f}_n{n:.0f}",
+                {"axis_c": axis_c, "beta": beta, "n": n},
+                proof_notes=notes,
+            )
+        )
+
+    # Amplitude continuation of curvature-tuned phases.
+    for beta in (0.034, 0.036, 0.038):
+        consider(
+            certify(
+                phase_power_body(beta, R4_PHASE_A, power=4.0),
+                f"r4_phase_a_beta{beta:.3f}",
+                {"beta": beta, "coeffs": list(R4_PHASE_A), "power": 4.0},
+                proof_notes=notes,
+            )
+        )
+    best_beta, best_report, _, _ = _bisect_certified(
+        lambda beta: phase_power_body(beta, LINEAR_PHASE_B, power=1.0),
+        None,
+        0.040,
+        0.046,
+        steps=6,
+    )
+    if best_report is not None:
+        best_report["name"] = f"linear_phase_b_beta{best_beta:.5f}"
+        best_report["parameters"] = {
+            "beta": best_beta,
+            "coeffs": list(LINEAR_PHASE_B),
+            "power": 1.0,
+            "search": "largest certified beta in (0.040, 0.046)",
+        }
+        consider(best_report)
+    for beta in (0.044, 0.046, 0.050, 0.053):
+        consider(
+            certify(
+                phase_power_body(beta, LINEAR_PHASE_B, power=1.0),
+                f"linear_phase_b_beta{beta:.3f}",
+                {"beta": beta, "coeffs": list(LINEAR_PHASE_B), "power": 1.0},
+                proof_notes=notes,
+            )
+        )
 
 
 if __name__ == "__main__":

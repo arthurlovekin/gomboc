@@ -3,8 +3,8 @@
   "mesh_validator_used": false,
   "print_tolerance": "unnamed",
   "solved": false,
-  "n_trials": 25,
-  "n_certified": 13,
+  "n_trials": 57,
+  "n_certified": 27,
   "certified_names": [
     "varkonyi_domokos_d1e-05",
     "varkonyi_domokos_d3e-05",
@@ -13,14 +13,28 @@
     "sloan1_beta0.01",
     "sloan1_beta0.02",
     "sloan1_beta0.03047",
+    "sloan1_beta0.03133",
     "sloan2_beta0.01",
     "sloan2_beta0.02",
     "sloan2_beta0.03348",
+    "sloan2_beta0.03445",
     "sloan_n7_beta0.01",
     "sloan_n9_beta0.01",
-    "linear_sloan_like_beta0.02"
+    "linear_sloan_like_beta0.02",
+    "sloan_n7_beta0.012",
+    "sloan_n7_beta0.015",
+    "sloan_n9_beta0.010",
+    "sloan_n11_beta0.006",
+    "mixed_n3n4_a4_0.050",
+    "zonal_p2_g-0.02_b0.031",
+    "zonal_cos_g+0.08_b0.030",
+    "r4_phase_a_beta0.034",
+    "r4_phase_a_beta0.036",
+    "r4_phase_a_beta0.038",
+    "linear_phase_b_beta0.04544",
+    "linear_phase_b_beta0.044"
   ],
-  "best_certified_range": 0.06512584909116031,
+  "best_certified_range": 0.08690837685039214,
   "trials": [
     {
       "name": "control_sphere",
@@ -29,14 +43,14 @@
       "reasons": [
         "equilibrium residual vanishes on a continuum",
         "degenerate equilibrium",
-        "equilibrium counts are S=0, U=0, saddle=2",
+        "equilibrium counts are S=0, U=0, saddle=0",
         "Poincar\u00e9-Hopf checksum is not 2"
       ],
       "counts": {
         "stable": 0,
         "unstable": 0,
-        "saddle": 2,
-        "degenerate": 699
+        "saddle": 0,
+        "degenerate": 692
       },
       "range": 4.440892098500625e-16,
       "com": [
@@ -56,13 +70,14 @@
       "certified": false,
       "reasons": [
         "degenerate equilibrium",
-        "equilibrium counts are S=0, U=2, saddle=0"
+        "equilibrium counts are S=0, U=2, saddle=1",
+        "Poincar\u00e9-Hopf checksum is not 2"
       ],
       "counts": {
         "stable": 0,
         "unstable": 2,
-        "saddle": 0,
-        "degenerate": 48
+        "saddle": 1,
+        "degenerate": 41
       },
       "range": 0.1999451744175273,
       "com": [
@@ -335,9 +350,9 @@
       "solved": false
     },
     {
-      "name": "sloan1_beta0.03047",
+      "name": "sloan1_beta0.03133",
       "parameters": {
-        "beta": 0.03046875,
+        "beta": 0.031328125,
         "search": "largest certified beta in (0.02, 0.04)"
       },
       "certified": true,
@@ -348,13 +363,13 @@
         "saddle": 0,
         "degenerate": 0
       },
-      "range": 0.05939325916756858,
+      "range": 0.06103325319007107,
       "com": [
-        -2.538213725312809e-17,
-        -2.714923839457071e-13,
-        8.330547611283066e-17
+        -2.3430290293848175e-17,
+        -2.791583225370376e-13,
+        8.33076988225713e-17
       ],
-      "min_K": 0.06874334702617607,
+      "min_K": 0.036624499825222034,
       "equilibrium_method": "gauss_map",
       "solved": false
     },
@@ -465,9 +480,9 @@
       "solved": false
     },
     {
-      "name": "sloan2_beta0.03348",
+      "name": "sloan2_beta0.03445",
       "parameters": {
-        "beta": 0.0334765625,
+        "beta": 0.034453125,
         "search": "largest certified beta in (0.02, 0.045)"
       },
       "certified": true,
@@ -478,13 +493,13 @@
         "saddle": 0,
         "degenerate": 0
       },
-      "range": 0.06512584909116031,
+      "range": 0.06698386022393228,
       "com": [
-        -3.697470086730743e-17,
-        -4.206086935603524e-19,
-        4.714862319981771e-17
+        -3.877149521794724e-17,
+        -5.526402265579133e-19,
+        3.7000089247783994e-17
       ],
-      "min_K": 0.07094889992517801,
+      "min_K": 0.03698570678766803,
       "equilibrium_method": "gauss_map",
       "solved": false
     },
@@ -673,6 +688,949 @@
         -0.03954392183378203
       ],
       "min_K": -6.052469861551234,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "sloan_n7_beta0.012",
+      "parameters": {
+        "beta": 0.012,
+        "n": 7,
+        "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - n polar)"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.02372783063679948,
+      "com": [
+        -2.276988558553654e-17,
+        -1.497016699553693e-13,
+        8.327272442710506e-17
+      ],
+      "min_K": 0.3664168116102888,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "sloan_n7_beta0.015",
+      "parameters": {
+        "beta": 0.015,
+        "n": 7,
+        "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - n polar)"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.029583904798768892,
+      "com": [
+        -2.4071997701520918e-17,
+        -1.8713471390874576e-13,
+        4.1638050078306453e-17
+      ],
+      "min_K": 0.19240119475746761,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "sloan_n7_beta0.018",
+      "parameters": {
+        "beta": 0.018,
+        "n": 7,
+        "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - n polar)"
+      },
+      "certified": false,
+      "reasons": [
+        "curvature stayed positive on samples, but the covering margin did not close"
+      ],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.0354132426585905,
+      "com": [
+        -2.1470683805967522e-17,
+        -2.2457452848468943e-13,
+        4.164011404793701e-17
+      ],
+      "min_K": 0.011585168648758635,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "sloan_n9_beta0.010",
+      "parameters": {
+        "beta": 0.01,
+        "n": 9,
+        "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - n polar)"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.019808042380181513,
+      "com": [
+        -2.130563821106536e-17,
+        -1.6049175393822866e-13,
+        4.1635445664372e-17
+      ],
+      "min_K": 0.13834377427038236,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "sloan_n9_beta0.012",
+      "parameters": {
+        "beta": 0.012,
+        "n": 9,
+        "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - n polar)"
+      },
+      "certified": false,
+      "reasons": [
+        "not analytically convex: Gaussian curvature is not certified positive",
+        "sampled supporting-plane violation is positive",
+        "equilibrium counts are S=0, U=1, saddle=1",
+        "Poincar\u00e9-Hopf checksum is not 2"
+      ],
+      "counts": {
+        "stable": 0,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.023727825015270394,
+      "com": [
+        -1.902911866791268e-17,
+        -1.925933034328445e-13,
+        8.327272442710506e-17
+      ],
+      "min_K": -0.04692201138855705,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "sloan_n11_beta0.006",
+      "parameters": {
+        "beta": 0.006,
+        "n": 11,
+        "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - n polar)"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.011928295269087426,
+      "com": [
+        -2.2443388984180315e-17,
+        -1.1778404382175283e-13,
+        8.326822579637914e-17
+      ],
+      "min_K": 0.24695024905718044,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "sloan_n11_beta0.008",
+      "parameters": {
+        "beta": 0.008,
+        "n": 11,
+        "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - n polar)"
+      },
+      "certified": false,
+      "reasons": [
+        "not analytically convex: Gaussian curvature is not certified positive",
+        "equilibrium counts are S=0, U=1, saddle=1",
+        "Poincar\u00e9-Hopf checksum is not 2"
+      ],
+      "counts": {
+        "stable": 0,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.01587504305633845,
+      "com": [
+        -2.3907423051045527e-17,
+        -1.5704503622996765e-13,
+        8.326939185126062e-17
+      ],
+      "min_K": -0.01648132578231095,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "sloan_n13_beta0.004",
+      "parameters": {
+        "beta": 0.004,
+        "n": 13,
+        "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - n polar)"
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=1, U=1, saddle=2",
+        "Poincar\u00e9-Hopf checksum is not 2"
+      ],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.007967241284066293,
+      "com": [
+        -2.325632265709371e-17,
+        -9.28880651108783e-14,
+        4.163369650500692e-17
+      ],
+      "min_K": 0.3074412147250949,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "sloan_n13_beta0.006",
+      "parameters": {
+        "beta": 0.006,
+        "n": 13,
+        "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - n polar)"
+      },
+      "certified": false,
+      "reasons": [
+        "not analytically convex: Gaussian curvature is not certified positive",
+        "sampled supporting-plane violation is positive",
+        "equilibrium counts are S=0, U=1, saddle=1",
+        "Poincar\u00e9-Hopf checksum is not 2"
+      ],
+      "counts": {
+        "stable": 0,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.01192829100935273,
+      "com": [
+        -2.215878079054035e-17,
+        -1.3933031728584498e-13,
+        4.1634112898189575e-17
+      ],
+      "min_K": -0.05154871181212273,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "mixed_n2n3_a2_0.030",
+      "parameters": {
+        "a2": 0.03,
+        "a3": 0.06111549814728781,
+        "windings": [
+          3,
+          2
+        ],
+        "shifts": [
+          0.0,
+          -1.5707963267948966
+        ]
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=2, saddle=2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.064455053838709,
+      "com": [
+        -2.603906652417691e-17,
+        -3.2672526858419265e-13,
+        8.332501287736611e-17
+      ],
+      "min_K": 0.4667103066632198,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "mixed_n2n3_a2_0.040",
+      "parameters": {
+        "a2": 0.04,
+        "a3": 0.08148733086305042,
+        "windings": [
+          3,
+          2
+        ],
+        "shifts": [
+          0.0,
+          -1.5707963267948966
+        ]
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=2, saddle=2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.08538186368161743,
+      "com": [
+        -2.605332203564127e-17,
+        -4.358719148230157e-13,
+        4.1685315257026036e-17
+      ],
+      "min_K": 0.2310065790384938,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "mixed_n2n3_a2_0.046",
+      "parameters": {
+        "a2": 0.046,
+        "a3": 0.09371043049250798,
+        "windings": [
+          3,
+          2
+        ],
+        "shifts": [
+          0.0,
+          -1.5707963267948966
+        ]
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=2, saddle=2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.09786575054479045,
+      "com": [
+        -2.6063880859066582e-17,
+        -5.014615743626942e-13,
+        4.170220937450653e-17
+      ],
+      "min_K": 0.07123260926273205,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "mixed_n3n4_a4_0.050",
+      "parameters": {
+        "a3": 0.014551309082687572,
+        "a4": 0.05,
+        "windings": [
+          3,
+          4
+        ]
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.0688801107564995,
+      "com": [
+        -2.3435527334873844e-17,
+        -7.77872348792568e-14,
+        4.166315970644239e-17
+      ],
+      "min_K": 0.1495976458871523,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "mixed_n3n4_a4_0.056",
+      "parameters": {
+        "a3": 0.016297466172610083,
+        "a4": 0.056,
+        "windings": [
+          3,
+          4
+        ]
+      },
+      "certified": false,
+      "reasons": [
+        "curvature stayed positive on samples, but the covering margin did not close"
+      ],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.07694863425794742,
+      "com": [
+        -2.3439811308026206e-17,
+        -8.71420562786751e-14,
+        4.1670775658713256e-17
+      ],
+      "min_K": 0.01717977098330151,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "mixed_n5n7",
+      "parameters": {
+        "a5": 0.015,
+        "a7": 0.008
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=2, saddle=2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.023867352148304134,
+      "com": [
+        -2.1143475743738456e-17,
+        -2.334131565098191e-13,
+        8.327276600610838e-17
+      ],
+      "min_K": 0.5626431177975839,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "zonal_p2_g-0.08_b0.030",
+      "parameters": {
+        "beta": 0.03,
+        "gamma": -0.08,
+        "kind": "p2"
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=1, saddle=1"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.08939092512062316,
+      "com": [
+        -2.799832893328851e-17,
+        -2.6744414819057163e-13,
+        4.167193143559219e-17
+      ],
+      "min_K": 0.28416599135904763,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "zonal_p2_g-0.12_b0.040",
+      "parameters": {
+        "beta": 0.04,
+        "gamma": -0.12,
+        "kind": "p2"
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=1, saddle=1"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.12733965250941784,
+      "com": [
+        -2.7373387871059082e-17,
+        -3.5694637084928936e-13,
+        4.1711829136851935e-17
+      ],
+      "min_K": 0.0487543212823935,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "zonal_p2_g-0.02_b0.031",
+      "parameters": {
+        "beta": 0.031,
+        "gamma": -0.02,
+        "kind": "p2"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.059248321047260445,
+      "com": [
+        -2.277979504302878e-17,
+        -2.7624333376624273e-13,
+        4.1654482364395485e-17
+      ],
+      "min_K": 0.10505076310282216,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "zonal_cos_g+0.08_b0.030",
+      "parameters": {
+        "beta": 0.03,
+        "gamma": 0.08,
+        "kind": "cos"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.058590232517397325,
+      "com": [
+        -1.8877424265586675e-17,
+        -2.673669811208991e-13,
+        0.02001304679299498
+      ],
+      "min_K": 0.08187601407222687,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "zonal_cos3_g+0.04_b0.020",
+      "parameters": {
+        "beta": 0.02,
+        "gamma": 0.04,
+        "kind": "cos3"
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=2, saddle=2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.05302307982043949,
+      "com": [
+        -2.082263964530532e-17,
+        -1.7818315035137498e-13,
+        8.329055858122128e-17
+      ],
+      "min_K": 0.33808924134949775,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "spheroid_c0.90_b0.03_n5",
+      "parameters": {
+        "axis_c": 0.9,
+        "beta": 0.03,
+        "n": 5.0
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=1, saddle=1"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.1298682221094032,
+      "com": [
+        -2.458912865860092e-17,
+        -2.9707762594326067e-13,
+        4.628541865148408e-17
+      ],
+      "min_K": 0.11915154339304015,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "spheroid_c0.92_b0.04_n5",
+      "parameters": {
+        "axis_c": 0.92,
+        "beta": 0.04,
+        "n": 5.0
+      },
+      "certified": false,
+      "reasons": [
+        "not analytically convex: Gaussian curvature is not certified positive",
+        "sampled supporting-plane violation is positive",
+        "equilibrium counts are S=2, U=2, saddle=0",
+        "Poincar\u00e9-Hopf checksum is not 2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.12235018423621857,
+      "com": [
+        -2.2648501144650594e-17,
+        -3.876245850846075e-13,
+        4.529700228930119e-17
+      ],
+      "min_K": -0.16231660217002758,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "spheroid_c0.90_b0.03_n7",
+      "parameters": {
+        "axis_c": 0.9,
+        "beta": 0.03,
+        "n": 7.0
+      },
+      "certified": false,
+      "reasons": [
+        "not analytically convex: Gaussian curvature is not certified positive",
+        "sampled supporting-plane violation is positive",
+        "equilibrium counts are S=2, U=2, saddle=0",
+        "Poincar\u00e9-Hopf checksum is not 2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.12986662349518746,
+      "com": [
+        -1.880345132716541e-17,
+        -4.160319654884495e-13,
+        4.628541865148408e-17
+      ],
+      "min_K": -0.6380662223180762,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "spheroid_c1.10_b0.03_n5",
+      "parameters": {
+        "axis_c": 1.1,
+        "beta": 0.03,
+        "n": 5.0
+      },
+      "certified": false,
+      "reasons": [
+        "not analytically convex: Gaussian curvature is not certified positive",
+        "sampled supporting-plane violation is positive",
+        "equilibrium counts are S=0, U=2, saddle=2",
+        "Poincar\u00e9-Hopf checksum is not 2"
+      ],
+      "counts": {
+        "stable": 0,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.12033714646472149,
+      "com": [
+        -2.3664223944594593e-17,
+        -2.4298443633984686e-13,
+        7.57255166227027e-17
+      ],
+      "min_K": -0.1160427135966265,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "r4_phase_a_beta0.034",
+      "parameters": {
+        "beta": 0.034,
+        "coeffs": [
+          3.2374,
+          -0.3091,
+          0.2585,
+          0.0428,
+          -0.0274
+        ],
+        "power": 4.0
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.06612219363495282,
+      "com": [
+        -1.4948084315166908e-07,
+        3.8209743397085764e-07,
+        8.331500894438549e-17
+      ],
+      "min_K": 0.16607630291832784,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "r4_phase_a_beta0.036",
+      "parameters": {
+        "beta": 0.036,
+        "coeffs": [
+          3.2374,
+          -0.3091,
+          0.2585,
+          0.0428,
+          -0.0274
+        ],
+        "power": 4.0
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.0699238298038365,
+      "com": [
+        -1.5828498206499403e-07,
+        4.0460225007675936e-07,
+        8.332087729975634e-17
+      ],
+      "min_K": 0.10421410875023593,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "r4_phase_a_beta0.038",
+      "parameters": {
+        "beta": 0.038,
+        "coeffs": [
+          3.2374,
+          -0.3091,
+          0.2585,
+          0.0428,
+          -0.0274
+        ],
+        "power": 4.0
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.0737188869322228,
+      "com": [
+        -1.6709104207189464e-07,
+        4.271119768168359e-07,
+        4.1663542985417095e-17
+      ],
+      "min_K": 0.04065827160790154,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "linear_phase_b_beta0.04544",
+      "parameters": {
+        "beta": 0.0454375,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "power": 1.0,
+        "search": "largest certified beta in (0.040, 0.046)"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.08690837685039214,
+      "com": [
+        -4.030774084320611e-07,
+        -3.8285186979487776e-07,
+        8.309517134760091e-17
+      ],
+      "min_K": 0.0503220830677098,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "linear_phase_b_beta0.044",
+      "parameters": {
+        "beta": 0.044,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "power": 1.0
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.0842758131413366,
+      "com": [
+        4.1098764222054095e-08,
+        3.9036518567302665e-08,
+        4.155291697617749e-17
+      ],
+      "min_K": 0.08458816482940809,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "linear_phase_b_beta0.046",
+      "parameters": {
+        "beta": 0.046,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "power": 1.0
+      },
+      "certified": false,
+      "reasons": [
+        "curvature stayed positive on samples, but the covering margin did not close"
+      ],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.08793651290408117,
+      "com": [
+        -5.884733201508644e-07,
+        -5.589450220613588e-07,
+        8.309090648875653e-17
+      ],
+      "min_K": 0.03680983829593593,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "linear_phase_b_beta0.050",
+      "parameters": {
+        "beta": 0.05,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "power": 1.0
+      },
+      "certified": false,
+      "reasons": [
+        "not analytically convex: Gaussian curvature is not certified positive",
+        "equilibrium counts are S=0, U=1, saddle=1",
+        "Poincar\u00e9-Hopf checksum is not 2"
+      ],
+      "counts": {
+        "stable": 0,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.0952154648617197,
+      "com": [
+        -2.1030303412746846e-06,
+        -1.9975049000164667e-06,
+        8.305907914901422e-17
+      ],
+      "min_K": -0.059988342387710905,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "linear_phase_b_beta0.053",
+      "parameters": {
+        "beta": 0.053,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "power": 1.0
+      },
+      "certified": false,
+      "reasons": [
+        "not analytically convex: Gaussian curvature is not certified positive",
+        "sampled supporting-plane violation is positive",
+        "equilibrium counts are S=0, U=1, saddle=1",
+        "Poincar\u00e9-Hopf checksum is not 2"
+      ],
+      "counts": {
+        "stable": 0,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.10063782417006607,
+      "com": [
+        -3.4765716062532692e-06,
+        -3.3021248825956547e-06,
+        4.1516742892657896e-17
+      ],
+      "min_K": -0.13460787178604253,
       "equilibrium_method": "gauss_map",
       "solved": false
     }

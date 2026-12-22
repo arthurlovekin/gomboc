@@ -170,28 +170,109 @@ def _pole_candidate(radius_fn, com, north=True):
     }
 
 
-def find_equilibria(radius_fn, com, n_seed_polar=16, n_seed_azimuth=32):
+def _radial_gradient(radius_fn, theta, polar, h=1e-5):
+    radius = np.asarray(radius_fn(theta, polar), dtype=np.float64)
+    r_theta = (
+        np.asarray(radius_fn(theta + h, polar), dtype=np.float64)
+        - np.asarray(radius_fn(theta - h, polar), dtype=np.float64)
+    ) / (2.0 * h)
+    r_polar = (
+        np.asarray(radius_fn(theta, polar + h), dtype=np.float64)
+        - np.asarray(radius_fn(theta, polar - h), dtype=np.float64)
+    ) / (2.0 * h)
+    return radius, r_theta, r_polar
+
+
+def _newton_radial_critical(radius_fn, theta, polar, steps=25):
+    """Polish a critical point of the radial function. Used only as a seed source."""
+    theta = float(theta) % (2.0 * np.pi)
+    polar = float(polar)
+    for _ in range(steps):
+        if polar <= 1e-4 or polar >= np.pi - 1e-4:
+            return None
+        _radius, r_theta, r_polar = _radial_gradient(radius_fn, theta, polar)
+        residual = np.array([float(r_theta), float(r_polar)], dtype=np.float64)
+        if float(np.linalg.norm(residual)) < 1e-12:
+            return theta, polar
+        h = 1e-6
+        _r, rt_th, rp_th = _radial_gradient(radius_fn, theta + h, polar)
+        _r, rt_p, rp_p = _radial_gradient(radius_fn, theta, polar + h)
+        jac = np.array(
+            [
+                [(float(rt_th) - residual[0]) / h, (float(rt_p) - residual[0]) / h],
+                [(float(rp_th) - residual[1]) / h, (float(rp_p) - residual[1]) / h],
+            ],
+            dtype=np.float64,
+        )
+        try:
+            step = np.linalg.solve(jac, residual)
+        except np.linalg.LinAlgError:
+            return None
+        theta = (theta - float(step[0])) % (2.0 * np.pi)
+        polar = polar - float(step[1])
+        if float(np.linalg.norm(step)) < 1e-14:
+            break
+    if polar <= 1e-4 or polar >= np.pi - 1e-4:
+        return None
+    _radius, r_theta, r_polar = _radial_gradient(radius_fn, theta, polar)
+    if float(np.hypot(r_theta, r_polar)) > 1e-8:
+        return None
+    return theta, polar
+
+
+def _local_minima(values, theta, polar, threshold):
+    n_polar, n_azimuth = values.shape
+    seeds = []
+    for i in range(n_polar):
+        for j in range(n_azimuth):
+            neighbors = [
+                values[i, j],
+                values[max(i - 1, 0), j],
+                values[min(i + 1, n_polar - 1), j],
+                values[i, (j - 1) % n_azimuth],
+                values[i, (j + 1) % n_azimuth],
+            ]
+            if values[i, j] <= min(neighbors) + 1e-15 and values[i, j] < threshold:
+                seeds.append((float(theta[j]), float(polar[i])))
+    return seeds
+
+
+def radial_critical_seeds(radius_fn, n_polar=48, n_azimuth=96):
+    """Local minima of |grad r|. These seed the Gauss-map solve.
+
+    When the COM is at the origin they are the equilibria. When it is not,
+    they are only starting points.
+    """
+    polar = np.linspace(0.08, np.pi - 0.08, n_polar)
+    theta = np.linspace(0.0, 2.0 * np.pi, n_azimuth, endpoint=False)
+    theta_grid, polar_grid = np.meshgrid(theta, polar, indexing="xy")
+    _radius, r_theta, r_polar = _radial_gradient(radius_fn, theta_grid, polar_grid)
+    gradient = np.hypot(r_theta, r_polar)
+    seeds = []
+    for theta_seed, polar_seed in _local_minima(gradient, theta, polar, threshold=0.08):
+        polished = _newton_radial_critical(radius_fn, theta_seed, polar_seed)
+        if polished is None:
+            continue
+        if all(
+            min(abs(polished[0] - old[0]), 2.0 * np.pi - abs(polished[0] - old[0])) > 0.08
+            or abs(polished[1] - old[1]) > 0.08
+            for old in seeds
+        ):
+            seeds.append(polished)
+    return seeds
+
+
+def find_equilibria(radius_fn, com, n_seed_polar=24, n_seed_azimuth=48):
     com = np.asarray(com, dtype=np.float64)
-    field = sample_residual_field(radius_fn, com)
+    field = sample_residual_field(radius_fn, com, n_polar=64, n_azimuth=128)
     # A sphere has vanishing Gauss-map residual everywhere. Treat a uniformly
     # tiny residual, together with a tiny height range, as a continuum.
     continuum = bool(field["max_residual"] < 1e-6 and field["height_range"] < 1e-6)
 
     found = []
-    residual = field["residual"]
-    n_polar, n_azimuth = residual.shape
-    seeds = []
-    for i in range(n_polar):
-        for j in range(n_azimuth):
-            neighbors = [
-                residual[i, j],
-                residual[max(i - 1, 0), j],
-                residual[min(i + 1, n_polar - 1), j],
-                residual[i, (j - 1) % n_azimuth],
-                residual[i, (j + 1) % n_azimuth],
-            ]
-            if residual[i, j] <= min(neighbors) + 1e-15 and residual[i, j] < 0.05:
-                seeds.append((field["theta"][j], field["polar"][i]))
+    seeds = _local_minima(field["residual"], field["theta"], field["polar"], threshold=0.05)
+    fine = sample_residual_field(radius_fn, com, n_polar=96, n_azimuth=192)
+    seeds.extend(_local_minima(fine["residual"], fine["theta"], fine["polar"], threshold=0.03))
     polars = np.linspace(0.12, np.pi - 0.12, n_seed_polar)
     thetas = np.linspace(0.0, 2.0 * np.pi, n_seed_azimuth, endpoint=False)
     for polar in polars:
@@ -199,6 +280,7 @@ def find_equilibria(radius_fn, com, n_seed_polar=16, n_seed_azimuth=32):
             seeds.append((theta, polar))
     for theta in (0.0, 0.5 * np.pi, np.pi, 1.5 * np.pi):
         seeds.append((theta, 0.5 * np.pi))
+    seeds.extend(radial_critical_seeds(radius_fn))
 
     for theta, polar in seeds:
         polished = _newton_equilibrium(radius_fn, theta, polar, com)

@@ -15,3 +15,7 @@ python3 -m pytest tests/test_analytic_validator.py
 Certified bodies are written under `analytic/certified/`. A certified body is not
 a solved search result unless its COM radius range is at least `0.10` and a print
 tolerance has been named. The print tolerance is still unnamed.
+
+The range search continues past Sloan formula 2: higher winding, mixed phases,
+extra radial terms, and amplitude continuation of curvature-tuned phases. A trial
+is kept only when `analytic.validator.certify` accepts it.

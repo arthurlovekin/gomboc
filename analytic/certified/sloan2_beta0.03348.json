@@ -2,7 +2,7 @@
   "name": "sloan2_beta0.03348",
   "parameters": {
     "beta": 0.0334765625,
-    "search": "largest certified beta in (0.02, 0.045)"
+    "search": "previous certified bisection"
   },
   "certified": true,
   "solved": false,
@@ -135,23 +135,23 @@
   "equilibrium_method": "gauss_map",
   "equilibria": [
     {
-      "theta": 3.1415939870865612,
-      "polar": 1.5707960560118954,
+      "theta": 3.1415960130697647,
+      "polar": 1.5707956446109643,
       "kind": "stable",
-      "height": 0.9646976623645989,
+      "height": 0.9646976623646062,
       "hessian_eigs": [
-        0.0016553400950606902,
-        0.0638616201223984
+        0.0016553452502468848,
+        0.06386163584410393
       ]
     },
     {
-      "theta": 7.246042037764275e-07,
-      "polar": 1.570796179655057,
+      "theta": 1.5555320359535215e-06,
+      "polar": 1.57079601092489,
       "kind": "unstable",
-      "height": 1.0319158597469817,
+      "height": 1.0319158597469806,
       "hessian_eigs": [
-        -1.1846169046554795,
-        -0.001185403555727521
+        -1.184616910170542,
+        -0.0011854032537181036
       ]
     }
   ],
@@ -163,9 +163,9 @@
   },
   "continuum": false,
   "residual_field": {
-    "max_residual": 0.15978818419069138,
-    "min_residual": 0.0012885218175873005,
-    "height_range": 0.06717683577255429
+    "max_residual": 0.15986592688143364,
+    "min_residual": 0.000809782971582407,
+    "height_range": 0.06719579637844475
   },
   "poincare_hopf": 2,
   "radius": {

@@ -104,6 +104,68 @@ def wrapped_cosine_radius(theta, polar, wrap=1.0, lump_width=np.pi, lump_offset=
     return dr * np.cos(0.5 * np.pi * ((theta + lump_offset) - wrap * polar) / lump_width) + r0
 
 
+def harmonic_phase(polar, coeffs):
+    """P(polar) = c0 polar + c1 sin(2 polar) + ... with one coefficient per harmonic."""
+    polar = np.asarray(polar, dtype=np.float64)
+    coeffs = np.asarray(coeffs, dtype=np.float64)
+    phase = coeffs[0] * polar
+    for index, coeff in enumerate(coeffs[1:], start=1):
+        phase = phase + coeff * np.sin(2.0 * index * polar)
+    return phase
+
+
+def phase_power_radius(theta, polar, beta, coeffs, power=4.0, profile=1.0):
+    """r^power = 1 + power beta sin(polar)^profile cos(theta - P(polar))."""
+    polar = np.asarray(polar, dtype=np.float64)
+    theta = np.asarray(theta, dtype=np.float64)
+    wave = np.sin(polar) ** profile * np.cos(theta - harmonic_phase(polar, coeffs))
+    base = 1.0 + power * beta * wave
+    if np.any(base <= 0.0):
+        raise ValueError("powered radius became non-positive")
+    return np.power(base, 1.0 / power)
+
+
+def mixed_phase_radius(theta, polar, amplitudes, windings, shifts):
+    """r^4 = 1 + 4 sin(polar) sum amp_k cos(theta - winding_k polar - shift_k)."""
+    polar = np.asarray(polar, dtype=np.float64)
+    theta = np.asarray(theta, dtype=np.float64)
+    wave = np.zeros(np.broadcast(theta, polar).shape, dtype=np.float64)
+    for amp, winding, shift in zip(amplitudes, windings, shifts):
+        wave = wave + amp * np.cos(theta - winding * polar - shift)
+    r4 = 1.0 + 4.0 * np.sin(polar) * wave
+    if np.any(r4 <= 0.0):
+        raise ValueError("mixed radius became non-positive")
+    return np.power(r4, 0.25)
+
+
+def zonal_sloan_radius(theta, polar, beta, gamma, kind="p2", n=5.0):
+    """Sloan winding plus one extra radial term."""
+    polar = np.asarray(polar, dtype=np.float64)
+    theta = np.asarray(theta, dtype=np.float64)
+    if kind == "p2":
+        extra = gamma * (3.0 * np.cos(polar) ** 2 - 1.0)
+    elif kind == "cos":
+        extra = gamma * np.cos(polar)
+    elif kind == "cos3":
+        extra = gamma * (5.0 * np.cos(polar) ** 3 - 3.0 * np.cos(polar))
+    else:
+        raise ValueError(kind)
+    r4 = 1.0 + 4.0 * beta * np.sin(polar) * np.cos(theta - n * polar) + extra
+    if np.any(r4 <= 0.0):
+        raise ValueError("zonal radius became non-positive")
+    return np.power(r4, 0.25)
+
+
+def spheroid_wave_radius(theta, polar, axis_c, beta, n=5.0):
+    """Oblate or prolate radial graph with an r^4 winding term."""
+    base = spheroid(theta, polar, a=1.0, c=axis_c)
+    wave = np.sin(polar) * np.cos(np.asarray(theta) - n * np.asarray(polar))
+    r4 = np.asarray(base, dtype=np.float64) ** 4 + 4.0 * beta * wave
+    if np.any(r4 <= 0.0):
+        raise ValueError("spheroid-wave radius became non-positive")
+    return np.power(r4, 0.25)
+
+
 def scaled_power_sloan_radius(theta, polar, beta, power=4.0, n=5.0):
     r_pow = 1.0 + 4.0 * beta * np.sin(polar) * np.cos(theta - n * polar)
     if np.any(r_pow <= 0.0):

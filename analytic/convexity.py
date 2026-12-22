@@ -41,7 +41,7 @@ def covering_convexity(radius_fn, safety=1.25, polar_pad=0.18):
     history = []
     certified = False
     last = None
-    for n_polar, n_azimuth in ((64, 128), (96, 192), (144, 288), (192, 384)):
+    for n_polar, n_azimuth in ((64, 128), (96, 192), (144, 288), (192, 384), (288, 576), (384, 768)):
         sample = sample_curvature(
             radius_fn, n_polar=n_polar, n_azimuth=n_azimuth, polar_pad=polar_pad
         )
@@ -158,10 +158,16 @@ def supporting_plane_violation(radius_fn, n_polar=36, n_azimuth=72):
         offset = np.max((points - point) @ normal)
         if offset > max_violation:
             max_violation = float(offset)
-    for point, normal in (
-        (pole_pts[0], np.array([0.0, 0.0, 1.0])),
-        (pole_pts[1], np.array([0.0, 0.0, -1.0])),
-    ):
+    # Pole normals are the ring average. A Sloan-like pole is not an equilibrium,
+    # so the normal need not be vertical.
+    for north, point in ((True, pole_pts[0]), (False, pole_pts[1])):
+        ring = 0.03 if north else (np.pi - 0.03)
+        ring_normals = [
+            surface_derivatives(radius_fn, theta, ring)["normal"]
+            for theta in np.linspace(0.0, 2.0 * np.pi, 32, endpoint=False)
+        ]
+        normal = np.mean(np.asarray(ring_normals), axis=0)
+        normal = normal / max(float(np.linalg.norm(normal)), 1e-30)
         offset = np.max((points - point) @ normal)
         if offset > max_violation:
             max_violation = float(offset)

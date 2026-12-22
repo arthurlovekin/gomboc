@@ -125,6 +125,25 @@ def phase_power_radius(theta, polar, beta, coeffs, power=4.0, profile=1.0):
     return np.power(base, 1.0 / power)
 
 
+def corrected_linear_phase_radius(theta, polar, beta, delta, coeffs, correction_power=2.0):
+    """Linear phase body plus a pole-smooth second-harmonic correction.
+
+    r = 1 + beta sin(polar) cos(psi) + delta sin(polar)^p cos(2 psi),
+    with psi = theta - P(polar) and p >= 2 so the correction stays smooth at the poles.
+    """
+    polar = np.asarray(polar, dtype=np.float64)
+    theta = np.asarray(theta, dtype=np.float64)
+    psi = theta - harmonic_phase(polar, coeffs)
+    radius = (
+        1.0
+        + beta * np.sin(polar) * np.cos(psi)
+        + delta * np.sin(polar) ** correction_power * np.cos(2.0 * psi)
+    )
+    if np.any(radius <= 0.0):
+        raise ValueError("corrected radius became non-positive")
+    return radius
+
+
 def mixed_phase_radius(theta, polar, amplitudes, windings, shifts):
     """r^4 = 1 + 4 sin(polar) sum amp_k cos(theta - winding_k polar - shift_k)."""
     polar = np.asarray(polar, dtype=np.float64)

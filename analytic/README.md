@@ -19,3 +19,7 @@ tolerance has been named. The print tolerance is still unnamed.
 The range search continues past Sloan formula 2: higher winding, mixed phases,
 extra radial terms, and amplitude continuation of curvature-tuned phases. A trial
 is kept only when `analytic.validator.certify` accepts it.
+
+Near misses at range `0.10` are retried with small corrections. The linear-phase
+miss is corrected by a pole-smooth second harmonic,
+`delta sin(polar)^p cos(2 psi)` with `p >= 2`.

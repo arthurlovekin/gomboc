@@ -16,6 +16,7 @@ from analytic.bodies import (
 )
 from analytic.calibrate import calibrate_vd_c
 from analytic.jets import (
+    corrected_linear_phase_body,
     mixed_phase_body,
     phase_power_body,
     sloan1_body,
@@ -346,5 +347,147 @@ def _continue_range_search(consider):
         )
 
 
+def run_correction_search():
+    """Small corrections of the three near misses. Keep a body only if certify() accepts it."""
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    summary_path = OUT_DIR / "search_summary.json"
+    if summary_path.exists():
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    else:
+        summary = {
+            "definition": "convex homogeneous body with exactly one stable and one unstable equilibrium",
+            "mesh_validator_used": False,
+            "print_tolerance": "unnamed",
+            "solved": False,
+            "trials": [],
+            "certified_names": [],
+        }
+    trials = list(summary.get("trials", []))
+    certified_names = list(summary.get("certified_names", []))
+    notes = [
+        "Small correction of a near miss. Not a published gömböc formula.",
+        "Kept only when the analytic validator certifies convexity and exactly two equilibria.",
+    ]
+
+    def consider(report):
+        row = _record(report)
+        trials.append(row)
+        if report["certified"]:
+            if report["name"] not in certified_names:
+                certified_names.append(report["name"])
+            path = OUT_DIR / f"{report['name']}.json"
+            path.write_text(json.dumps(_jsonable(report), indent=2) + "\n", encoding="utf-8")
+        status = "CERTIFIED" if report["certified"] else "rejected"
+        print(f"{status:10s} {report['name']:32s} range={row['range']} reasons={report['reasons']}")
+        return report
+
+    # Linear phase at beta 0.053 missed only because Gaussian curvature turned negative.
+    # A pole-smooth second harmonic restores curvature. p>=2 keeps the poles C2.
+    for beta, delta, power in (
+        (0.053, 0.004, 2.0),
+        (0.053, 0.004, 3.0),
+        (0.0535, 0.0045, 2.0),
+        (0.054, 0.004, 2.0),
+        (0.054, 0.0045, 3.0),
+        (0.053, 0.004, 1.0),
+    ):
+        consider(
+            certify(
+                corrected_linear_phase_body(beta, delta, LINEAR_PHASE_B, correction_power=power),
+                f"corrected_linear_b{beta:.4f}_d{delta:.4f}_p{power:.0f}",
+                {
+                    "beta": beta,
+                    "delta": delta,
+                    "correction_power": power,
+                    "coeffs": list(LINEAR_PHASE_B),
+                    "formula": "r = 1 + beta sin(polar) cos(psi) + delta sin(polar)^p cos(2 psi)",
+                },
+                proof_notes=notes,
+            )
+        )
+
+    # Mixed n=2+3: a small n=5 term, whose Sloan COM integral vanishes.
+    i2, i3 = 0.8, 0.39269908169872414
+    for a2, a5 in ((0.048, 0.002), (0.049, 0.003), (0.050, 0.004), (0.052, 0.008)):
+        a3 = a2 * i2 / i3
+        consider(
+            certify(
+                mixed_phase_body((a3, a2, a5), (3.0, 2.0, 5.0), (0.0, -0.5 * np.pi, 0.0)),
+                f"mixed_n2n3_a2_{a2:.3f}_a5_{a5:.3f}",
+                {"a2": a2, "a3": a3, "a5": a5},
+                proof_notes=notes + ["The n=5 amplitude is a small correction of the n=2+3 near miss."],
+            )
+        )
+
+    # Oblate near miss: raise the winding and add the same smooth second harmonic.
+    for beta, delta in ((0.04, 0.01), (0.04, 0.02), (0.05, 0.02), (0.08, 0.03)):
+        consider(
+            certify(
+                _oblate_corrected_body(beta, -0.12, delta),
+                f"oblate_g-0.12_b{beta:.2f}_d{delta:.2f}",
+                {"beta": beta, "gamma": -0.12, "delta": delta},
+                proof_notes=notes,
+            )
+        )
+
+    certified_ranges = []
+    for name in certified_names:
+        path = OUT_DIR / f"{name}.json"
+        if path.exists():
+            certified_ranges.append(json.loads(path.read_text(encoding="utf-8"))["radius"]["range"])
+    summary["trials"] = trials
+    summary["n_trials"] = len(trials)
+    summary["certified_names"] = certified_names
+    summary["n_certified"] = len(certified_names)
+    summary["best_certified_range"] = max(certified_ranges, default=None)
+    summary["reached_range_bar"] = bool(
+        summary["best_certified_range"] is not None and summary["best_certified_range"] >= 0.10
+    )
+    summary["solved"] = False
+    summary_path.write_text(json.dumps(_jsonable(summary), indent=2) + "\n", encoding="utf-8")
+    print("certified", summary["n_certified"], "best range", summary["best_certified_range"])
+    return summary
+
+
+def _oblate_corrected_body(beta, gamma, delta):
+    import sympy as sp
+
+    psi = _theta_symbol() - 5 * _polar_symbol()
+    radius_expr = (
+        1
+        + 4 * float(beta) * sp.sin(_polar_symbol()) * sp.cos(psi)
+        + float(gamma) * (3 * sp.cos(_polar_symbol()) ** 2 - 1)
+        + float(delta) * sp.sin(_polar_symbol()) ** 2 * sp.cos(2 * psi)
+    ) ** sp.Rational(1, 4)
+
+    def radius(theta, polar):
+        polar = np.asarray(polar, dtype=np.float64)
+        theta = np.asarray(theta, dtype=np.float64)
+        wave_psi = theta - 5.0 * polar
+        r4 = (
+            1.0
+            + 4.0 * beta * np.sin(polar) * np.cos(wave_psi)
+            + gamma * (3.0 * np.cos(polar) ** 2 - 1.0)
+            + delta * np.sin(polar) ** 2 * np.cos(2.0 * wave_psi)
+        )
+        return np.power(r4, 0.25)
+
+    from analytic.jets import RadialBody, _lambdify_jet, _POLAR, _THETA
+
+    jet = _lambdify_jet(radius_expr, _THETA, _POLAR, (), ())
+    return RadialBody(radius, jet, "oblate_corrected")
+
+
+def _theta_symbol():
+    from analytic.jets import _THETA
+    return _THETA
+
+
+def _polar_symbol():
+    from analytic.jets import _POLAR
+    return _POLAR
+
+
 if __name__ == "__main__":
     run_search()
+    run_correction_search()

@@ -6,6 +6,7 @@ import numpy as np
 import sympy as sp
 
 from analytic.bodies import (
+    corrected_linear_phase_radius,
     mixed_phase_radius,
     phase_power_radius,
     sloan1_radius,
@@ -121,6 +122,22 @@ def phase_power_body(beta, coeffs, power=4.0, profile=1.0):
     jet = _lambdify_jet(radius_expr, _THETA, _POLAR, (), ())
     radius = lambda theta, polar: phase_power_radius(theta, polar, beta, coeffs, power, profile)
     return RadialBody(radius, jet, "phase_power")
+
+
+def corrected_linear_phase_body(beta, delta, coeffs, correction_power=2.0):
+    coeffs = tuple(float(value) for value in coeffs)
+    phase = _phase_expr(coeffs)
+    psi = _THETA - phase
+    radius_expr = (
+        1
+        + float(beta) * sp.sin(_POLAR) * sp.cos(psi)
+        + float(delta) * sp.sin(_POLAR) ** float(correction_power) * sp.cos(2 * psi)
+    )
+    jet = _lambdify_jet(radius_expr, _THETA, _POLAR, (), ())
+    radius = lambda theta, polar: corrected_linear_phase_radius(
+        theta, polar, beta, delta, coeffs, correction_power
+    )
+    return RadialBody(radius, jet, "corrected_linear_phase")
 
 
 def mixed_phase_body(amplitudes, windings, shifts):

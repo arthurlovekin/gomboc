@@ -1,0 +1,155 @@
+{
+  "name": "sloan2_beta0.02",
+  "parameters": {
+    "beta": 0.02,
+    "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - P(polar))"
+  },
+  "certified": true,
+  "solved": false,
+  "reasons": [],
+  "proof_notes": [
+    "Published beta is only a candidate until this validator certifies it.",
+    "Radial critical points follow from the Sloan case split, then COM centering.",
+    "Convexity is checked independently; the note's beta bound is not assumed."
+  ],
+  "lemma": {
+    "holds_for_radial_critical_points": true,
+    "requires": [
+      "0 < beta < 1/4 so r^4 > 0",
+      "COM at the origin, otherwise radial critical points are not equilibria"
+    ],
+    "phase": "P(polar) = (3 pi/2) (cos polar - cos^3 polar / 3)",
+    "claimed_points": [
+      {
+        "theta": 0.0,
+        "polar": 1.5707963267948966,
+        "role": "radial maximum"
+      },
+      {
+        "theta": 3.141592653589793,
+        "polar": 1.5707963267948966,
+        "role": "radial minimum"
+      }
+    ],
+    "poles": "At the poles r=1, but the first-order radial variation is direction-dependent, so the poles are not equilibria.",
+    "status": "analytic case split for critical points of the radial function; convexity is separate"
+  },
+  "positivity": {
+    "ok": true,
+    "min_radius": 0.9793703613355593,
+    "max_radius": 1.0194265469082735
+  },
+  "volume": 4.187951691171598,
+  "com": [
+    -3.089788701871172e-17,
+    -5.913032428066953e-19,
+    4.707057315466825e-17
+  ],
+  "com_delta": 1.0027733373187561e-17,
+  "mass_history": [
+    {
+      "n_polar": 64,
+      "n_azimuth": 128,
+      "volume": 4.1879516911716,
+      "com": [
+        -2.1245218684906084e-17,
+        -5.591536767833159e-20,
+        4.440696836708226e-17
+      ]
+    },
+    {
+      "n_polar": 128,
+      "n_azimuth": 256,
+      "volume": 4.187951691171598,
+      "com": [
+        -3.089788701871172e-17,
+        -5.913032428066953e-19,
+        4.707057315466825e-17
+      ]
+    }
+  ],
+  "convexity": {
+    "certified": true,
+    "kind": "curvature_covering",
+    "min_K_fine": 0.49535729793215866,
+    "history": [
+      {
+        "n_polar": 64,
+        "n_azimuth": 128,
+        "min_K": 0.49535729793215866,
+        "max_K": 1.3934837918216243,
+        "lipschitz_estimate": 2.771044833784019,
+        "cell_radius": 0.03301133833083693,
+        "margin": 0.11434487317245254,
+        "closed": true
+      }
+    ],
+    "pole_charts": {
+      "ok": true,
+      "charts": [
+        {
+          "north": true,
+          "min_hessian_det": 1.0012282238029029,
+          "hessian_sign_ok": true
+        },
+        {
+          "north": false,
+          "min_hessian_det": 1.0012282238029029,
+          "hessian_sign_ok": true
+        }
+      ]
+    },
+    "sampling_positive": true
+  },
+  "supporting_plane_sampling": {
+    "max_violation": 0.0,
+    "n_points": 2594
+  },
+  "com_norm": 5.630868422237376e-17,
+  "equilibrium_method": "gauss_map",
+  "equilibria": [
+    {
+      "theta": 7.080934922195339e-06,
+      "polar": 1.5707948889235386,
+      "kind": "unstable",
+      "height": 1.019426546908253,
+      "hessian_eigs": [
+        -0.6354200834576473,
+        -0.0007523160048258475
+      ]
+    },
+    {
+      "theta": 3.141586706040811,
+      "polar": 1.5707975345182308,
+      "kind": "stable",
+      "height": 0.9793703613355755,
+      "hessian_eigs": [
+        0.0009177098417972093,
+        0.2546109620190755
+      ]
+    }
+  ],
+  "counts": {
+    "stable": 1,
+    "unstable": 1,
+    "saddle": 0,
+    "degenerate": 0
+  },
+  "continuum": false,
+  "residual_field": {
+    "max_residual": 0.09598012685029866,
+    "min_residual": 0.0005017484958924224,
+    "height_range": 0.040041816556102394
+  },
+  "poincare_hopf": 2,
+  "radius": {
+    "rho_min": 0.9793748288890173,
+    "rho_max": 1.0194225855117611,
+    "range": 0.03928474529788786
+  },
+  "range_meets_bar": false,
+  "solved_blockers": [
+    "print tolerance is unnamed",
+    "COM radius range is below 0.10"
+  ]
+}

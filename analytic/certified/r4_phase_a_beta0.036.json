@@ -1,0 +1,170 @@
+{
+  "name": "r4_phase_a_beta0.036",
+  "parameters": {
+    "beta": 0.036,
+    "coeffs": [
+      3.2374,
+      -0.3091,
+      0.2585,
+      0.0428,
+      -0.0274
+    ],
+    "power": 4.0
+  },
+  "certified": true,
+  "solved": false,
+  "reasons": [],
+  "proof_notes": [
+    "Trial family for the range search. Not a published g\u00f6mb\u00f6c formula.",
+    "Kept only when the analytic validator certifies convexity and exactly two equilibria."
+  ],
+  "lemma": null,
+  "positivity": {
+    "ok": true,
+    "min_radius": 0.9618824886817813,
+    "max_radius": 1.0341983234449605
+  },
+  "volume": 4.1860678992380596,
+  "com": [
+    -1.5828498206499403e-07,
+    4.0460225007675936e-07,
+    8.332087729975634e-17
+  ],
+  "com_delta": 6.775125364659445e-12,
+  "mass_history": [
+    {
+      "n_polar": 64,
+      "n_azimuth": 128,
+      "volume": 4.18606789923806,
+      "com": [
+        -1.5820471541589728e-07,
+        4.0439707542005145e-07,
+        3.7592036437976e-17
+      ]
+    },
+    {
+      "n_polar": 128,
+      "n_azimuth": 256,
+      "volume": 4.1860678992380596,
+      "com": [
+        -1.5828251372446976e-07,
+        4.0459594059034904e-07,
+        5.181110216857408e-17
+      ]
+    },
+    {
+      "n_polar": 256,
+      "n_azimuth": 512,
+      "volume": 4.1860678992380596,
+      "com": [
+        -1.5828498206499403e-07,
+        4.0460225007675936e-07,
+        8.332087729975634e-17
+      ]
+    }
+  ],
+  "convexity": {
+    "certified": true,
+    "kind": "curvature_covering",
+    "min_K_fine": 0.10421410875023593,
+    "history": [
+      {
+        "n_polar": 64,
+        "n_azimuth": 128,
+        "min_K": 0.10420696558838002,
+        "max_K": 1.5783806691375848,
+        "lipschitz_estimate": 5.181495522111203,
+        "cell_radius": 0.03301133833083693,
+        "margin": 0.21381012717516182,
+        "closed": false
+      },
+      {
+        "n_polar": 96,
+        "n_azimuth": 192,
+        "min_K": 0.10425611775238545,
+        "max_K": 1.578412748667738,
+        "lipschitz_estimate": 5.199409786378185,
+        "cell_radius": 0.02195583343875674,
+        "margin": 0.14269671906195147,
+        "closed": false
+      },
+      {
+        "n_polar": 144,
+        "n_azimuth": 288,
+        "min_K": 0.10421410875023593,
+        "max_K": 1.5784606209473608,
+        "lipschitz_estimate": 5.20746114102901,
+        "cell_radius": 0.014614489640935676,
+        "margin": 0.09513048362642944,
+        "closed": true
+      }
+    ],
+    "pole_charts": {
+      "ok": true,
+      "charts": [
+        {
+          "north": true,
+          "min_hessian_det": 0.6446740024188269,
+          "hessian_sign_ok": true
+        },
+        {
+          "north": false,
+          "min_hessian_det": 0.6437774077376945,
+          "hessian_sign_ok": true
+        }
+      ]
+    },
+    "sampling_positive": true
+  },
+  "supporting_plane_sampling": {
+    "max_violation": 0.0,
+    "n_points": 2594
+  },
+  "com_norm": 4.3446186980504054e-07,
+  "equilibrium_method": "gauss_map",
+  "equilibria": [
+    {
+      "theta": 1.9437022329245242,
+      "polar": 1.570796080715488,
+      "kind": "stable",
+      "height": 0.9618741314237415,
+      "hessian_eigs": [
+        0.0020363833279949993,
+        0.09240397505578765
+      ]
+    },
+    {
+      "theta": 5.085302024508503,
+      "polar": 1.570797619018173,
+      "kind": "unstable",
+      "height": 1.0342051320771999,
+      "hessian_eigs": [
+        -1.0920319551749786,
+        -0.0014221726895787754
+      ]
+    }
+  ],
+  "counts": {
+    "stable": 1,
+    "unstable": 1,
+    "saddle": 0,
+    "degenerate": 0
+  },
+  "continuum": false,
+  "residual_field": {
+    "max_residual": 0.16191463914545948,
+    "min_residual": 0.0008999687571204396,
+    "height_range": 0.07231006375818316
+  },
+  "poincare_hopf": 2,
+  "radius": {
+    "rho_min": 0.9618829496604865,
+    "rho_max": 1.0341980371969046,
+    "range": 0.0699238298038365
+  },
+  "range_meets_bar": false,
+  "solved_blockers": [
+    "print tolerance is unnamed",
+    "COM radius range is below 0.10"
+  ]
+}

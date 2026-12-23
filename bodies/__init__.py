@@ -1,3 +1,5 @@
+"""Radial body reconstruction and meshing."""
+
 from bodies.radial import (
     RadialBody,
     make_ellipsoid,

@@ -1,0 +1,165 @@
+{
+  "name": "sloan1_beta0.02",
+  "parameters": {
+    "beta": 0.02,
+    "formula": "r^4 = 1 + 4 beta sin(polar) cos(theta - 5 polar)"
+  },
+  "certified": true,
+  "solved": false,
+  "reasons": [],
+  "proof_notes": [
+    "Published beta is only a candidate until this validator certifies it.",
+    "Radial critical points follow from the Sloan case split, then COM centering.",
+    "Convexity is checked independently; the note's beta bound is not assumed."
+  ],
+  "lemma": {
+    "holds_for_radial_critical_points": true,
+    "requires": [
+      "0 < beta < 1/4 so r^4 > 0",
+      "COM at the origin, otherwise radial critical points are not equilibria"
+    ],
+    "phase": "P(polar) = 5 polar",
+    "claimed_points": [
+      {
+        "theta": 1.5707963267948966,
+        "polar": 1.5707963267948966,
+        "role": "radial maximum"
+      },
+      {
+        "theta": 4.71238898038469,
+        "polar": 1.5707963267948966,
+        "role": "radial minimum"
+      }
+    ],
+    "poles": "At the poles r=1, but the first-order radial variation is direction-dependent, so the poles are not equilibria.",
+    "status": "analytic case split for critical points of the radial function; convexity is separate"
+  },
+  "positivity": {
+    "ok": true,
+    "min_radius": 0.9793703613355593,
+    "max_radius": 1.0194265469082735
+  },
+  "volume": 4.187951691171599,
+  "com": [
+    -2.1471501188479337e-17,
+    -1.7816657228697258e-13,
+    8.328339854925319e-17
+  ],
+  "com_delta": 5.4769018938990326e-12,
+  "mass_history": [
+    {
+      "n_polar": 64,
+      "n_azimuth": 128,
+      "volume": 4.1879516911716,
+      "com": [
+        -2.4395779607770258e-17,
+        -1.786439720697263e-10,
+        3.074328579259541e-17
+      ]
+    },
+    {
+      "n_polar": 128,
+      "n_azimuth": 256,
+      "volume": 4.187951691171598,
+      "com": [
+        -2.068838323226214e-17,
+        -5.655068466016799e-12,
+        4.0238731867424823e-17
+      ]
+    },
+    {
+      "n_polar": 256,
+      "n_azimuth": 512,
+      "volume": 4.187951691171599,
+      "com": [
+        -2.1471501188479337e-17,
+        -1.7816657228697258e-13,
+        8.328339854925319e-17
+      ]
+    }
+  ],
+  "convexity": {
+    "certified": true,
+    "kind": "curvature_covering",
+    "min_K_fine": 0.4314070847010269,
+    "history": [
+      {
+        "n_polar": 64,
+        "n_azimuth": 128,
+        "min_K": 0.4314070847010269,
+        "max_K": 1.4436125019831192,
+        "lipschitz_estimate": 2.973985604048327,
+        "cell_radius": 0.03301133833083693,
+        "margin": 0.12271905620784718,
+        "closed": true
+      }
+    ],
+    "pole_charts": {
+      "ok": true,
+      "charts": [
+        {
+          "north": true,
+          "min_hessian_det": 0.7232755061887787,
+          "hessian_sign_ok": true
+        },
+        {
+          "north": false,
+          "min_hessian_det": 0.7232755062068902,
+          "hessian_sign_ok": true
+        }
+      ]
+    },
+    "sampling_positive": true
+  },
+  "supporting_plane_sampling": {
+    "max_violation": 0.0,
+    "n_points": 2594
+  },
+  "com_norm": 1.781665930460558e-13,
+  "equilibrium_method": "gauss_map",
+  "equilibria": [
+    {
+      "theta": 4.712382139415542,
+      "polar": 1.5707950112239064,
+      "kind": "stable",
+      "height": 0.9793703613354002,
+      "hessian_eigs": [
+        0.0008225673377464417,
+        0.24768795097177448
+      ]
+    },
+    {
+      "theta": 1.5707996998024436,
+      "polar": 1.5707969754501945,
+      "kind": "unstable",
+      "height": 1.0194265469084476,
+      "hessian_eigs": [
+        -0.7343606363043451,
+        -0.0006742127247050152
+      ]
+    }
+  ],
+  "counts": {
+    "stable": 1,
+    "unstable": 1,
+    "saddle": 0,
+    "degenerate": 0
+  },
+  "continuum": false,
+  "residual_field": {
+    "max_residual": 0.10162635255544802,
+    "min_residual": 0.0022615429350707874,
+    "height_range": 0.0400376914583459
+  },
+  "poincare_hopf": 2,
+  "radius": {
+    "rho_min": 0.9793744182920272,
+    "rho_max": 1.0194229495938711,
+    "range": 0.03928549118675316
+  },
+  "range_meets_bar": false,
+  "solved_blockers": [
+    "print tolerance is unnamed",
+    "COM radius range is below 0.10"
+  ]
+}

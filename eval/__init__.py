@@ -1,1 +1,1 @@
-# eval package: historical STL checker plus the continuous radial checker.
+"""STL gömböc validation and continuous radial checking."""

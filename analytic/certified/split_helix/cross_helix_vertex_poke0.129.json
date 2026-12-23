@@ -1,0 +1,122 @@
+{
+  "name": "cross_helix_vertex_poke0.129",
+  "accepted": true,
+  "solved": false,
+  "checker": "support_function_vertex_hull",
+  "smooth_validator_used": false,
+  "reasons": [],
+  "poke": 0.129,
+  "apex": [
+    -0.8792585857798586,
+    -0.8351386821954451,
+    9.157716817315017e-08
+  ],
+  "smooth_unstable_point": [
+    -0.7857253210679841,
+    -0.7462987790418603,
+    8.185884852121153e-08
+  ],
+  "smooth_unstable_normal": [
+    -0.7250640675339106,
+    -0.6886814197952308,
+    7.533581125533832e-08
+  ],
+  "smooth_unstable_equilibrium": {
+    "theta": 3.9012615601263967,
+    "polar": 1.5707962512558906
+  },
+  "volume": 4.221196453407856,
+  "com": [
+    -0.005050964226987127,
+    -0.004797504607444551,
+    -1.8915563836503354e-11
+  ],
+  "mass_grid": {
+    "n_polar": 260,
+    "n_azimuth": 520
+  },
+  "finder_counts": {
+    "stable": 1,
+    "unstable": 1,
+    "saddle": 0,
+    "degenerate": 0
+  },
+  "exposed_smooth_equilibria": [
+    {
+      "kind": "stable",
+      "theta": 0.7596687608407009,
+      "polar": 1.5707962523788543,
+      "height": 0.9396484849519748
+    }
+  ],
+  "hidden_smooth_equilibria": [
+    {
+      "kind": "unstable",
+      "theta": 3.9012647596177352,
+      "polar": 1.570796976508858,
+      "height": 1.0766970750480256
+    }
+  ],
+  "stable_well": {
+    "kind": "stable",
+    "theta": 0.7596687608407009,
+    "polar": 1.5707962523788543,
+    "height": 0.9396484849519748,
+    "hessian_eigenvalues": [
+      0.004958594779705156,
+      0.07884328212134314
+    ],
+    "smaller_abs_hessian": 0.004958594779705156,
+    "height_change_distance_0_10": 2.478394787353011e-05,
+    "height_change_both_sides": [
+      2.4785158598383816e-05,
+      2.478394787353011e-05
+    ]
+  },
+  "apex_check": {
+    "exposed": true,
+    "height": 1.2056970750480256,
+    "direction": [
+      -0.7250640643032578,
+      -0.6886814231965572,
+      7.59694003017617e-08
+    ],
+    "neighbor_height_change_min": -0.002164412571169949,
+    "neighbor_height_change_max": -0.002164412571169505,
+    "all_neighbors_lower": true
+  },
+  "cone": {
+    "apex_owner": "anchor",
+    "apex_height": 1.2056970750480256,
+    "radius": 0.8,
+    "outer_smooth": true,
+    "monotonic_drop": true,
+    "extra_maxima": 0,
+    "extra_minima": 0,
+    "outer_min_height": 0.9500743886170668
+  },
+  "stable_neighborhood_support_gap": [
+    -2.1397315402852124,
+    -2.1397315002478763,
+    -2.1454923198131177,
+    -2.145492308865356
+  ],
+  "radius": {
+    "rho_min": 0.9396502680491224,
+    "rho_max": 1.2056970750480256,
+    "range": 0.22065808444323043,
+    "smooth": {
+      "rho_min": 0.9396502680491224,
+      "rho_max": 1.0766945934308145,
+      "range": 0.12728244965455768
+    },
+    "apex_rho": 1.2056970750480256
+  },
+  "hull_mesh_radius": {
+    "area": 12.81586468762221,
+    "mean": 1.004203166641762,
+    "variance": 0.0016849462093864332
+  },
+  "height_gap": 0.26604859009605075,
+  "why_one_unstable_contact": "The smooth unstable Gauss-map point remains an equilibrium of the underlying surface, but the apex lies strictly outside its supporting plane, so that point is inside the hull. The apex is exposed, and COM height falls in every neighboring support direction. The conical patch between the apex and the silhouette has no further height critical point: height decreases monotonically until the contact returns to the smooth body. The only exposed smooth equilibrium is the stable contact."
+}

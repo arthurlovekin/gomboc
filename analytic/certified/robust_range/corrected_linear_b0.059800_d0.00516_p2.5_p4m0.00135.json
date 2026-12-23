@@ -1,0 +1,270 @@
+{
+  "name": "corrected_linear_b0.059800_d0.00516_p2.5_p4m0.00135",
+  "parameters": {
+    "beta": 0.0598,
+    "delta": 0.00516,
+    "correction_power": 2.5,
+    "delta3": 0.0,
+    "third_power": 3.0,
+    "p4": -0.00135,
+    "coeffs": [
+      2.48362049,
+      -0.77244872,
+      0.35893107,
+      0.25649812,
+      0.01688372,
+      -0.01932349
+    ],
+    "formula": "r = 1 + beta sin(polar) cos(psi) + delta sin(polar)^p cos(2 psi) + delta3 sin(polar)^p3 cos(3 psi) + p4 P4(cos polar)"
+  },
+  "certified": true,
+  "solved": false,
+  "reasons": [],
+  "proof_notes": [
+    "Corrected linear family with a small negative P4 term.",
+    "Kept only when certified and both wells are at least as deep as the previous analytic best."
+  ],
+  "lemma": null,
+  "positivity": {
+    "ok": true,
+    "min_radius": 0.9448667118852688,
+    "max_radius": 1.0644271279660853
+  },
+  "volume": 4.203883753292261,
+  "com": [
+    -2.7939850328282953e-05,
+    -2.653789003501442e-05,
+    0.0
+  ],
+  "com_delta": 8.631758538959106e-12,
+  "mass_history": [
+    {
+      "n_polar": 64,
+      "n_azimuth": 128,
+      "volume": 4.203883753292261,
+      "com": [
+        -2.7940054553482534e-05,
+        -2.6538084012633824e-05,
+        -8.750506727529236e-18
+      ]
+    },
+    {
+      "n_polar": 128,
+      "n_azimuth": 256,
+      "volume": 4.203883753292259,
+      "com": [
+        -2.7939856586857406e-05,
+        -2.6537895979549834e-05,
+        -4.3347417585445775e-18
+      ]
+    },
+    {
+      "n_polar": 256,
+      "n_azimuth": 512,
+      "volume": 4.203883753292261,
+      "com": [
+        -2.7939850328282953e-05,
+        -2.653789003501442e-05,
+        0.0
+      ]
+    }
+  ],
+  "convexity": {
+    "certified": true,
+    "kind": "curvature_covering",
+    "min_K_fine": 0.06171696000350064,
+    "history": [
+      {
+        "n_polar": 64,
+        "n_azimuth": 128,
+        "min_K": 0.061822046401842,
+        "max_K": 2.2515158566627855,
+        "lipschitz_estimate": 8.721709144489154,
+        "cell_radius": 0.03301133833083693,
+        "margin": 0.3598941142398572,
+        "closed": false
+      },
+      {
+        "n_polar": 96,
+        "n_azimuth": 192,
+        "min_K": 0.06171814248359826,
+        "max_K": 2.2514401401607707,
+        "lipschitz_estimate": 8.780578657525455,
+        "cell_radius": 0.02195583343875674,
+        "margin": 0.24098115312566393,
+        "closed": false
+      },
+      {
+        "n_polar": 144,
+        "n_azimuth": 288,
+        "min_K": 0.06175698210688285,
+        "max_K": 2.251719298337172,
+        "lipschitz_estimate": 8.797687190907226,
+        "cell_radius": 0.014614489640935676,
+        "margin": 0.16071713539463267,
+        "closed": false
+      },
+      {
+        "n_polar": 192,
+        "n_azimuth": 384,
+        "min_K": 0.061788672026995485,
+        "max_K": 2.2517438706439687,
+        "lipschitz_estimate": 8.802475466784756,
+        "cell_radius": 0.010952399507766745,
+        "margin": 0.12051028496192777,
+        "closed": false
+      },
+      {
+        "n_polar": 288,
+        "n_azimuth": 576,
+        "min_K": 0.0617325380649261,
+        "max_K": 2.2517183017155173,
+        "lipschitz_estimate": 8.809407552160904,
+        "cell_radius": 0.007295979668084505,
+        "margin": 0.08034157298554506,
+        "closed": false
+      },
+      {
+        "n_polar": 384,
+        "n_azimuth": 768,
+        "min_K": 0.06171696000350064,
+        "max_K": 2.2517319186047513,
+        "lipschitz_estimate": 8.811636054856217,
+        "cell_radius": 0.0054698842871303485,
+        "margin": 0.060248287000461594,
+        "closed": true
+      }
+    ],
+    "pole_charts": {
+      "ok": true,
+      "charts": [
+        {
+          "north": true,
+          "min_hessian_det": 0.41002458784477286,
+          "hessian_sign_ok": true
+        },
+        {
+          "north": false,
+          "min_hessian_det": 0.40812858570145966,
+          "hessian_sign_ok": true
+        }
+      ]
+    },
+    "sampling_positive": true
+  },
+  "supporting_plane_sampling": {
+    "max_violation": 0.0,
+    "n_points": 2594
+  },
+  "com_norm": 3.853433331299986e-05,
+  "equilibrium_method": "gauss_map",
+  "equilibria": [
+    {
+      "theta": 3.9012643452066813,
+      "polar": 1.5707968683150804,
+      "kind": "unstable",
+      "height": 1.0644152156666773,
+      "hessian_eigs": [
+        -3.5176394288977297,
+        -0.0027590221854421615
+      ]
+    },
+    {
+      "theta": 0.7596667410976573,
+      "polar": 1.5707957723265924,
+      "kind": "stable",
+      "height": 0.9448922843333221,
+      "hessian_eigs": [
+        0.003067177646443078,
+        0.1358899143838494
+      ]
+    }
+  ],
+  "counts": {
+    "stable": 1,
+    "unstable": 1,
+    "saddle": 0,
+    "degenerate": 0
+  },
+  "continuum": false,
+  "residual_field": {
+    "max_residual": 0.26539212369927745,
+    "min_residual": 0.0012077782618261643,
+    "height_range": 0.11946036354599421
+  },
+  "poincare_hopf": 2,
+  "radius": {
+    "rho_min": 0.9449030465054779,
+    "rho_max": 1.0644033402653037,
+    "range": 0.11226974703972675
+  },
+  "range_meets_bar": true,
+  "solved_blockers": [
+    "print tolerance is unnamed"
+  ],
+  "robustness": {
+    "com": [
+      -2.7939850328282953e-05,
+      -2.653789003501442e-05,
+      0.0
+    ],
+    "counts": {
+      "stable": 1,
+      "unstable": 1,
+      "saddle": 0,
+      "degenerate": 0
+    },
+    "wells": {
+      "unstable": {
+        "kind": "unstable",
+        "theta": 3.9012643452066813,
+        "polar": 1.5707968683150804,
+        "height": 1.0644152156666773,
+        "hessian_eigenvalues": [
+          -3.5176394288977297,
+          -0.0027590221854421615
+        ],
+        "smaller_abs_hessian": 0.0027590221854421615,
+        "height_change_distance_0_10": 1.380681082552293e-05,
+        "height_change_both_sides": [
+          1.380681082552293e-05,
+          1.380825840291422e-05
+        ]
+      },
+      "stable": {
+        "kind": "stable",
+        "theta": 0.7596667410976573,
+        "polar": 1.5707957723265924,
+        "height": 0.9448922843333221,
+        "hessian_eigenvalues": [
+          0.003067177646443078,
+          0.1358899143838494
+        ],
+        "smaller_abs_hessian": 0.003067177646443078,
+        "height_change_distance_0_10": 1.535084019499422e-05,
+        "height_change_both_sides": [
+          1.5352352683906112e-05,
+          1.535084019499422e-05
+        ]
+      }
+    },
+    "height_gap": 0.11952293133335523,
+    "radius": {
+      "rho_min": 0.9448933547666026,
+      "rho_max": 1.0644131309411518,
+      "range": 0.11228701779436899
+    },
+    "area_weighted_radius": {
+      "mean": 1.0027653041018294,
+      "variance": 0.0013525038038896258,
+      "std": 0.03677640281334793,
+      "area": 9.998972609601811
+    }
+  },
+  "robustness_gates": {
+    "stable_hessian": 0.0024553100427546744,
+    "unstable_hessian": 0.002740848105000665,
+    "stable_height_change": 1.2290239287171545e-05,
+    "unstable_height_change": 1.3715314721496341e-05
+  }
+}

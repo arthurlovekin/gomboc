@@ -1,2 +1,7 @@
 gomboc_env/
-__pycache__
+__pycache__/
+.pytest_cache/
+eval/reports/*.json
+eval/reports/*.txt
+bodies/stl/*.stl
+.worktrees/

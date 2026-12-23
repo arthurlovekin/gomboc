@@ -3,8 +3,8 @@
   "mesh_validator_used": false,
   "print_tolerance": "unnamed",
   "solved": false,
-  "n_trials": 57,
-  "n_certified": 27,
+  "n_trials": 71,
+  "n_certified": 32,
   "certified_names": [
     "varkonyi_domokos_d1e-05",
     "varkonyi_domokos_d3e-05",
@@ -32,9 +32,14 @@
     "r4_phase_a_beta0.036",
     "r4_phase_a_beta0.038",
     "linear_phase_b_beta0.04544",
-    "linear_phase_b_beta0.044"
+    "linear_phase_b_beta0.044",
+    "corrected_linear_b0.0530_d0.0040_p2",
+    "corrected_linear_b0.0530_d0.0040_p3",
+    "corrected_linear_b0.0535_d0.0045_p2",
+    "corrected_linear_b0.0540_d0.0040_p2",
+    "corrected_linear_b0.0540_d0.0045_p3"
   ],
-  "best_certified_range": 0.08690837685039214,
+  "best_certified_range": 0.10196943064612089,
   "trials": [
     {
       "name": "control_sphere",
@@ -1633,6 +1638,433 @@
       "min_K": -0.13460787178604253,
       "equilibrium_method": "gauss_map",
       "solved": false
+    },
+    {
+      "name": "corrected_linear_b0.0530_d0.0040_p2",
+      "parameters": {
+        "beta": 0.053,
+        "delta": 0.004,
+        "correction_power": 2.0,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "formula": "r = 1 + beta sin(polar) cos(psi) + delta sin(polar)^p cos(2 psi)"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.1001767517219105,
+      "com": [
+        -3.602026197145688e-05,
+        -3.4212844378180396e-05,
+        4.151602690907999e-17
+      ],
+      "min_K": 0.14239096516896582,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "corrected_linear_b0.0530_d0.0040_p3",
+      "parameters": {
+        "beta": 0.053,
+        "delta": 0.004,
+        "correction_power": 3.0,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "formula": "r = 1 + beta sin(polar) cos(psi) + delta sin(polar)^p cos(2 psi)"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.10015538080272707,
+      "com": [
+        -4.470255438185748e-05,
+        -4.245947843426476e-05,
+        4.151611742316459e-17
+      ],
+      "min_K": 0.16002829564545137,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "corrected_linear_b0.0535_d0.0045_p2",
+      "parameters": {
+        "beta": 0.0535,
+        "delta": 0.0045,
+        "correction_power": 2.0,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "formula": "r = 1 + beta sin(polar) cos(psi) + delta sin(polar)^p cos(2 psi)"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.10101557825108796,
+      "com": [
+        -4.07089207189269e-05,
+        -3.866623653275984e-05,
+        4.151365456403952e-17
+      ],
+      "min_K": 0.13591049068885955,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "corrected_linear_b0.0540_d0.0040_p2",
+      "parameters": {
+        "beta": 0.054,
+        "delta": 0.004,
+        "correction_power": 2.0,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "formula": "r = 1 + beta sin(polar) cos(psi) + delta sin(polar)^p cos(2 psi)"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.10196943064612089,
+      "com": [
+        -3.713794807541848e-05,
+        -3.527444744949083e-05,
+        0.0
+      ],
+      "min_K": 0.1260724237473771,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "corrected_linear_b0.0540_d0.0045_p3",
+      "parameters": {
+        "beta": 0.054,
+        "delta": 0.0045,
+        "correction_power": 3.0,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "formula": "r = 1 + beta sin(polar) cos(psi) + delta sin(polar)^p cos(2 psi)"
+      },
+      "certified": true,
+      "reasons": [],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.1018865537338727,
+      "com": [
+        -5.126460755609114e-05,
+        -4.869226219995955e-05,
+        4.1511538819332155e-17
+      ],
+      "min_K": 0.1528784273071655,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "corrected_linear_b0.0530_d0.0040_p1",
+      "parameters": {
+        "beta": 0.053,
+        "delta": 0.004,
+        "correction_power": 1.0,
+        "coeffs": [
+          2.48362049,
+          -0.77244872,
+          0.35893107,
+          0.25649812,
+          0.01688372,
+          -0.01932349
+        ],
+        "formula": "r = 1 + beta sin(polar) cos(psi) + delta sin(polar)^p cos(2 psi)"
+      },
+      "certified": false,
+      "reasons": [
+        "not analytically convex: Gaussian curvature is not certified positive"
+      ],
+      "counts": {
+        "stable": 1,
+        "unstable": 1,
+        "saddle": 0,
+        "degenerate": 0
+      },
+      "range": 0.10020822176822619,
+      "com": [
+        -2.324845542005451e-05,
+        -2.2081899014214846e-05,
+        8.303174999080095e-17
+      ],
+      "min_K": 0.11370968097225179,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "mixed_n2n3_a2_0.048_a5_0.002",
+      "parameters": {
+        "a2": 0.048,
+        "a3": 0.09778479703566051,
+        "a5": 0.002
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=2, saddle=2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.09975356577035152,
+      "com": [
+        -2.867197455652273e-17,
+        -5.411379867038635e-13,
+        4.170469026403307e-17
+      ],
+      "min_K": 0.09312257458089776,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "mixed_n2n3_a2_0.049_a5_0.003",
+      "parameters": {
+        "a2": 0.049,
+        "a3": 0.09982198030723677,
+        "a5": 0.003
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=2, saddle=2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.10075584960218532,
+      "com": [
+        -2.345961123954874e-17,
+        -5.609795014483952e-13,
+        4.1705975536975536e-17
+      ],
+      "min_K": 0.09170299503077234,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "mixed_n2n3_a2_0.050_a5_0.004",
+      "parameters": {
+        "a2": 0.05,
+        "a3": 0.10185916357881304,
+        "a5": 0.004
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=2, saddle=2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.10186620518829706,
+      "com": [
+        -2.86737623881933e-17,
+        -5.808219218612137e-13,
+        8.341458149292598e-17
+      ],
+      "min_K": 0.08279865621775574,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "mixed_n2n3_a2_0.052_a5_0.008",
+      "parameters": {
+        "a2": 0.052,
+        "a3": 0.10593353012196553,
+        "a5": 0.008
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=2, saddle=2"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.10256614456109503,
+      "com": [
+        -2.0853257201419788e-17,
+        -6.383067173523918e-13,
+        4.1706514402839576e-17
+      ],
+      "min_K": 0.056005198849473824,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "oblate_g-0.12_b0.04_d0.01",
+      "parameters": {
+        "beta": 0.04,
+        "gamma": -0.12,
+        "delta": 0.01
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=1, saddle=1"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.1288900417141449,
+      "com": [
+        -2.3462875971189353e-17,
+        -3.569417097695358e-13,
+        6.256766925650494e-17
+      ],
+      "min_K": 0.12923422803053625,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "oblate_g-0.12_b0.04_d0.02",
+      "parameters": {
+        "beta": 0.04,
+        "gamma": -0.12,
+        "delta": 0.02
+      },
+      "certified": false,
+      "reasons": [
+        "equilibrium counts are S=2, U=1, saddle=1"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.13042471567544367,
+      "com": [
+        -2.3462958205765894e-17,
+        -3.569425534645507e-13,
+        4.171192569913936e-17
+      ],
+      "min_K": 0.14300809742271903,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "oblate_g-0.12_b0.05_d0.02",
+      "parameters": {
+        "beta": 0.05,
+        "gamma": -0.12,
+        "delta": 0.02
+      },
+      "certified": false,
+      "reasons": [
+        "curvature stayed positive on samples, but the covering margin did not close",
+        "equilibrium counts are S=2, U=1, saddle=1"
+      ],
+      "counts": {
+        "stable": 2,
+        "unstable": 1,
+        "saddle": 1,
+        "degenerate": 0
+      },
+      "range": 0.1397665460953594,
+      "com": [
+        -2.0864899995475523e-17,
+        -4.463705484371905e-13,
+        4.1729799990951046e-17
+      ],
+      "min_K": 0.014464784470912226,
+      "equilibrium_method": "gauss_map",
+      "solved": false
+    },
+    {
+      "name": "oblate_g-0.12_b0.08_d0.03",
+      "parameters": {
+        "beta": 0.08,
+        "gamma": -0.12,
+        "delta": 0.03
+      },
+      "certified": false,
+      "reasons": [
+        "not analytically convex: Gaussian curvature is not certified positive",
+        "sampled supporting-plane violation is positive",
+        "equilibrium counts are S=0, U=2, saddle=2",
+        "Poincar\u00e9-Hopf checksum is not 2"
+      ],
+      "counts": {
+        "stable": 0,
+        "unstable": 2,
+        "saddle": 2,
+        "degenerate": 0
+      },
+      "range": 0.1709461475122814,
+      "com": [
+        -2.3517040370340614e-17,
+        -7.155056266420524e-13,
+        2.0904035884747212e-17
+      ],
+      "min_K": -0.6629786566072903,
+      "equilibrium_method": "gauss_map",
+      "solved": false
     }
-  ]
+  ],
+  "reached_range_bar": true
 }

@@ -9,12 +9,19 @@ unstable equilibrium.
 
 ```bash
 python3 -m analytic.search
-python3 -m pytest tests/test_analytic_validator.py
+python3 -m analytic.coefficient_search
+python3 -m pytest tests/test_analytic_validator.py tests/test_radial_coefficients.py
 ```
 
-Certified bodies are written under `analytic/certified/`. A certified body is not
-a solved search result unless its COM radius range is at least `0.10` and a print
-tolerance has been named. The print tolerance is still unnamed.
+Certified bodies from the parameterization and correction searches are written
+under `analytic/certified/`, including the `corrected_linear_*` certificates. The
+coefficient search writes a mixed helical certificate under
+`analytic/certified/radial_coefficients/` only when the range is at least `0.10`
+or beats that search's starting best of `0.0869`. After the correction search,
+the largest certified range in `analytic/certified/search_summary.json` is
+`0.1020`. A certified body is not a solved search result unless its COM radius
+range is at least `0.10` and a print tolerance has been named. The print
+tolerance is still unnamed.
 
 The range search continues past Sloan formula 2: higher winding, mixed phases,
 extra radial terms, and amplitude continuation of curvature-tuned phases. A trial
@@ -22,4 +29,12 @@ is kept only when `analytic.validator.certify` accepts it.
 
 Near misses at range `0.10` are retried with small corrections. The linear-phase
 miss is corrected by a pole-smooth second harmonic,
-`delta sin(polar)^p cos(2 psi)` with `p >= 2`.
+`delta sin(polar)^p cos(2 psi)` with `p >= 2`. Five of those corrected bodies
+are certified. The largest certified COM radius range from that correction
+search is `0.1020`.
+
+`analytic.coefficient_search` searches a mixed helical family: Sloan formula 2
+plus a second harmonic and a `P4` curvature correction. Ten certified bodies in
+that family have COM radius range at least `0.10`. The largest certified range
+in that family is `0.10055`. The search is not solved while the print tolerance
+is unnamed.

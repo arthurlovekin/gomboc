@@ -58,3 +58,9 @@ the search is not marked solved.
 radius ridge of the intersecting-helix body. An edged hull is accepted only by
 `support_function_edge_hull`. The smooth analytic validator is not a certificate
 for an edged body. `solved` stays false.
+
+`analytic.whole_body_search` raises the helical scale of that smooth body only
+while the curvature covering still closes, and it keeps a longer fading crease
+along the same ridge with a smaller poke. The smooth body is certified by
+`analytic.validator.certify`. The edged hull is accepted only by
+`support_function_edge_hull`. `solved` stays false.

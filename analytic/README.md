@@ -64,3 +64,11 @@ while the curvature covering still closes, and it keeps a longer fading crease
 along the same ridge with a smaller poke. The smooth body is certified by
 `analytic.validator.certify`. The edged hull is accepted only by
 `support_function_edge_hull`. `solved` stays false.
+
+`analytic.covering_wall_search` moves the second phase harmonic with the first
+helical amplitude, so a smooth body can certify past the uniform-scale covering
+wall. It also keeps a fading crease along the same ridge when the poke stays at
+most `0.007` and the stable well stays at least as deep as
+`alignclean_L0.60_p0.007`. The smooth body is certified by
+`analytic.validator.certify`. The edged hull is accepted only by
+`support_function_edge_hull`. `solved` stays false.

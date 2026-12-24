@@ -53,3 +53,8 @@ pole power `5`, and a negative `P4` amplitude, and it stops where a larger
 range fails covering or the robustness gate. Helical windings and free
 spherical harmonics are not searched. The print tolerance is still unnamed, so
 the search is not marked solved.
+
+`analytic.aligned_crease_search` builds a crease or split along the helical
+radius ridge of the intersecting-helix body. An edged hull is accepted only by
+`support_function_edge_hull`. The smooth analytic validator is not a certificate
+for an edged body. `solved` stays false.

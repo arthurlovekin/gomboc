@@ -1,0 +1,190 @@
+{
+  "name": "alignfade_L0.08_p0.105",
+  "pattern": "aligned_fade",
+  "accepted": true,
+  "solved": false,
+  "checker": "support_function_edge_hull",
+  "smooth_validator_used": false,
+  "reasons": [],
+  "fade": true,
+  "crease_stays_sharp": false,
+  "volume": 4.2207105520653885,
+  "com": [
+    -0.005000685780375956,
+    -0.00474982210249193,
+    -1.7568522746404976e-08
+  ],
+  "mass_grid": {
+    "n_polar": 200,
+    "n_azimuth": 400
+  },
+  "finder_counts": {
+    "stable": 1,
+    "unstable": 1,
+    "saddle": 0,
+    "degenerate": 0
+  },
+  "exposed_smooth_equilibria": [
+    {
+      "kind": "stable",
+      "theta": 0.7596591633834352,
+      "polar": 1.5707943392069947,
+      "height": 0.9395791918015463
+    }
+  ],
+  "hidden_smooth_equilibria": [
+    {
+      "kind": "unstable",
+      "theta": 3.901247896933828,
+      "polar": 1.5707931451535198,
+      "height": 1.07676636819863
+    }
+  ],
+  "stable_contact_smooth": true,
+  "stable_well": {
+    "kind": "stable",
+    "theta": 0.7596591633834352,
+    "polar": 1.5707943392069947,
+    "height": 0.9395791918015463,
+    "hessian_eigenvalues": [
+      0.005036339130967175,
+      0.07884378273559801
+    ],
+    "smaller_abs_hessian": 0.005036339130967175,
+    "height_change_distance_0_10": 2.517321686446028e-05,
+    "height_change_both_sides": [
+      2.5173363798480786e-05,
+      2.517321686446028e-05
+    ]
+  },
+  "stable_neighborhood_height_rise": {
+    "height": 0.9395791917873867,
+    "min_rise": 0.001504480463279223,
+    "rises": [
+      0.0015783496434980115,
+      0.009867011766027445,
+      0.018097079180983244,
+      0.0226297522038289,
+      0.022535920228616058,
+      0.017887988279032152,
+      0.009708153585361257,
+      0.0015044818265309567,
+      0.0015783516078062831,
+      0.00986701112666144,
+      0.018097064135717877,
+      0.022629726052614374,
+      0.02253589006947876,
+      0.01788796381131208,
+      0.009708145074485475,
+      0.001504480463279223
+    ]
+  },
+  "stable_neighborhood_support_gap": [
+    -1.9195623791548917,
+    -1.919540222155892,
+    -1.950933462420668,
+    -1.9509151108556881
+  ],
+  "crease_contact": {
+    "index": 20,
+    "point": [
+      -0.8618443326938254,
+      -0.8186237151142163,
+      -4.421498775588354e-06
+    ],
+    "height": 1.181766368196944,
+    "all_neighbors_lower": true,
+    "neighbor_height_change_min": -0.0021214532542592757,
+    "neighbor_height_change_max": -0.001371626814882232,
+    "exposed_samples": 39,
+    "sample_count": 41
+  },
+  "separated_unstable_samples": [
+    {
+      "index": 20,
+      "height": 1.181766368196944,
+      "point": [
+        -0.8618443326938254,
+        -0.8186237151142163,
+        -4.421498775588354e-06
+      ]
+    }
+  ],
+  "unstable_anchors": [
+    {
+      "index": 19,
+      "height": 1.181598372585871,
+      "direction": [
+        -0.7362160537162373,
+        -0.6767342544268932,
+        0.004083030218763936
+      ]
+    },
+    {
+      "index": 20,
+      "height": 1.181766368196944,
+      "direction": [
+        -0.7250533353904474,
+        -0.68869271872534,
+        -3.726565902836749e-06
+      ]
+    },
+    {
+      "index": 21,
+      "height": 1.1815983963228014,
+      "direction": [
+        -0.7136853447546295,
+        -0.700454492587967,
+        -0.004090537348475536
+      ]
+    }
+  ],
+  "foreign_unstable_anchors": [],
+  "endpoint_checks": [
+    {
+      "all_neighbors_lower": false,
+      "neighbor_height_change_max": 0.012548655949209842,
+      "height": 1.141216545139469
+    },
+    {
+      "all_neighbors_lower": false,
+      "neighbor_height_change_max": 0.012548667194967278,
+      "height": 1.141216537828704
+    }
+  ],
+  "tent": {
+    "contact_owner": "anchor",
+    "contact_height": 1.181766368196944,
+    "radial_rises": 0,
+    "extra_maxima": 0,
+    "min_transverse_drop": 0.0006975934072688261
+  },
+  "split": null,
+  "radius": {
+    "rho_min": 0.939582413637238,
+    "rho_max": 1.1817663681969437,
+    "range": 0.20493386939857913
+  },
+  "hull_mesh_radius": {
+    "area": 12.822469651200125,
+    "mean": 1.0044706379413457,
+    "variance": 0.001738526762853189
+  },
+  "height_gap": 0.24218717639539766,
+  "anchor_count": 41,
+  "why_one_unstable_contact": "The hull is convex by construction. Smooth Gauss-map equilibria that remain exposed are counted from the underlying surface. The crease is one contact region when support height along the crease has a single maximum, that maximum falls in every neighboring support direction, and no endpoint is itself an unstable vertex. A second crease maximum separated by a height drop is two unstable contacts and is rejected.",
+  "alignment": {
+    "contact_angle_deg": 0.21079139496621255,
+    "span_angle_min_deg": 0.21079139496794155,
+    "span_angle_mean_deg": 14.6970957713175,
+    "span_angle_max_deg": 28.595304710524047,
+    "start_theta_offset_deg": 0.00013848345114201096,
+    "end_theta_offset_deg": -0.00010351288283886562,
+    "ridge": "radius maximum tracked from the unstable contact"
+  },
+  "parameters": {
+    "follows": "radius ridge through the unstable contact",
+    "half_length_or_branch": "alignfade_L0.08_p0.105",
+    "fade": true
+  }
+}

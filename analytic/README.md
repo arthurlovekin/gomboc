@@ -10,7 +10,8 @@ unstable equilibrium.
 ```bash
 python3 -m analytic.search
 python3 -m analytic.coefficient_search
-python3 -m pytest tests/test_analytic_validator.py tests/test_radial_coefficients.py
+python3 -m analytic.robust_range_search
+python3 -m pytest tests/test_analytic_validator.py tests/test_radial_coefficients.py tests/test_robust_range_search.py
 ```
 
 Certified bodies from the parameterization and correction searches are written
@@ -38,3 +39,17 @@ plus a second harmonic and a `P4` curvature correction. Ten certified bodies in
 that family have COM radius range at least `0.10`. The largest certified range
 in that family is `0.10055`. The search is not solved while the print tolerance
 is unnamed.
+
+`analytic.robust_range_search` continues the corrected linear family and keeps a
+body only when the analytic validator certifies it and both equilibrium wells
+are at least as deep as `corrected_linear_b0.0540_d0.0040_p2`. Depth is the
+smaller absolute height-Hessian eigenvalue and the COM-height change at surface
+distance `0.10` along the shallow direction. Certificates that pass that gate
+are written under `analytic/certified/robust_range/`. The search also tries one
+pole-smooth third harmonic and a combination of the correction with a zonal
+`P4` term and with the mixed radial `r^4` family on the same linear phase.
+The closing frontier uses correction power near `3.9`, a third harmonic with
+pole power `5`, and a negative `P4` amplitude, and it stops where a larger
+range fails covering or the robustness gate. Helical windings and free
+spherical harmonics are not searched. The print tolerance is still unnamed, so
+the search is not marked solved.

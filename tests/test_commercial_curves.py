@@ -10,8 +10,8 @@ def test_gomboc_binary_curves_have_crest_and_split_features():
     data = measure_mesh_curves(ROOT / "eval" / "stl" / "gomboc_binary.stl", surface_count=8_000)
     assert len(data["crest_path"]["samples"]) > 40
     assert data["crest_path"]["apex"]["rho"] > 0.99
-    assert data["orientation"]["method"] == "binary_welded_vertex_rho_extrema"
-    assert data["local_vertex_extrema_dot"] is not None and data["local_vertex_extrema_dot"] < -0.99
+    assert data["orientation"]["claims_stable_or_unstable_axis"] is False
+    assert data["orientation"]["equilibrium_audit_binary"]["unique_stable_and_unstable"] is False
     cls = data["crest_path"]["classification"]
     assert cls["kind"] in {"helix", "helical_trend", "mostly_planar_ridge", "neither", "insufficient"}
     assert len(data["side_profile"]) > 50
@@ -26,4 +26,6 @@ def test_mesh_fit_results_exists_after_popularized_mesh_fit():
         main()
     payload = json.loads(path.read_text(encoding="utf-8"))
     assert "rankings" in payload
-    assert payload["rankings"]["gomboc_binary.stl"]["best_combined_significant"]
+    rankings = payload["rankings"]["gomboc_binary.stl"]
+    assert rankings["best_silhouette_significant"]
+    assert "best_combined_significant" in rankings

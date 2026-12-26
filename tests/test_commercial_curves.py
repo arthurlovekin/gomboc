@@ -1,14 +1,18 @@
 import json
 from pathlib import Path
 
+import numpy as np
+
 from eval.commercial_curves import measure_mesh_curves
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_gomboc_binary_curves_have_crest_and_split_features():
-    data = measure_mesh_curves(ROOT / "eval" / "stl" / "gomboc_binary.stl", surface_count=8_000)
-    assert len(data["crest_path"]["samples"]) > 40
+    data = measure_mesh_curves(ROOT / "eval" / "stl" / "gomboc_binary.stl", surface_count=24_000)
+    assert data["crest_path"]["resolved"]
+    assert len(data["crest_path"]["samples"]) >= 12
+    assert data["crest_path"]["apex"]["polar"] < np.deg2rad(35)
     assert data["crest_path"]["apex"]["rho"] > 0.99
     assert data["orientation"]["claims_stable_or_unstable_axis"] is False
     assert data["orientation"]["equilibrium_audit_binary"]["unique_stable_and_unstable"] is False

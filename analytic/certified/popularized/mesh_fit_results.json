@@ -5,493 +5,385 @@
       "name": "alignclean_L0.60_p0.0066",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignclean_L0.60_p0.0066.stl",
       "certified_range": 0.13761679015125317,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.02092232544750765,
-        "plan_radius_xy": 0.07135059317492809,
-        "crest": {
-          "crest_rho": 0.07597595121106937,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.052576852551981086,
-        "combined_rmse": 0.053153071432825764
+        "side_axial": 0.027334058116625294,
+        "plan_radius_xy": 0.07497358139207651,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.05642777968287149,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.02165256565120763,
-        "plan_radius_xy": 0.07132346862430596,
-        "crest": {
-          "crest_rho": 0.07476301706558355,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.05270612286955953,
-        "combined_rmse": 0.05278583971253785
+        "side_axial": 0.02781454475068557,
+        "plan_radius_xy": 0.07493565122094897,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.05651991119771687,
+        "combined_rmse": null
       }
     },
     {
       "name": "alignclean_L0.60_p0.007",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignclean_L0.60_p0.007.stl",
       "certified_range": 0.13791251114584874,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.020636615161891334,
-        "plan_radius_xy": 0.07146684333137432,
-        "crest": {
-          "crest_rho": 0.07586167390454315,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.05259933260551509,
-        "combined_rmse": 0.05312337797215659
+        "side_axial": 0.0276179075357101,
+        "plan_radius_xy": 0.0750153040350439,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.056524528552306864,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.021381999941532656,
-        "plan_radius_xy": 0.07143777282103665,
-        "crest": {
-          "crest_rho": 0.07459951990605092,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.052728290827267224,
-        "combined_rmse": 0.05273905971228306
+        "side_axial": 0.0280340455500443,
+        "plan_radius_xy": 0.0749755593524112,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.05660053979472675,
+        "combined_rmse": null
       }
     },
     {
       "name": "alignfade_L0.08_p0.105",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignfade_L0.08_p0.105.stl",
       "certified_range": 0.20493386939857913,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.08619643487203003,
-        "plan_radius_xy": 0.10542904251320002,
-        "crest": {
-          "crest_rho": 0.1454331255861407,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.09629410259693542,
-        "combined_rmse": 0.09961915278656562
+        "side_axial": 0.07403467549643719,
+        "plan_radius_xy": 0.11219934191051302,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.09505215805286843,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.08548552377701031,
-        "plan_radius_xy": 0.10508036601105847,
-        "crest": {
-          "crest_rho": 0.1438931699198052,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.09578532793817592,
-        "combined_rmse": 0.09881156618283325
+        "side_axial": 0.0732456177204143,
+        "plan_radius_xy": 0.1121889626549992,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.09473986451555089,
+        "combined_rmse": null
       }
     },
     {
       "name": "alignlong_L0.40_p0.03",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignlong_L0.40_p0.03.stl",
       "certified_range": 0.1539423345565938,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.02452002161309208,
-        "plan_radius_xy": 0.0749842412407091,
-        "crest": {
-          "crest_rho": 0.09334683905120736,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.05578471069366302,
-        "combined_rmse": 0.06110953332992196
+        "side_axial": 0.02563424194356473,
+        "plan_radius_xy": 0.0802813224872742,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.05959112811621765,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.024500006850097077,
-        "plan_radius_xy": 0.07484435300626748,
-        "crest": {
-          "crest_rho": 0.09198791144919408,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.05568629774271936,
-        "combined_rmse": 0.060546889609141674
+        "side_axial": 0.02566598237637762,
+        "plan_radius_xy": 0.08024960402710442,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.05957659606696064,
+        "combined_rmse": null
       }
     },
     {
       "name": "alignsharp_L0.08_p0.075_e0.35",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignsharp_L0.08_p0.075_e0.35.stl",
       "certified_range": 0.1860162713699548,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.061009120128776934,
-        "plan_radius_xy": 0.09113155407135444,
-        "crest": {
-          "crest_rho": 0.12503881733967018,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.07754699506218063,
-        "combined_rmse": 0.08315915272543838
+        "side_axial": 0.05033828350237636,
+        "plan_radius_xy": 0.09779357206055414,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.0777737922514018,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.060323918108772634,
-        "plan_radius_xy": 0.09083750096599155,
-        "crest": {
-          "crest_rho": 0.1235527756593541,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.0771052095442987,
-        "combined_rmse": 0.08239495593006757
+        "side_axial": 0.04922206908977559,
+        "plan_radius_xy": 0.09777602347626987,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.0774046602353848,
+        "combined_rmse": null
       }
     },
     {
       "name": "alignsplit_L0.12_p0.04",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignsplit_L0.12_p0.04.stl",
       "certified_range": 0.1813054602393009,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.05700650743372284,
-        "plan_radius_xy": 0.08929167416872538,
-        "crest": {
-          "crest_rho": 0.12241540847978406,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.07490909479377293,
-        "combined_rmse": 0.08094485344806875
+        "side_axial": 0.045092253401840664,
+        "plan_radius_xy": 0.09659864915814696,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.07538106637622799,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.056477520645123236,
-        "plan_radius_xy": 0.08900620320485779,
-        "crest": {
-          "crest_rho": 0.12095777245120785,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.07453795860890194,
-        "combined_rmse": 0.08022249881349205
+        "side_axial": 0.044271485497841566,
+        "plan_radius_xy": 0.09658132183412071,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.07512628087231392,
+        "combined_rmse": null
       }
     },
     {
       "name": "corrected_linear_b0.0540_d0.0040_p2",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/corrected_linear_b0.0540_d0.0040_p2.stl",
       "certified_range": 0.10196943064612089,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.021172830790199288,
-        "plan_radius_xy": 0.08436283826852362,
-        "crest": {
-          "crest_rho": 0.06287595050001785,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.06150356593073073,
-        "combined_rmse": 0.05366274870818718
+        "side_axial": 0.030703905403233814,
+        "plan_radius_xy": 0.07074169103276841,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.054530343191595616,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.021623115132377344,
-        "plan_radius_xy": 0.08455218640635173,
-        "crest": {
-          "crest_rho": 0.0628770999810627,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.061711552136218775,
-        "combined_rmse": 0.053782341516874874
+        "side_axial": 0.03107931508678766,
+        "plan_radius_xy": 0.07078848136750107,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.054666868030740855,
+        "combined_rmse": null
       }
     },
     {
       "name": "corrected_linear_b0.068150_d0.01118_p3.9_d3p0.00172_tp5_p4m0.0079",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/corrected_linear_b0.068150_d0.01118_p3.9_d3p0.00172_tp5_p4m0.0079.stl",
       "certified_range": 0.12967887314287413,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.02405328604185576,
-        "plan_radius_xy": 0.07105432071045183,
-        "crest": {
-          "crest_rho": 0.06946340150813508,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.05304374167154442,
-        "combined_rmse": 0.051118590576510074
+        "side_axial": 0.030388150027289732,
+        "plan_radius_xy": 0.07396347342509405,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.05654217480423645,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.024896901830681915,
-        "plan_radius_xy": 0.07106819828097484,
-        "crest": {
-          "crest_rho": 0.06829767682412796,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.05324727470805698,
-        "combined_rmse": 0.05083088919949068
+        "side_axial": 0.030893559184691846,
+        "plan_radius_xy": 0.07392401647432377,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.05665320913590929,
+        "combined_rmse": null
       }
     },
     {
       "name": "cross_helix_s0.99625_a0.0027_k1.15_t0.0005_p4m0.0079",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/cross_helix_s0.99625_a0.0027_k1.15_t0.0005_p4m0.0079.stl",
       "certified_range": 0.13256815055305918,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.0233802505795188,
-        "plan_radius_xy": 0.0710943208267819,
-        "crest": {
-          "crest_rho": 0.07092459591717433,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.0529199327804868,
-        "combined_rmse": 0.0515541872135449
+        "side_axial": 0.029934738414152347,
+        "plan_radius_xy": 0.07442788929789278,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.05672565235086817,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.024131263595481692,
-        "plan_radius_xy": 0.07109898553412367,
-        "crest": {
-          "crest_rho": 0.0697488504870178,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.05309135347067424,
-        "combined_rmse": 0.05124033023643708
+        "side_axial": 0.030477049049881206,
+        "plan_radius_xy": 0.0743872834728419,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.05684328659242797,
+        "combined_rmse": null
       }
     },
     {
       "name": "cross_helix_s0.99625_c1p0.130_b0.071882_p4m0.0079",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/cross_helix_s0.99625_c1p0.130_b0.071882_p4m0.0079.stl",
       "certified_range": 0.13290877905792325,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.025033834647440696,
-        "plan_radius_xy": 0.07331263520669952,
-        "crest": {
-          "crest_rho": 0.0731557380401659,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.05477880684218122,
-        "combined_rmse": 0.05327569184512618
+        "side_axial": 0.03056102406346571,
+        "plan_radius_xy": 0.07664775861279147,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.058347472490984896,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.025847016473669635,
-        "plan_radius_xy": 0.0733160105622941,
-        "crest": {
-          "crest_rho": 0.07199724674982237,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.05496956278414705,
-        "combined_rmse": 0.052978555107032164
+        "side_axial": 0.031025671327628603,
+        "plan_radius_xy": 0.07659582318573388,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.058435915372441305,
+        "combined_rmse": null
       }
     },
     {
       "name": "cross_helix_vertex_poke0.129",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/cross_helix_vertex_poke0.129.stl",
       "certified_range": 0.22065808444323043,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.34427074763771454,
-        "plan_radius_xy": 0.394568298033412,
-        "crest": {
-          "crest_rho": 0.8300794037893671,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.3702745531980387,
-        "combined_rmse": 0.49072352350568177
+        "side_axial": 0.08680545155475076,
+        "plan_radius_xy": 0.5569231652102965,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.3985590284810265,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.34378024356076803,
-        "plan_radius_xy": 0.39409679757260974,
-        "crest": {
-          "crest_rho": 0.8283087756607757,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.3697953094075745,
-        "combined_rmse": 0.4897939795353605
+        "side_axial": 0.08635271016793772,
+        "plan_radius_xy": 0.5569763574163293,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.398547019355377,
+        "combined_rmse": null
       }
     },
     {
       "name": "fade_s1.15_L0.08_p0.12",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/fade_s1.15_L0.08_p0.12.stl",
       "certified_range": 0.214857748421014,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.10316393305796122,
-        "plan_radius_xy": 0.11519431351568739,
-        "crest": {
-          "crest_rho": 0.15766479271089218,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.10934470026100483,
-        "combined_rmse": 0.11042046211063711
+        "side_axial": 0.09087737166532746,
+        "plan_radius_xy": 0.12055640628145028,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.10675332260940679,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.10248126071340309,
-        "plan_radius_xy": 0.11482197540342219,
-        "crest": {
-          "crest_rho": 0.1561036670238655,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.10882668522231252,
-        "combined_rmse": 0.10960708199205293
+        "side_axial": 0.08998968187564108,
+        "plan_radius_xy": 0.12054964122703063,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.10637283216132981,
+        "combined_rmse": null
       }
     },
     {
       "name": "longfade_s1.15_L0.55_p0.055",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/longfade_s1.15_L0.55_p0.055.stl",
       "certified_range": 0.16972773612762607,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.043195544134756826,
-        "plan_radius_xy": 0.08254678578705042,
-        "crest": {
-          "crest_rho": 0.1110536967555482,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.06587801938761864,
-        "combined_rmse": 0.07247887699175562
+        "side_axial": 0.03610082685643752,
+        "plan_radius_xy": 0.08768731581924379,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.06705346767804884,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.04242965906875835,
-        "plan_radius_xy": 0.08230755242809734,
-        "crest": {
-          "crest_rho": 0.1095917241536059,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.0654782756164022,
-        "combined_rmse": 0.0717376385838618
+        "side_axial": 0.03518746274337667,
+        "plan_radius_xy": 0.08766601980215846,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.06679628942639314,
+        "combined_rmse": null
       }
     },
     {
       "name": "mixed_b0.0538_c20.023_p40.0195",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/mixed_b0.0538_c20.023_p40.0195.stl",
       "certified_range": 0.10055347211672765,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.022446540919649663,
-        "plan_radius_xy": 0.06650431083891384,
-        "crest": {
-          "crest_rho": 0.03781593401853608,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.049631998546383255,
-        "combined_rmse": 0.03986450622142037
+        "side_axial": 0.030294250765529357,
+        "plan_radius_xy": 0.07347450607248028,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.05619717373694035,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.021858583233392084,
-        "plan_radius_xy": 0.0666381133704854,
-        "crest": {
-          "crest_rho": 0.03687865706092005,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.049590502188165,
-        "combined_rmse": 0.039618402167319114
+        "side_axial": 0.030800314848690353,
+        "plan_radius_xy": 0.07338176426156791,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.056274073608184705,
+        "combined_rmse": null
       }
     },
     {
       "name": "sharp_s1.15_L0.1_p0.075",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/sharp_s1.15_L0.1_p0.075.stl",
       "certified_range": 0.18477648103687438,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.06295550887589581,
-        "plan_radius_xy": 0.0916149585139752,
-        "crest": {
-          "crest_rho": 0.12622083770476222,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.0786024704489,
-        "combined_rmse": 0.08409577366347301
+        "side_axial": 0.0527289397581093,
+        "plan_radius_xy": 0.0971345556988939,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.0781519769386413,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.06220901711454676,
-        "plan_radius_xy": 0.09131639625341016,
-        "crest": {
-          "crest_rho": 0.12470274496956875,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.07813016714134109,
-        "combined_rmse": 0.08330579307289064
+        "side_axial": 0.05163972085235196,
+        "plan_radius_xy": 0.09711746008653202,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.07777680188644932,
+        "combined_rmse": null
       }
     },
     {
       "name": "split_root0.10_L0.16_p0.06",
       "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/split_root0.10_L0.16_p0.06.stl",
       "certified_range": 0.1883644974483698,
-      "crest_resolved": true,
+      "crest_resolved": false,
       "gomboc_binary.stl": {
-        "side_axial": 0.06735115943273312,
-        "plan_radius_xy": 0.09410619838629765,
-        "crest": {
-          "crest_rho": 0.12943625348707333,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.0818295644973583,
-        "combined_rmse": 0.08681287198397561
+        "side_axial": 0.05756479244337315,
+        "plan_radius_xy": 0.09957013302498821,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.08132624643884187,
+        "combined_rmse": null
       },
       "gomboc_binary_hull.stl": {
-        "side_axial": 0.06658508460655062,
-        "plan_radius_xy": 0.09379711594996248,
-        "crest": {
-          "crest_rho": 0.12796184095230215,
-          "crest_theta": 0.0
-        },
-        "crest_scored": true,
-        "silhouette_rmse": 0.0813371761637697,
-        "combined_rmse": 0.08603154246044657
+        "side_axial": 0.05669213413667776,
+        "plan_radius_xy": 0.0995567545815643,
+        "crest": null,
+        "crest_scored": false,
+        "silhouette_rmse": 0.0810109420257069,
+        "combined_rmse": null
       }
     }
   ],
   "rankings": {
     "gomboc_binary.stl": {
       "reference_crest_resolved": true,
-      "candidates_with_crest_and_combined_scored": 16,
-      "best_silhouette_significant": "mixed_b0.0538_c20.023_p40.0195",
-      "best_combined_significant": "mixed_b0.0538_c20.023_p40.0195",
-      "best_combined_significant_value": 0.03986450622142037,
+      "candidates_with_crest_and_combined_scored": 0,
+      "best_silhouette_significant": "corrected_linear_b0.0540_d0.0040_p2",
+      "best_combined_significant": null,
+      "best_combined_significant_value": null,
       "silhouette_top5": [
+        "corrected_linear_b0.0540_d0.0040_p2",
         "mixed_b0.0538_c20.023_p40.0195",
         "alignclean_L0.60_p0.0066",
         "alignclean_L0.60_p0.007",
-        "cross_helix_s0.99625_a0.0027_k1.15_t0.0005_p4m0.0079",
         "corrected_linear_b0.068150_d0.01118_p3.9_d3p0.00172_tp5_p4m0.0079"
       ],
-      "combined_top5": [
-        "mixed_b0.0538_c20.023_p40.0195",
-        "corrected_linear_b0.068150_d0.01118_p3.9_d3p0.00172_tp5_p4m0.0079",
-        "cross_helix_s0.99625_a0.0027_k1.15_t0.0005_p4m0.0079",
-        "alignclean_L0.60_p0.007",
-        "alignclean_L0.60_p0.0066"
-      ]
+      "combined_top5": []
     },
     "gomboc_binary_hull.stl": {
       "reference_crest_resolved": true,
-      "candidates_with_crest_and_combined_scored": 16,
-      "best_silhouette_significant": "mixed_b0.0538_c20.023_p40.0195",
-      "best_combined_significant": "mixed_b0.0538_c20.023_p40.0195",
-      "best_combined_significant_value": 0.039618402167319114,
+      "candidates_with_crest_and_combined_scored": 0,
+      "best_silhouette_significant": "corrected_linear_b0.0540_d0.0040_p2",
+      "best_combined_significant": null,
+      "best_combined_significant_value": null,
       "silhouette_top5": [
+        "corrected_linear_b0.0540_d0.0040_p2",
         "mixed_b0.0538_c20.023_p40.0195",
         "alignclean_L0.60_p0.0066",
         "alignclean_L0.60_p0.007",
-        "cross_helix_s0.99625_a0.0027_k1.15_t0.0005_p4m0.0079",
         "corrected_linear_b0.068150_d0.01118_p3.9_d3p0.00172_tp5_p4m0.0079"
       ],
-      "combined_top5": [
-        "mixed_b0.0538_c20.023_p40.0195",
-        "corrected_linear_b0.068150_d0.01118_p3.9_d3p0.00172_tp5_p4m0.0079",
-        "cross_helix_s0.99625_a0.0027_k1.15_t0.0005_p4m0.0079",
-        "alignclean_L0.60_p0.007",
-        "alignclean_L0.60_p0.0066"
-      ]
+      "combined_top5": []
     }
   }
 }

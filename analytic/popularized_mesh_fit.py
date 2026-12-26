@@ -68,7 +68,6 @@ def main():
         measure_main()
     references = json.loads(REF_PATH.read_text(encoding="utf-8"))
     rot, orient_meta, seed_theta = commercial_reference_frame(ROOT)
-    hull_locus = references["gomboc_binary_hull.stl"]["crest_path"]["samples"]
     rows = []
     for name in _passing_names():
         stl = _stl_path(name)
@@ -79,7 +78,6 @@ def main():
             rot=rot,
             orient_meta=orient_meta,
             crest_seed_theta=seed_theta,
-            crest_theta_locus=hull_locus,
         )
         row = {
             "name": name,

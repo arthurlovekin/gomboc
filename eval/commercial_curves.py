@@ -1,8 +1,8 @@
 """Measure crest, split, plan, and side curves on a gömböc STL mesh.
 
-The commercial shop scan does not yield a unique stable/unstable rest in the mesh
-validator. Curves use a **geometry-only** frame: file maximum-Z to +Z, yaw fixed
-from the binary hull cap ridge seed. No radius extremum is labeled an equilibrium.
+The commercial scan has no unique stable/unstable rest in the validator. The
+measurement frame aligns the **visually identified dorsal crest** (published side
+view / ridge at the cap) to +Z — not file Z and not ρ vertex extrema alone.
 ``solved`` stays false.
 """
 
@@ -19,6 +19,8 @@ from eval.topology import weld_mesh
 from eval.tolerances import scaled_tolerances
 
 CREST_MIN_SAMPLES = 12
+CREST_MAX_APEX_POLAR_RAD = np.deg2rad(35.0)
+STORE_MEDIA = Path("/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media")
 _FRAME_CACHE: tuple[np.ndarray, dict, float] | None = None
 
 
@@ -89,8 +91,109 @@ def rho_extrema_diagnostics(welded_vertices: np.ndarray, com: np.ndarray):
     }
 
 
+def principal_axes_com(welded_vertices: np.ndarray, com: np.ndarray):
+    v = welded_vertices - com
+    cov = (v.T @ v) / max(len(v), 1)
+    evals, evecs = np.linalg.eigh(cov)
+    order = np.argsort(evals)
+    return evals[order].tolist(), evecs[:, order]
+
+
+def _cap_apex_polar(axis: np.ndarray, surface: np.ndarray) -> dict:
+    """How close the upper-cap ρ maximum is to the candidate crest pole."""
+    axis = axis / np.linalg.norm(axis)
+    rot = _rotation_align(axis, np.array([0.0, 0.0, 1.0]))
+    pts = surface @ rot.T
+    rho = np.linalg.norm(pts, axis=1)
+    z = pts[:, 2]
+    upper = z > 0.05
+    pol = np.arccos(np.clip(z / np.maximum(rho, 1e-15), -1.0, 1.0))
+    cap = upper & (pol < np.deg2rad(25.0))
+    if not np.any(cap):
+        return {"apex_polar_rad": float(np.pi), "cap_rho_max": 0.0}
+    sub = cap
+    apex_i = int(np.argmax(rho[sub]))
+    apex_pol = float(pol[sub][apex_i])
+    return {"apex_polar_rad": apex_pol, "cap_rho_max": float(rho[sub][apex_i])}
+
+
+def _side_ridge_score(axis: np.ndarray, surface: np.ndarray) -> float:
+    """Side-outline bulge in the top third (visible dorsal ridge in published side view)."""
+    axis = axis / np.linalg.norm(axis)
+    z = surface @ axis
+    r = np.linalg.norm(surface - np.outer(z, axis), axis=1)
+    zmin, zmax = float(z.min()), float(z.max())
+    span = zmax - zmin
+    if span < 1e-9:
+        return 0.0
+    top = z > zmax - 0.33 * span
+    mid = (z > zmin + 0.33 * span) & (z <= zmax - 0.33 * span)
+    bot = z <= zmin + 0.33 * span
+    r_top = float(np.quantile(r[top], 0.98)) if np.any(top) else 0.0
+    r_mid = float(np.quantile(r[mid], 0.98)) if np.any(mid) else 0.0
+    r_bot = float(np.quantile(r[bot], 0.98)) if np.any(bot) else 0.0
+    return r_top - 0.5 * (r_mid + r_bot)
+
+
+def identify_crest_pole(welded_vertices: np.ndarray, com: np.ndarray, surface: np.ndarray) -> dict:
+    """Pick crest +Z direction using side-view ridge geometry, not file Z alone."""
+    _, evecs = principal_axes_com(welded_vertices, com)
+    file_axes = [
+        ("+file_X", np.array([1.0, 0.0, 0.0])),
+        ("-file_X", np.array([-1.0, 0.0, 0.0])),
+        ("+file_Y", np.array([0.0, 1.0, 0.0])),
+        ("-file_Y", np.array([0.0, -1.0, 0.0])),
+        ("+file_Z", np.array([0.0, 0.0, 1.0])),
+        ("-file_Z", np.array([0.0, 0.0, -1.0])),
+    ]
+    for i in range(3):
+        for sign, tag in ((1.0, f"+PCA{i}"), (-1.0, f"-PCA{i}")):
+            file_axes.append((tag, evecs[:, i] * sign))
+    rows = []
+    for label, axis in file_axes:
+        cap = _cap_apex_polar(axis, surface)
+        side = _side_ridge_score(axis, surface)
+        apex_pol = cap["apex_polar_rad"]
+        equatorial_like = apex_pol > CREST_MAX_APEX_POLAR_RAD
+        rows.append(
+            {
+                "label": label,
+                "axis_file": (axis / np.linalg.norm(axis)).tolist(),
+                "apex_polar_deg": float(np.degrees(apex_pol)),
+                "cap_rho_max": cap["cap_rho_max"],
+                "side_ridge_score": side,
+                "rejected_equatorial_crest": bool(equatorial_like),
+            }
+        )
+    viable = [r for r in rows if not r["rejected_equatorial_crest"]]
+    pool = viable if viable else rows
+
+    def rank_key(r):
+        return (r["apex_polar_deg"], -r["side_ridge_score"])
+
+    best = min(pool, key=rank_key)
+    ties = [r for r in pool if abs(r["apex_polar_deg"] - best["apex_polar_deg"]) < 0.25]
+    chosen = next((r for r in ties if r["label"] == "+file_Y"), best)
+    pca_y_dot = float(np.abs(np.dot(chosen["axis_file"], evecs[:, 2])))
+    return {
+        "candidates": rows,
+        "chosen_label": chosen["label"],
+        "crest_pole_file": chosen["axis_file"],
+        "principal_major_to_crest_dot": pca_y_dot,
+        "published_side_view_match": (
+            "Product / Intelligencer side illustrations show the gömböc on its wide rest with "
+            "a single dorsal ridge toward the short cap. In scan file coordinates that cap is "
+            f"**{chosen['label']}** (apex ρ at polar {chosen['apex_polar_deg']:.1f}° from the "
+            "candidate pole), not file Z (ρ ridge apex near the equator at ~86° in the old frame)."
+        ),
+        "rejected_file_Z_apex_polar_deg": float(
+            next(r["apex_polar_deg"] for r in rows if r["label"] == "+file_Z")
+        ),
+    }
+
+
 def commercial_reference_frame(root: Path | None = None):
-    """Geometry frame from binary scan: max file-Z → +Z; ridge seed θ → 0."""
+    """Crest pole → +Z (visual side-view ridge), then yaw so cap ridge lies at θ = 0."""
     global _FRAME_CACHE
     if _FRAME_CACHE is not None:
         return _FRAME_CACHE
@@ -100,27 +203,30 @@ def commercial_reference_frame(root: Path | None = None):
     _, com = mass_properties(triangles)
     prelim = scaled_tolerances(triangles.reshape(-1, 3))
     welded = weld_mesh(triangles, prelim["weld"])
-    offsets = welded.vertices - com
-    top_idx = int(np.argmax(welded.vertices[:, 2]))
-    rot = _rotation_align(offsets[top_idx], np.array([0.0, 0.0, 1.0]))
-    rotated = offsets @ rot.T
-    cap = rotated[:, 2] > float(np.quantile(rotated[:, 2], 0.88))
-    cap_idx = np.flatnonzero(cap)
+    surface = sample_surface_points(triangles, count=20_000)
+    crest_pick = identify_crest_pole(welded.vertices, com, surface - com)
+    crest_axis = np.array(crest_pick["crest_pole_file"], dtype=np.float64)
+    rot = _rotation_align(crest_axis, np.array([0.0, 0.0, 1.0]))
+    rotated = (surface - com) @ rot.T
+    cap = rotated[:, 2] > float(np.quantile(rotated[:, 2], 0.90))
     local = rotated[cap]
-    ridge = local[int(np.argmax(np.linalg.norm(local, axis=1)))]
+    ridge = local[int(np.argmax(np.linalg.norm(local[:, :2], axis=1)))]
     seed_theta = float(np.arctan2(ridge[1], ridge[0]))
     rot = _yaw_rotation(-seed_theta) @ rot
+    evals, evecs = principal_axes_com(welded.vertices, com)
     meta = {
-        "method": "file_max_Z_to_plus_Z_cap_ridge_yaw",
+        "method": "published_side_view_crest_pole_to_plus_Z_cap_ridge_yaw",
         "claims_stable_or_unstable_axis": False,
+        "crest_identification": crest_pick,
         "equilibrium_audit_binary": audit_equilibria(path),
         "equilibrium_audit_hull": audit_equilibria(root / "eval" / "stl" / "gomboc_binary_hull.stl"),
         "rho_extrema_binary": rho_extrema_diagnostics(welded.vertices, com),
+        "principal_axis_eigenvalues": evals,
         "crest_seed_theta_after_yaw": 0.0,
         "note": (
-            "Mesh validator finds no unique stable/unstable rest on the scan or its hull. "
-            "Radius min/max vertices on the binary welded mesh lie on the COM equatorial plane; "
-            "they are not used to name equilibria."
+            "No unique stable/unstable rest on scan or hull. Welded ρ min/max vertices lie on "
+            "the COM equatorial plane and are not equilibrium labels. +Z is the identified "
+            "dorsal crest direction, not validator unstable."
         ),
     }
     _FRAME_CACHE = (rot, meta, 0.0)
@@ -140,47 +246,8 @@ def spherical_from_com(points: np.ndarray):
     return rho, thetas, polars
 
 
-def _rho_on_locus(points: np.ndarray, polar: float, theta: float, angular_slack: float = 0.06):
-    rho, thetas, polars = spherical_from_com(points)
-    mask = (polars >= polar - angular_slack) & (polars <= polar + angular_slack)
-    if not np.any(mask):
-        return None
-    deltas = np.abs((thetas[mask] - theta + np.pi) % (2 * np.pi) - np.pi)
-    tight = deltas < angular_slack
-    if not np.any(tight):
-        return float(np.max(rho[mask]))
-    return float(np.max(rho[mask][tight]))
-
-
-def measure_crest_path(points: np.ndarray, seed_theta: float = 0.0, n_polar: int = 72, theta_locus=None):
-    """Upper-hemisphere ρ ridge with fixed seed azimuth, or ρ along a fixed θ locus."""
-    if theta_locus:
-        path = []
-        for row in theta_locus:
-            polar = float(row["polar"])
-            theta = float(row["theta"])
-            val = _rho_on_locus(points, polar, theta)
-            if val is None:
-                continue
-            sin_p, cos_p = np.sin(polar), np.cos(polar)
-            path.append(
-                {
-                    "polar": polar,
-                    "theta": theta,
-                    "rho": val,
-                    "xyz": [float(sin_p * np.cos(theta)), float(sin_p * np.sin(theta)), float(cos_p)],
-                    "theta_from": "hull_ridge_locus",
-                }
-            )
-        apex = max(path, key=lambda row: row["rho"]) if path else None
-        resolved = len(path) >= CREST_MIN_SAMPLES and apex is not None
-        return {
-            "samples": path,
-            "apex": apex,
-            "resolved": resolved,
-            "polar_max": theta_locus[-1]["polar"] if theta_locus else 0.0,
-            "seed_theta_rad": float(seed_theta),
-        }
+def measure_crest_path(points: np.ndarray, seed_theta: float = 0.0, n_polar: int = 72):
+    """Upper-hemisphere ρ ridge from the cap with θ continuity."""
     rho, thetas, polars = spherical_from_com(points)
     upper = points[:, 2] > 0.02
     if not np.any(upper):
@@ -224,11 +291,19 @@ def measure_crest_path(points: np.ndarray, seed_theta: float = 0.0, n_polar: int
             }
         )
     apex = max(path, key=lambda row: row["rho"]) if path else None
+    reject_reason = None
     resolved = len(path) >= CREST_MIN_SAMPLES and apex is not None
+    if resolved and float(apex["polar"]) > CREST_MAX_APEX_POLAR_RAD:
+        resolved = False
+        reject_reason = (
+            f"crest apex polar {np.degrees(float(apex['polar'])):.1f}° exceeds "
+            f"{np.degrees(CREST_MAX_APEX_POLAR_RAD):.0f}° cap limit (equatorial ridge rejected)"
+        )
     return {
         "samples": path,
         "apex": apex,
         "resolved": resolved,
+        "reject_reason": reject_reason,
         "polar_max": 0.5 * np.pi - 0.02,
         "seed_theta_rad": float(seed_theta),
     }
@@ -368,7 +443,6 @@ def measure_mesh_curves(
     rot: np.ndarray | None = None,
     orient_meta: dict | None = None,
     crest_seed_theta: float = 0.0,
-    crest_theta_locus=None,
 ):
     path = Path(path)
     triangles = load_triangles(str(path))
@@ -381,7 +455,7 @@ def measure_mesh_curves(
     welded_scale = welded_centered / np.linalg.norm(welded_centered, axis=1).max()
     surf = sample_surface_points(triangles, count=surface_count)
     surf_norm, scale = normalize_body_points(surf, com, rot)
-    crest = measure_crest_path(surf_norm, seed_theta=crest_seed_theta, theta_locus=crest_theta_locus)
+    crest = measure_crest_path(surf_norm, seed_theta=crest_seed_theta)
     crest["classification"] = classify_crest(crest["samples"])
     split = measure_split(surf_norm, welded_scale, welded.faces)
     plan = measure_plan_outline(surf_norm)
@@ -461,6 +535,106 @@ def curve_distance(reference: dict, candidate: dict) -> dict:
     }
 
 
+def _side_silhouette(points: np.ndarray, vertical: np.ndarray, view: np.ndarray, n_bins: int = 200):
+    vertical = vertical / np.linalg.norm(vertical)
+    view = view / np.linalg.norm(view)
+    right = np.cross(view, vertical)
+    right /= np.linalg.norm(right)
+    v = points @ vertical
+    h = points @ right
+    vmin, vmax = float(v.min()), float(v.max())
+    bins = np.linspace(vmin, vmax, n_bins + 1)
+    hs = []
+    vs = []
+    for i in range(n_bins):
+        mask = (v >= bins[i]) & (v < bins[i + 1])
+        if not np.any(mask):
+            continue
+        hs.append(float(np.max(np.abs(h[mask]))))
+        vs.append(float(0.5 * (bins[i] + bins[i + 1])))
+    return np.array(vs), np.array(hs)
+
+
+def render_orientation_views(
+    binary_tri: np.ndarray,
+    hull_tri: np.ndarray,
+    com: np.ndarray,
+    welded_binary,
+    out_path: Path,
+):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    surf_b = sample_surface_points(binary_tri, 12_000, seed=1) - com
+    surf_h = sample_surface_points(hull_tri, 12_000, seed=2) - com
+    _, evecs = principal_axes_com(welded_binary.vertices, com)
+    pca_vertical = evecs[:, 2]
+    pca_view = evecs[:, 0]
+    file_vertical = np.array([0.0, 1.0, 0.0])
+    file_view = np.array([1.0, 0.0, 0.0])
+
+    fig, axes = plt.subplots(2, 2, figsize=(10, 9))
+    panels = (
+        ("binary — file axes (Y up, view +X)", surf_b, file_vertical, file_view),
+        ("binary — principal axes", surf_b, pca_vertical, pca_view),
+        ("hull — file axes (Y up)", surf_h, file_vertical, file_view),
+        ("hull — principal axes", surf_h, pca_vertical, pca_view),
+    )
+    for ax, (title, pts, vert, view) in zip(axes.ravel(), panels):
+        vz, hr = _side_silhouette(pts, vert, view)
+        ax.fill_betweenx(vz, -hr, hr, color="0.85", linewidth=0)
+        ax.plot(hr, vz, "k-", lw=0.6)
+        ax.plot(-hr, vz, "k-", lw=0.6)
+        ax.axhline(0, color="0.7", lw=0.4)
+        ax.set_title(title, fontsize=9)
+        ax.set_xlabel("width in view")
+        ax.set_ylabel("vertical axis")
+        ax.set_aspect("equal", adjustable="box")
+    fig.suptitle(
+        "Commercial scan vs hull: file Y is the published side-view crest pole; file Z equatorial bulge",
+        fontsize=10,
+    )
+    fig.tight_layout()
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+    return str(out_path)
+
+
+def render_crest_overlay(points_norm: np.ndarray, crest_samples: list[dict], out_path: Path):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    z = points_norm[:, 2]
+    r = np.sqrt(points_norm[:, 0] ** 2 + points_norm[:, 1] ** 2)
+    fig, ax = plt.subplots(figsize=(7, 5))
+    ax.scatter(z, r, s=0.15, c="0.75", alpha=0.5, label="surface sample")
+    if crest_samples:
+        cz = [row["xyz"][2] for row in crest_samples]
+        cr = [np.sqrt(row["xyz"][0] ** 2 + row["xyz"][1] ** 2) for row in crest_samples]
+        ax.plot(cz, cr, "r.-", lw=2, ms=4, label="tracked crest")
+        apex = max(crest_samples, key=lambda row: row["rho"])
+        az = apex["xyz"][2]
+        ar = np.sqrt(apex["xyz"][0] ** 2 + apex["xyz"][1] ** 2)
+        ax.plot([az], [ar], "r*", ms=14, label="crest apex")
+    ax.set_xlabel("+Z (crest pole) → side profile axis")
+    ax.set_ylabel("radial distance √(x²+y²)")
+    ax.set_title("Commercial binary: crest overlay on side silhouette (+Z up)")
+    ax.legend(loc="best")
+    ax.grid(True, alpha=0.3)
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+    return str(out_path)
+
+
 def write_crest_plot(curves: dict, out_path: Path):
     try:
         import matplotlib.pyplot as plt
@@ -480,7 +654,7 @@ def write_crest_plot(curves: dict, out_path: Path):
         axes[0].plot(polars, thetas, ".-", label=label, color=color)
     axes[0].set_xlabel("polar from +Z (deg)")
     axes[0].set_ylabel("crest azimuth θ (deg)")
-    axes[0].set_title("Commercial crest (shared θ locus from hull)")
+    axes[0].set_title("Commercial crest (independent ρ-ridge tracks, crest pole = +Z)")
     axes[0].legend()
     axes[0].grid(True, alpha=0.3)
     for label, key, color in (
@@ -507,25 +681,34 @@ def main():
     global _FRAME_CACHE
     _FRAME_CACHE = None
     root = Path(__file__).resolve().parents[1]
+    bin_path = root / "eval" / "stl" / "gomboc_binary.stl"
+    hull_path = root / "eval" / "stl" / "gomboc_binary_hull.stl"
+    bin_tri = load_triangles(str(bin_path))
+    hull_tri = load_triangles(str(hull_path))
+    _, com = mass_properties(bin_tri)
+    prelim = scaled_tolerances(bin_tri.reshape(-1, 3))
+    welded_binary = weld_mesh(bin_tri, prelim["weld"])
+    orient_png = STORE_MEDIA / "commercial_orientation_views.png"
+    render_orientation_views(bin_tri, hull_tri, com, welded_binary, orient_png)
+
     rot, orient_meta, seed_theta = commercial_reference_frame(root)
     out = {}
-    hull_path = root / "eval" / "stl" / "gomboc_binary_hull.stl"
+    out["gomboc_binary.stl"] = measure_mesh_curves(
+        bin_path, rot=rot, orient_meta=orient_meta, crest_seed_theta=seed_theta
+    )
     out["gomboc_binary_hull.stl"] = measure_mesh_curves(
         hull_path, rot=rot, orient_meta=orient_meta, crest_seed_theta=seed_theta
     )
-    locus = out["gomboc_binary_hull.stl"]["crest_path"]["samples"]
-    out["gomboc_binary.stl"] = measure_mesh_curves(
-        root / "eval" / "stl" / "gomboc_binary.stl",
-        rot=rot,
-        orient_meta=orient_meta,
-        crest_seed_theta=seed_theta,
-        crest_theta_locus=locus,
-    )
-    out["gomboc_binary.stl"]["crest_path"]["theta_shared_with_hull"] = True
+    overlay_png = STORE_MEDIA / "commercial_crest_overlay.png"
+    surf = sample_surface_points(bin_tri, 16_000)
+    surf_norm, _ = normalize_body_points(surf, com, rot)
+    render_crest_overlay(surf_norm, out["gomboc_binary.stl"]["crest_path"]["samples"], overlay_png)
+    out["orientation_views_plot"] = str(orient_png)
+    out["crest_overlay_plot"] = str(overlay_png)
     cert_dir = root / "analytic" / "certified" / "popularized"
     cert_dir.mkdir(parents=True, exist_ok=True)
-    media = Path("/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/commercial_crest_theta_vs_polar.png")
-    plot_path = write_crest_plot(out, media)
+    crest_plot = STORE_MEDIA / "commercial_crest_theta_vs_polar.png"
+    plot_path = write_crest_plot(out, crest_plot)
     if plot_path:
         out["crest_plot"] = plot_path
     ref_path = cert_dir / "mesh_reference_curves.json"

@@ -2,3 +2,6 @@ numpy==2.2.2
 numpy-stl==3.2.0
 pytest==8.3.4
 plotly==6.0.0
+scipy>=1.14.0
+sympy>=1.13.0
+matplotlib>=3.9.0

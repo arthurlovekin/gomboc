@@ -19,6 +19,22 @@ OUT = CERT_ROOT / "popularized" / "mesh_fit_results.json"
 REF_PATH = CERT_ROOT / "popularized" / "mesh_reference_curves.json"
 
 
+def _certified_range(name: str) -> float | None:
+    for path in CERT_ROOT.rglob(name + ".json"):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        rad = data.get("radius") or data.get("robustness", {}).get("polished_radius")
+        if isinstance(rad, dict) and "range" in rad:
+            return float(rad["range"])
+        if "robustness" in data:
+            pr = data["robustness"].get("polished_radius", {})
+            if "range" in pr:
+                return float(pr["range"])
+    return None
+
+
 def _passing_names():
     names = set()
     for path in CERT_ROOT.rglob("*.json"):
@@ -55,21 +71,33 @@ def main():
         if stl is None:
             continue
         measured = measure_mesh_curves(stl)
-        row = {"name": name, "stl": str(stl)}
+        row = {"name": name, "stl": str(stl), "certified_range": _certified_range(name)}
         for ref_key in ("gomboc_binary.stl", "gomboc_binary_hull.stl"):
             row[ref_key] = curve_distance(references[ref_key], measured)
         rows.append(row)
     def _rank(ref_key: str, metric: str):
         return sorted(rows, key=lambda r: r[ref_key][metric])
 
+    significant = [r for r in rows if r["certified_range"] is None or r["certified_range"] >= 0.10]
+
+    def _rank_rows(ref_key: str, metric: str, pool):
+        return sorted(pool, key=lambda r: r[ref_key][metric])
+
     summary = {"references": REF_PATH.as_posix(), "fits": rows, "rankings": {}}
     for ref_key in ("gomboc_binary.stl", "gomboc_binary_hull.stl"):
         summary["rankings"][ref_key] = {
-            "combined_rmse": [_rank(ref_key, "combined_rmse")[i]["name"] for i in range(min(5, len(rows)))],
-            "silhouette_rmse": [_rank(ref_key, "silhouette_rmse")[i]["name"] for i in range(min(5, len(rows)))],
+            "combined_rmse_all": [_rank_rows(ref_key, "combined_rmse", rows)[i]["name"] for i in range(min(5, len(rows)))],
+            "combined_rmse_significant_range": [
+                _rank_rows(ref_key, "combined_rmse", significant)[i]["name"] for i in range(min(5, len(significant)))
+            ],
+            "silhouette_rmse_significant_range": [
+                _rank_rows(ref_key, "silhouette_rmse", significant)[i]["name"]
+                for i in range(min(5, len(significant)))
+            ],
         }
-        summary["rankings"][ref_key]["best_combined"] = summary["rankings"][ref_key]["combined_rmse"][0]
-        summary["rankings"][ref_key]["best_silhouette"] = summary["rankings"][ref_key]["silhouette_rmse"][0]
+        pool = significant if significant else rows
+        summary["rankings"][ref_key]["best_combined_significant"] = _rank_rows(ref_key, "combined_rmse", pool)[0]["name"]
+        summary["rankings"][ref_key]["best_silhouette_significant"] = _rank_rows(ref_key, "silhouette_rmse", pool)[0]["name"]
     OUT.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary["rankings"], indent=2))
 

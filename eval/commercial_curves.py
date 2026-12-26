@@ -192,18 +192,14 @@ def identify_crest_pole(welded_vertices: np.ndarray, com: np.ndarray, surface: n
     }
 
 
-def commercial_reference_frame(root: Path | None = None):
-    """Crest pole → +Z (visual side-view ridge), then yaw so cap ridge lies at θ = 0."""
-    global _FRAME_CACHE
-    if _FRAME_CACHE is not None:
-        return _FRAME_CACHE
-    root = Path(__file__).resolve().parents[1] if root is None else Path(root)
-    path = root / "eval" / "stl" / "gomboc_binary.stl"
+def body_crest_frame(path: str | Path, *, surface_count: int = 20_000) -> tuple[np.ndarray, dict, float]:
+    """Align this mesh's identified crest pole to +Z; yaw so cap ridge is at θ = 0."""
+    path = Path(path)
     triangles = load_triangles(str(path))
     _, com = mass_properties(triangles)
     prelim = scaled_tolerances(triangles.reshape(-1, 3))
     welded = weld_mesh(triangles, prelim["weld"])
-    surface = sample_surface_points(triangles, count=20_000)
+    surface = sample_surface_points(triangles, count=surface_count)
     crest_pick = identify_crest_pole(welded.vertices, com, surface - com)
     crest_axis = np.array(crest_pick["crest_pole_file"], dtype=np.float64)
     rot = _rotation_align(crest_axis, np.array([0.0, 0.0, 1.0]))
@@ -213,23 +209,38 @@ def commercial_reference_frame(root: Path | None = None):
     ridge = local[int(np.argmax(np.linalg.norm(local[:, :2], axis=1)))]
     seed_theta = float(np.arctan2(ridge[1], ridge[0]))
     rot = _yaw_rotation(-seed_theta) @ rot
-    evals, evecs = principal_axes_com(welded.vertices, com)
     meta = {
-        "method": "published_side_view_crest_pole_to_plus_Z_cap_ridge_yaw",
+        "method": "body_crest_pole_to_plus_Z_cap_ridge_yaw",
         "claims_stable_or_unstable_axis": False,
         "crest_identification": crest_pick,
-        "equilibrium_audit_binary": audit_equilibria(path),
-        "equilibrium_audit_hull": audit_equilibria(root / "eval" / "stl" / "gomboc_binary_hull.stl"),
-        "rho_extrema_binary": rho_extrema_diagnostics(welded.vertices, com),
-        "principal_axis_eigenvalues": evals,
         "crest_seed_theta_after_yaw": 0.0,
-        "note": (
-            "No unique stable/unstable rest on scan or hull. Welded ρ min/max vertices lie on "
-            "the COM equatorial plane and are not equilibrium labels. +Z is the identified "
-            "dorsal crest direction, not validator unstable."
-        ),
     }
-    _FRAME_CACHE = (rot, meta, 0.0)
+    return rot, meta, 0.0
+
+
+def commercial_reference_frame(root: Path | None = None):
+    """Commercial binary scan crest frame (+file_Y pole for this mesh)."""
+    global _FRAME_CACHE
+    if _FRAME_CACHE is not None:
+        return _FRAME_CACHE
+    root = Path(__file__).resolve().parents[1] if root is None else Path(root)
+    path = root / "eval" / "stl" / "gomboc_binary.stl"
+    rot, meta, seed = body_crest_frame(path)
+    prelim = scaled_tolerances(load_triangles(str(path)).reshape(-1, 3))
+    welded = weld_mesh(load_triangles(str(path)), prelim["weld"])
+    _, com = mass_properties(load_triangles(str(path)))
+    evals, _ = principal_axes_com(welded.vertices, com)
+    meta["method"] = "published_side_view_crest_pole_to_plus_Z_cap_ridge_yaw"
+    meta["equilibrium_audit_binary"] = audit_equilibria(path)
+    meta["equilibrium_audit_hull"] = audit_equilibria(root / "eval" / "stl" / "gomboc_binary_hull.stl")
+    meta["rho_extrema_binary"] = rho_extrema_diagnostics(welded.vertices, com)
+    meta["principal_axis_eigenvalues"] = evals
+    meta["note"] = (
+        "No unique stable/unstable rest on scan or hull. Welded ρ min/max vertices lie on "
+        "the COM equatorial plane and are not equilibrium labels. +Z is the identified "
+        "dorsal crest direction, not validator unstable."
+    )
+    _FRAME_CACHE = (rot, meta, seed)
     return _FRAME_CACHE
 
 
@@ -265,8 +276,10 @@ def measure_crest_path(points: np.ndarray, seed_theta: float = 0.0, n_polar: int
         cand_rho = rho[band]
         best_rho = -1.0
         best_theta = prev_theta
+        best_xyz = None
+        band_indices = np.flatnonzero(band)
         cap_slack = 0.35 if polar < 0.22 else 1.0
-        for theta, val in zip(cand_theta, cand_rho):
+        for local_i, (theta, val) in enumerate(zip(cand_theta, cand_rho)):
             delta = (theta - prev_theta + np.pi) % (2 * np.pi) - np.pi
             theta_unwrap = prev_theta + delta
             if abs(delta) > cap_slack:
@@ -274,20 +287,20 @@ def measure_crest_path(points: np.ndarray, seed_theta: float = 0.0, n_polar: int
             if float(val) > best_rho:
                 best_rho = float(val)
                 best_theta = float(theta_unwrap)
-        if best_rho < 0:
+                best_xyz = points[band_indices[local_i]]
+        if best_rho < 0 or best_xyz is None:
             continue
         if running_max > 0 and best_rho < running_max - 0.025 and polar > 0.25:
             break
         running_max = max(running_max, best_rho)
         prev_theta = best_theta
-        sin_p, cos_p = np.sin(polar), np.cos(polar)
         theta_pub = float((best_theta + np.pi) % (2 * np.pi) - np.pi)
         path.append(
             {
                 "polar": float(polar),
                 "theta": theta_pub,
                 "rho": best_rho,
-                "xyz": [float(sin_p * np.cos(theta_pub)), float(sin_p * np.sin(theta_pub)), float(cos_p)],
+                "xyz": [float(best_xyz[0]), float(best_xyz[1]), float(best_xyz[2])],
             }
         )
     apex = max(path, key=lambda row: row["rho"]) if path else None
@@ -610,23 +623,34 @@ def render_crest_overlay(points_norm: np.ndarray, crest_samples: list[dict], out
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    z = points_norm[:, 2]
-    r = np.sqrt(points_norm[:, 0] ** 2 + points_norm[:, 1] ** 2)
-    fig, ax = plt.subplots(figsize=(7, 5))
-    ax.scatter(z, r, s=0.15, c="0.75", alpha=0.5, label="surface sample")
-    if crest_samples:
-        cz = [row["xyz"][2] for row in crest_samples]
-        cr = [np.sqrt(row["xyz"][0] ** 2 + row["xyz"][1] ** 2) for row in crest_samples]
-        ax.plot(cz, cr, "r.-", lw=2, ms=4, label="tracked crest")
-        apex = max(crest_samples, key=lambda row: row["rho"])
-        az = apex["xyz"][2]
-        ar = np.sqrt(apex["xyz"][0] ** 2 + apex["xyz"][1] ** 2)
-        ax.plot([az], [ar], "r*", ms=14, label="crest apex")
-    ax.set_xlabel("+Z (crest pole) → side profile axis")
-    ax.set_ylabel("radial distance √(x²+y²)")
-    ax.set_title("Commercial binary: crest overlay on side silhouette (+Z up)")
-    ax.legend(loc="best")
-    ax.grid(True, alpha=0.3)
+    crest = np.array([row["xyz"] for row in crest_samples], dtype=np.float64) if crest_samples else np.zeros((0, 3))
+    fig = plt.figure(figsize=(11, 5))
+    ax_top = fig.add_subplot(1, 2, 1)
+    ax_top.scatter(points_norm[:, 0], points_norm[:, 1], s=0.12, c="0.8", alpha=0.45, rasterized=True)
+    if len(crest):
+        ax_top.plot(crest[:, 0], crest[:, 1], "r.-", lw=2, ms=3, label="ρ ridge on surface")
+        apex = crest_samples[int(np.argmax([row["rho"] for row in crest_samples]))]
+        ax_top.plot([apex["xyz"][0]], [apex["xyz"][1]], "r*", ms=12)
+    ax_top.set_aspect("equal", adjustable="box")
+    ax_top.set_xlabel("x")
+    ax_top.set_ylabel("y")
+    ax_top.set_title("Top view (+Z down onto page)")
+    ax_top.legend(loc="best", fontsize=8)
+    ax_top.grid(True, alpha=0.25)
+
+    ax3d = fig.add_subplot(1, 2, 2, projection="3d")
+    step = max(1, len(points_norm) // 5000)
+    pts = points_norm[::step]
+    ax3d.scatter(pts[:, 0], pts[:, 1], pts[:, 2], s=0.15, c="0.75", alpha=0.35, depthshade=False)
+    if len(crest):
+        ax3d.plot(crest[:, 0], crest[:, 1], crest[:, 2], "r-", lw=2.5, label="tracked crest")
+    ax3d.set_xlabel("x")
+    ax3d.set_ylabel("y")
+    ax3d.set_zlabel("z (+ crest pole)")
+    ax3d.set_title("3D view (+Z up)")
+    ax3d.view_init(elev=22, azim=-58)
+    if len(crest):
+        ax3d.legend(loc="upper left", fontsize=8)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()

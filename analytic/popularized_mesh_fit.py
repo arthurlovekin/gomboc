@@ -1,8 +1,8 @@
 """Fit certified passing gömböc STLs to measured commercial mesh curves.
 
-Reference curves use the commercial geometry frame from ``eval.commercial_curves``.
-``combined_rmse`` is reported only when crest extraction resolved on **both**
-reference and candidate. ``solved`` stays false.
+Commercial references are in the scan crest frame; each candidate STL is measured in
+**its own** crest frame (+Z = that body's crest pole). ``combined_rmse`` requires
+resolved crest on both sides. ``solved`` stays false.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from eval.commercial_curves import commercial_reference_frame, curve_distance, measure_mesh_curves
+from eval.commercial_curves import body_crest_frame, curve_distance, measure_mesh_curves
 
 ROOT = Path(__file__).resolve().parents[1]
 CERT_ROOT = ROOT / "analytic" / "certified"
@@ -67,12 +67,12 @@ def main():
 
         measure_main()
     references = json.loads(REF_PATH.read_text(encoding="utf-8"))
-    rot, orient_meta, seed_theta = commercial_reference_frame(ROOT)
     rows = []
     for name in _passing_names():
         stl = _stl_path(name)
         if stl is None:
             continue
+        rot, orient_meta, seed_theta = body_crest_frame(stl)
         measured = measure_mesh_curves(
             stl,
             rot=rot,
@@ -84,13 +84,22 @@ def main():
             "stl": str(stl),
             "certified_range": _certified_range(name),
             "crest_resolved": measured["crest_path"].get("resolved"),
+            "crest_frame_label": orient_meta.get("crest_identification", {}).get("chosen_label"),
         }
         for ref_key in ("gomboc_binary.stl", "gomboc_binary_hull.stl"):
             row[ref_key] = curve_distance(references[ref_key], measured)
         rows.append(row)
 
     significant = [r for r in rows if r["certified_range"] is None or r["certified_range"] >= 0.10]
-    summary = {"references": REF_PATH.as_posix(), "fits": rows, "rankings": {}}
+    summary = {
+        "references": REF_PATH.as_posix(),
+        "comparison_note": (
+            "Each certified STL oriented by its own identified crest pole to +Z; compared to "
+            "commercial references in the scan crest frame (both +Z = dorsal crest)."
+        ),
+        "fits": rows,
+        "rankings": {},
+    }
     for ref_key in ("gomboc_binary.stl", "gomboc_binary_hull.stl"):
         comb_pool = _rank(significant, ref_key, "combined_rmse")
         sil_pool = _rank(significant, ref_key, "silhouette_rmse")

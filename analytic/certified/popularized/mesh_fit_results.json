@@ -1,0 +1,651 @@
+{
+  "references": "/workspace/analytic/certified/popularized/mesh_reference_curves.json",
+  "fits": [
+    {
+      "name": "alignclean_L0.60_p0.0066",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignclean_L0.60_p0.0066.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.060819701724868926,
+          "side_radius_axial": 0.015435431043405518
+        },
+        "plan_radius_xy": 0.05758074260341891,
+        "crest": {
+          "crest_rho": 6.28501025897238e-05,
+          "crest_xyz": 1.3612532005759732
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.8753568900639104
+        },
+        "silhouette_rmse": 0.04916919960083051,
+        "combined_rmse": 0.946680743062025
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.09034003755466778,
+          "side_radius_axial": 0.01561163515336169
+        },
+        "plan_radius_xy": 0.059852350975910545,
+        "crest": {
+          "crest_rho": 0.0004933560522838983,
+          "crest_xyz": 0.29273378834918096
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.10231582040241635
+        },
+        "silhouette_rmse": 0.06321220729912866,
+        "combined_rmse": 0.1342567135509189
+      }
+    },
+    {
+      "name": "alignclean_L0.60_p0.007",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignclean_L0.60_p0.007.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.05344315270751709,
+          "side_radius_axial": 0.014338797542250493
+        },
+        "plan_radius_xy": 0.047933479782956964,
+        "crest": {
+          "crest_rho": 5.307530274066138e-05,
+          "crest_xyz": 1.136244156817431
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.681177713113711
+        },
+        "silhouette_rmse": 0.042266575330000354,
+        "combined_rmse": 0.828931911152274
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.08270314800101146,
+          "side_radius_axial": 0.015849867099588397
+        },
+        "plan_radius_xy": 0.05813174595660095,
+        "crest": {
+          "crest_rho": 0.00046398881421729616,
+          "crest_xyz": 0.6118023269726107
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.4101131706259376
+        },
+        "silhouette_rmse": 0.05907714974030318,
+        "combined_rmse": 0.3035801498121748
+      }
+    },
+    {
+      "name": "alignfade_L0.08_p0.105",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignfade_L0.08_p0.105.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.03480246949405469,
+          "side_radius_axial": 0.08746407639842793
+        },
+        "plan_radius_xy": 0.09639516446344207,
+        "crest": {
+          "crest_rho": 0.0002875888894640336,
+          "crest_xyz": 0.36672933261195967
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.3624607090552444
+        },
+        "silhouette_rmse": 0.07778861158089208,
+        "combined_rmse": 0.21757046980586234
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.035034056381381025,
+          "side_radius_axial": 0.08683648537644173
+        },
+        "plan_radius_xy": 0.09942328496799634,
+        "crest": {
+          "crest_rho": 0.0003981736227286629,
+          "crest_xyz": 1.2274446251281117
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.6748441946375425
+        },
+        "silhouette_rmse": 0.07885207647423152,
+        "combined_rmse": 0.849546594023551
+      }
+    },
+    {
+      "name": "alignlong_L0.40_p0.03",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignlong_L0.40_p0.03.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.03974100016914365,
+          "side_radius_axial": 0.009176330583989043
+        },
+        "plan_radius_xy": 0.06085233698347045,
+        "crest": {
+          "crest_rho": 0.0007501088806889203,
+          "crest_xyz": 1.3229841946717429
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.9274508179827723
+        },
+        "silhouette_rmse": 0.04229483441186159,
+        "combined_rmse": 0.9548752934991748
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.0661700259207992,
+          "side_radius_axial": 0.010048327004270264
+        },
+        "plan_radius_xy": 0.0638398389482648,
+        "crest": {
+          "crest_rho": 0.0004108015641723669,
+          "crest_xyz": 0.4044490291133649
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.28310795658308924
+        },
+        "silhouette_rmse": 0.05340089338480013,
+        "combined_rmse": 0.2050545729117842
+      }
+    },
+    {
+      "name": "alignsharp_L0.08_p0.075_e0.35",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignsharp_L0.08_p0.075_e0.35.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.023695405450569647,
+          "side_radius_axial": 0.06214547715326456
+        },
+        "plan_radius_xy": 0.0804758821667139,
+        "crest": {
+          "crest_rho": 0.0010792325768127257,
+          "crest_xyz": 1.4372828496349157
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.9927015403439363
+        },
+        "silhouette_rmse": 0.06027686173147104,
+        "combined_rmse": 1.0039540563581002
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.038133564046538206,
+          "side_radius_axial": 0.061555429720734224
+        },
+        "plan_radius_xy": 0.08322283243203697,
+        "crest": {
+          "crest_rho": 0.0010102436661002933,
+          "crest_xyz": 0.5480113637271744
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.6431788187853811
+        },
+        "silhouette_rmse": 0.06369008157478051,
+        "combined_rmse": 0.3478902479646771
+      }
+    },
+    {
+      "name": "alignsplit_L0.12_p0.04",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/alignsplit_L0.12_p0.04.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.02231247930613139,
+          "side_radius_axial": 0.05325690210857474
+        },
+        "plan_radius_xy": 0.07681116566406612,
+        "crest": {
+          "crest_rho": 6.870911949041891e-05,
+          "crest_xyz": 0.3720726879025502
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.21407206143136892
+        },
+        "silhouette_rmse": 0.055480025010993715,
+        "combined_rmse": 0.1795824030053747
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.036218794141536406,
+          "side_radius_axial": 0.05277145319718767
+        },
+        "plan_radius_xy": 0.08000420300577502,
+        "crest": {
+          "crest_rho": 0.000582456548959323,
+          "crest_xyz": 1.3355378470768309
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.895143711663048
+        },
+        "silhouette_rmse": 0.059153190447062166,
+        "combined_rmse": 0.94742885994204
+      }
+    },
+    {
+      "name": "corrected_linear_b0.0540_d0.0040_p2",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/corrected_linear_b0.0540_d0.0040_p2.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.09316489325562512,
+          "side_radius_axial": 0.022558709726872322
+        },
+        "plan_radius_xy": 0.06693666090162878,
+        "crest": {
+          "crest_rho": 7.1465675297834e-05,
+          "crest_xyz": 0.27454663190366896
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.03519836646950142
+        },
+        "silhouette_rmse": 0.06750088713622694,
+        "combined_rmse": 0.12266749942537464
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.12442768786352408,
+          "side_radius_axial": 0.022776429052238673
+        },
+        "plan_radius_xy": 0.0729612362687565,
+        "crest": {
+          "crest_rho": 0.0005825925707678443,
+          "crest_xyz": 1.3075450699155367
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.8407505139489204
+        },
+        "silhouette_rmse": 0.08430966181345914,
+        "combined_rmse": 0.9237028076445947
+      }
+    },
+    {
+      "name": "corrected_linear_b0.068150_d0.01118_p3.9_d3p0.00172_tp5_p4m0.0079",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/corrected_linear_b0.068150_d0.01118_p3.9_d3p0.00172_tp5_p4m0.0079.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.06849695528962686,
+          "side_radius_axial": 0.02070768757976777
+        },
+        "plan_radius_xy": 0.05971232065940725,
+        "crest": {
+          "crest_rho": 7.037383511925924e-05,
+          "crest_xyz": 1.4306708583258878
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.997957508005608
+        },
+        "silhouette_rmse": 0.053808928773894905,
+        "combined_rmse": 1.003937208864742
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.09838858293497485,
+          "side_radius_axial": 0.02115353016655498
+        },
+        "plan_radius_xy": 0.06294904861202413,
+        "crest": {
+          "crest_rho": 0.0005742766163640264,
+          "crest_xyz": 0.553898369148737
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.7264869192347895
+        },
+        "silhouette_rmse": 0.06853312535219436,
+        "combined_rmse": 0.3760933715559956
+      }
+    },
+    {
+      "name": "cross_helix_s0.99625_a0.0027_k1.15_t0.0005_p4m0.0079",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/cross_helix_s0.99625_a0.0027_k1.15_t0.0005_p4m0.0079.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.06910084743325341,
+          "side_radius_axial": 0.01932679856512101
+        },
+        "plan_radius_xy": 0.06074472256016355,
+        "crest": {
+          "crest_rho": 7.194242369469682e-05,
+          "crest_xyz": 1.4195214450170748
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.989724829962956
+        },
+        "silhouette_rmse": 0.05427821410007816,
+        "combined_rmse": 0.9985726822643634
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.09867108733920214,
+          "side_radius_axial": 0.01991377732788175
+        },
+        "plan_radius_xy": 0.06687298366544041,
+        "crest": {
+          "crest_rho": 0.0005283144808184646,
+          "crest_xyz": 0.6700943570760541
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.9175299400971532
+        },
+        "silhouette_rmse": 0.06977233919083592,
+        "combined_rmse": 0.46645693896016627
+      }
+    },
+    {
+      "name": "cross_helix_s0.99625_c1p0.130_b0.071882_p4m0.0079",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/cross_helix_s0.99625_c1p0.130_b0.071882_p4m0.0079.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.08359557565765287,
+          "side_radius_axial": 0.0220040450729359
+        },
+        "plan_radius_xy": 0.06617038652021695,
+        "crest": {
+          "crest_rho": 6.935866438323676e-05,
+          "crest_xyz": 1.3949396733043777
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.9543024613254276
+        },
+        "silhouette_rmse": 0.06285146066014449,
+        "combined_rmse": 0.9812411974665144
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.11323139623125923,
+          "side_radius_axial": 0.02277787447046011
+        },
+        "plan_radius_xy": 0.07450713718184326,
+        "crest": {
+          "crest_rho": 0.0005262094208317842,
+          "crest_xyz": 0.43981376798828203
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.40551063334379306
+        },
+        "silhouette_rmse": 0.07935467671348777,
+        "combined_rmse": 0.2505882397187983
+      }
+    },
+    {
+      "name": "cross_helix_vertex_poke0.129",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/cross_helix_vertex_poke0.129.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.2583364543394098,
+          "side_radius_axial": 0.33013475065501524
+        },
+        "plan_radius_xy": 0.375755497329572,
+        "crest": {
+          "crest_rho": 7.399770975297046e-05,
+          "crest_xyz": 0.8521649885265905
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.9528588431939862
+        },
+        "silhouette_rmse": 0.3250224971721707,
+        "combined_rmse": 0.5702403030307001
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.23338871275364376,
+          "side_radius_axial": 0.3295019320487596
+        },
+        "plan_radius_xy": 0.37195246012405986,
+        "crest": {
+          "crest_rho": 0.00070118254494612,
+          "crest_xyz": 1.1925306432742286
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.302219670265561
+        },
+        "silhouette_rmse": 0.31695974878892147,
+        "combined_rmse": 0.7549057715468602
+      }
+    },
+    {
+      "name": "fade_s1.15_L0.08_p0.12",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/fade_s1.15_L0.08_p0.12.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.043745083559652495,
+          "side_radius_axial": 0.11521766826114928
+        },
+        "plan_radius_xy": 0.10506844396542032,
+        "crest": {
+          "crest_rho": 7.199063535216028e-05,
+          "crest_xyz": 1.2961411753568879
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.8261950751110323
+        },
+        "silhouette_rmse": 0.09350244441099191,
+        "combined_rmse": 0.9166241073753976
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.013252258865650669,
+          "side_radius_axial": 0.11442751867692103
+        },
+        "plan_radius_xy": 0.10663599128412442,
+        "crest": {
+          "crest_rho": 0.0005873401803729023,
+          "crest_xyz": 0.3813941154352964
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.3323112462982837
+        },
+        "silhouette_rmse": 0.09062838781299376,
+        "combined_rmse": 0.21623023790481039
+      }
+    },
+    {
+      "name": "longfade_s1.15_L0.55_p0.055",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/longfade_s1.15_L0.55_p0.055.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.02092910743822283,
+          "side_radius_axial": 0.042435687763593966
+        },
+        "plan_radius_xy": 0.057497810963229236,
+        "crest": {
+          "crest_rho": 0.00011035003949452732,
+          "crest_xyz": 1.3298828200744537
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.8783286366785756
+        },
+        "silhouette_rmse": 0.04299152396962746,
+        "combined_rmse": 0.940057764898236
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.03779847961733315,
+          "side_radius_axial": 0.041656859579965316
+        },
+        "plan_radius_xy": 0.06398177493537127,
+        "crest": {
+          "crest_rho": 0.00040077397817257863,
+          "crest_xyz": 0.37864317802367164
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.25248275010285964
+        },
+        "silhouette_rmse": 0.04918565690431646,
+        "combined_rmse": 0.18902206331469965
+      }
+    },
+    {
+      "name": "mixed_b0.0538_c20.023_p40.0195",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/mixed_b0.0538_c20.023_p40.0195.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.1073896903605498,
+          "side_radius_axial": 0.020628975810006417
+        },
+        "plan_radius_xy": 0.08232950919733777,
+        "crest": {
+          "crest_rho": 7.188919821436688e-05,
+          "crest_xyz": 1.264205603206675
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.7834202894173876
+        },
+        "silhouette_rmse": 0.07902794510673448,
+        "combined_rmse": 0.8941979636687643
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.1373428408005383,
+          "side_radius_axial": 0.020863399465916983
+        },
+        "plan_radius_xy": 0.0767795656148921,
+        "crest": {
+          "crest_rho": 0.0005868165181786852,
+          "crest_xyz": 0.4070475152626275
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.37420283697151036
+        },
+        "silhouette_rmse": 0.09163958215467076,
+        "combined_rmse": 0.23484364524972767
+      }
+    },
+    {
+      "name": "sharp_s1.15_L0.1_p0.075",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/sharp_s1.15_L0.1_p0.075.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.028174848407159368,
+          "side_radius_axial": 0.0651580763937727
+        },
+        "plan_radius_xy": 0.0806969886764728,
+        "crest": {
+          "crest_rho": 0.00016701087755091387,
+          "crest_xyz": 0.3668937180990584
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.38946807210970963
+        },
+        "silhouette_rmse": 0.06205213126491282,
+        "combined_rmse": 0.22280327961739121
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.043134049346992,
+          "side_radius_axial": 0.0644235360405104
+        },
+        "plan_radius_xy": 0.08312820349188926,
+        "crest": {
+          "crest_rho": 0.00039200477811768535,
+          "crest_xyz": 1.1951123577316398
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.6697836185200663
+        },
+        "silhouette_rmse": 0.06562833845431061,
+        "combined_rmse": 0.8395824627330551
+      }
+    },
+    {
+      "name": "split_root0.10_L0.16_p0.06",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/split_root0.10_L0.16_p0.06.stl",
+      "gomboc_binary.stl": {
+        "side": {
+          "side_width_y": 0.026325214736464694,
+          "side_radius_axial": 0.0722272104006399
+        },
+        "plan_radius_xy": 0.08065390517219115,
+        "crest": {
+          "crest_rho": 7.149835896211581e-05,
+          "crest_xyz": 1.4048204817123175
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 1.978292961005289
+        },
+        "silhouette_rmse": 0.06432946259349621,
+        "combined_rmse": 0.9915962274523353
+      },
+      "gomboc_binary_hull.stl": {
+        "side": {
+          "side_width_y": 0.031044599877841493,
+          "side_radius_axial": 0.0714436249376707
+        },
+        "plan_radius_xy": 0.08354257406403366,
+        "crest": {
+          "crest_rho": 0.0005256330319853997,
+          "crest_xyz": 0.7165148309384735
+        },
+        "split": {
+          "sharp_junction_xyz": null,
+          "crest_apex_xyz": 0.9960480510024939
+        },
+        "silhouette_rmse": 0.06594775812983686,
+        "combined_rmse": 0.5030826339608293
+      }
+    }
+  ],
+  "rankings": {
+    "gomboc_binary.stl": {
+      "combined_rmse": [
+        "corrected_linear_b0.0540_d0.0040_p2",
+        "alignsplit_L0.12_p0.04",
+        "alignfade_L0.08_p0.105",
+        "sharp_s1.15_L0.1_p0.075",
+        "cross_helix_vertex_poke0.129"
+      ],
+      "silhouette_rmse": [
+        "alignclean_L0.60_p0.007",
+        "alignlong_L0.40_p0.03",
+        "longfade_s1.15_L0.55_p0.055",
+        "alignclean_L0.60_p0.0066",
+        "corrected_linear_b0.068150_d0.01118_p3.9_d3p0.00172_tp5_p4m0.0079"
+      ],
+      "best_combined": "corrected_linear_b0.0540_d0.0040_p2",
+      "best_silhouette": "alignclean_L0.60_p0.007"
+    },
+    "gomboc_binary_hull.stl": {
+      "combined_rmse": [
+        "alignclean_L0.60_p0.0066",
+        "longfade_s1.15_L0.55_p0.055",
+        "alignlong_L0.40_p0.03",
+        "fade_s1.15_L0.08_p0.12",
+        "mixed_b0.0538_c20.023_p40.0195"
+      ],
+      "silhouette_rmse": [
+        "longfade_s1.15_L0.55_p0.055",
+        "alignlong_L0.40_p0.03",
+        "alignclean_L0.60_p0.007",
+        "alignsplit_L0.12_p0.04",
+        "alignclean_L0.60_p0.0066"
+      ],
+      "best_combined": "alignclean_L0.60_p0.0066",
+      "best_silhouette": "longfade_s1.15_L0.55_p0.055"
+    }
+  }
+}

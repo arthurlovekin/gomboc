@@ -35,5 +35,44 @@
     "helix_share": 0.9542608092713586,
     "silhouette_rmse": 0.4114014703421523
   },
-  "search": "/workspace/analytic/popularized_shape_search_summary.json"
+  "search": "/workspace/analytic/popularized_shape_search_summary.json",
+  "mesh_fit": "/workspace/analytic/certified/popularized/mesh_fit_results.json",
+  "mesh_fit_rankings": {
+    "gomboc_binary.stl": {
+      "combined_rmse": [
+        "corrected_linear_b0.0540_d0.0040_p2",
+        "alignsplit_L0.12_p0.04",
+        "alignfade_L0.08_p0.105",
+        "sharp_s1.15_L0.1_p0.075",
+        "cross_helix_vertex_poke0.129"
+      ],
+      "silhouette_rmse": [
+        "alignclean_L0.60_p0.007",
+        "alignlong_L0.40_p0.03",
+        "longfade_s1.15_L0.55_p0.055",
+        "alignclean_L0.60_p0.0066",
+        "corrected_linear_b0.068150_d0.01118_p3.9_d3p0.00172_tp5_p4m0.0079"
+      ],
+      "best_combined": "corrected_linear_b0.0540_d0.0040_p2",
+      "best_silhouette": "alignclean_L0.60_p0.007"
+    },
+    "gomboc_binary_hull.stl": {
+      "combined_rmse": [
+        "alignclean_L0.60_p0.0066",
+        "longfade_s1.15_L0.55_p0.055",
+        "alignlong_L0.40_p0.03",
+        "fade_s1.15_L0.08_p0.12",
+        "mixed_b0.0538_c20.023_p40.0195"
+      ],
+      "silhouette_rmse": [
+        "longfade_s1.15_L0.55_p0.055",
+        "alignlong_L0.40_p0.03",
+        "alignclean_L0.60_p0.007",
+        "alignsplit_L0.12_p0.04",
+        "alignclean_L0.60_p0.0066"
+      ],
+      "best_combined": "alignclean_L0.60_p0.0066",
+      "best_silhouette": "longfade_s1.15_L0.55_p0.055"
+    }
+  }
 }

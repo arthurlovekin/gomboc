@@ -265,6 +265,14 @@ def main():
         "whole_body_crease": keep_clean_crease(),
         "search": str(ROOT / "analytic/popularized_shape_search_summary.json"),
     }
+    fit_path = CERT_DIR / "mesh_fit_results.json"
+    if not fit_path.exists():
+        from analytic.popularized_mesh_fit import main as fit_main
+
+        fit_main()
+    summary["mesh_fit"] = str(fit_path)
+    if fit_path.exists():
+        summary["mesh_fit_rankings"] = json.loads(fit_path.read_text(encoding="utf-8")).get("rankings", {})
     out = CERT_DIR / "summary.json"
     out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2), flush=True)

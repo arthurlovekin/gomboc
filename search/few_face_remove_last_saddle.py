@@ -136,9 +136,11 @@ def main():
         (best_c, OUT / "eighty_face_anneal_final.stl"),
     ]
     winner = min(
-        (c, p)
-        for c, p in candidates
-        if isinstance(c, dict) and c.get("faces") == 80 and "saddle" in c
+        (
+            (c, p)
+            for c, p in candidates
+            if isinstance(c, dict) and c.get("faces") == 80 and "saddle" in c
+        ),
         key=lambda x: (x[0]["saddle"], x[0].get("S", 9) + x[0].get("U", 9)),
     )
     out_stl = MEDIA / "eighty_face_trial37_optimized.stl"

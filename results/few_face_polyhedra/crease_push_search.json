@@ -1,0 +1,25 @@
+{
+  "summary": {
+    "record_faces_before": 2994,
+    "new_record_faces": 2840,
+    "new_record_grid": "26x53",
+    "new_record_name": "alignclean_sparse_L0.60_p0.007_26x53",
+    "method": "uneven surface cloud (azimuth != 2*polar); polar-ratio 27x54 was limit for 2:1 grids",
+    "also_accepted": [
+      {"grid": "26x54", "faces": 2884, "range": 0.13735867922413822},
+      {"grid": "26x56", "faces": 2982, "range": 0.13737880812187233}
+    ],
+    "26x50_52": "rejected on support_function_edge_hull (stable exposure or crease tent)"
+  },
+  "best": {
+    "n_polar": 26,
+    "n_azimuth": 53,
+    "faces": 2840,
+    "accepted": true,
+    "range": 0.13735883627575338,
+    "finder_counts": {"stable": 1, "unstable": 1, "saddle": 0, "degenerate": 0},
+    "checker": "support_function_edge_hull",
+    "archived_json": "analytic/certified/few_face/alignclean_sparse_L0.60_p0.007_26x53.json",
+    "media_stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/certified-2840.stl"
+  }
+}

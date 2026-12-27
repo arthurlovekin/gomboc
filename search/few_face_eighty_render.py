@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -18,7 +19,8 @@ from search.few_face_eighty_work import EIGHTY_SEED, EIGHTY_TRIAL, cluster_point
 from search.few_face_polyhedron_search import counts
 
 MEDIA = Path("/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media")
-BEST_STL = Path(__file__).resolve().parents[1] / "results/few_face_polyhedra/strict_powell_80f_vertices.stl"
+OPT_STL = Path(__file__).resolve().parents[1] / "results/few_face_polyhedra/strict_powell_80f_vertices.stl"
+ORIG_STL = MEDIA / "eighty_face_trial37.stl"
 
 
 def rotation_stable_lowest(report: dict, contacts: dict[str, list[np.ndarray]]) -> Rotation:
@@ -30,13 +32,6 @@ def rotation_stable_lowest(report: dict, contacts: dict[str, list[np.ndarray]]) 
     down = stable - com
     down /= max(np.linalg.norm(down), 1e-12)
     rot = Rotation.align_vectors([np.array([0.0, 0.0, -1.0])], [down])[0]
-
-    def contact_zs(r: Rotation) -> list[tuple[str, int, float]]:
-        out = []
-        for kind, pts in contacts.items():
-            for i, p in enumerate(pts):
-                out.append((kind, i, float(r.apply(p)[2])))
-        return out
 
     unstable = contacts["unstable"][0] if contacts["unstable"] else None
     if unstable is not None and float(rot.apply(stable)[2]) > float(rot.apply(unstable)[2]):
@@ -135,37 +130,72 @@ def render_view(
     plt.close(fig)
 
 
-def main():
-    stl_path = BEST_STL if BEST_STL.is_file() else MEDIA / "eighty_face_trial37.stl"
+def render_mesh(
+    stl_path: Path,
+    front_png: Path,
+    back_png: Path,
+    *,
+    subtitle: str,
+    front_azim: float = -62,
+    back_azim: float = 42,
+):
     report = validate_stl(str(stl_path))
     contacts = cluster_points(report)
     c = counts(report)
     rot = rotation_stable_lowest(report, contacts)
-
-    stable_z = rot.apply(contacts["stable"][0])[2] if contacts["stable"] else None
-    others = []
-    for kind in ("unstable", "saddle"):
-        for p in contacts.get(kind, []):
-            others.append((kind, float(rot.apply(p)[2])))
-    print("orientation stable_z", stable_z, "others", others)
-
     tris = load_triangles(str(stl_path))
-    front = MEDIA / "eighty-face-saddle.png"
-    back = MEDIA / "eighty-face-saddle-back.png"
     meta = (
-        f"80-face hull (trial {EIGHTY_TRIAL}, seed {EIGHTY_SEED}) — radii-optimized\n"
+        f"80-face hull (trial {EIGHTY_TRIAL}, seed {EIGHTY_SEED}) — {subtitle}\n"
         f"eval.validator: S={c['S']} U={c['U']} saddles={c['saddle']} (stable lowest)"
     )
-    render_view(tris, contacts, rot, front, elev=24, azim=-62, title=meta)
-    render_view(tris, contacts, rot, back, elev=16, azim=48, title=meta + "\nalternate view (saddle + unstable)")
+    render_view(tris, contacts, rot, front_png, elev=-84, azim=front_azim, title=meta)
+    render_view(
+        tris,
+        contacts,
+        rot,
+        back_png,
+        elev=16,
+        azim=back_azim,
+        title=meta + "\nalternate view (both saddles)",
+    )
+    return c, rot, contacts
 
-    if BEST_STL.is_file():
-        stl_media = MEDIA / "eighty_face_trial37_optimized.stl"
-        stl_media.write_bytes(BEST_STL.read_bytes())
 
-    print("stl", stl_path)
-    print("png", front, back)
-    print("counts", c)
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--original", action="store_true", help="Original trial-37 mesh (2 saddles)")
+    parser.add_argument("--optimized", action="store_true", help="Radii-optimized mesh (1 saddle)")
+    args = parser.parse_args()
+    if not args.original and not args.optimized:
+        args.optimized = True
+        args.original = True
+
+    if args.original:
+        if not ORIG_STL.is_file():
+            from search.few_face_eighty_work import regenerate_eighty_face
+
+            path, _ = regenerate_eighty_face()
+            ORIG_STL.write_bytes(path.read_bytes())
+        c, rot, contacts = render_mesh(
+            ORIG_STL,
+            MEDIA / "eighty-face-original.png",
+            MEDIA / "eighty-face-original-back.png",
+            subtitle="original search mesh",
+            front_azim=-25,
+            back_azim=155,
+        )
+        print("original", c, "saddle_pts", len(contacts.get("saddle", [])))
+
+    if args.optimized:
+        stl = OPT_STL if OPT_STL.is_file() else MEDIA / "eighty_face_trial37_optimized.stl"
+        render_mesh(
+            stl,
+            MEDIA / "eighty-face-saddle.png",
+            MEDIA / "eighty-face-saddle-back.png",
+            subtitle="radii-optimized",
+        )
+        if OPT_STL.is_file():
+            (MEDIA / "eighty_face_trial37_optimized.stl").write_bytes(OPT_STL.read_bytes())
 
 
 if __name__ == "__main__":

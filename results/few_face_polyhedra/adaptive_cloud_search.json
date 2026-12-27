@@ -1,0 +1,23 @@
+{
+  "record_before": 2840,
+  "record_after": {
+    "convex_hull_triangles": 1490,
+    "name": "alignclean_adaptive_L0.60_p0.007_26x53_adaptive_tm0.43_cp5_ca5_d2",
+    "support_function_edge_hull": true,
+    "range": 0.14060094770094045,
+    "params": {
+      "base_grid": "26x53",
+      "crease_theta_margin_rad": 0.43,
+      "crease_polar_stride": 5,
+      "crease_azimuth_stride": 5,
+      "polar_rows_dropped_each_cap": 2
+    }
+  },
+  "region_precision": {
+    "crease_band": "Coarser stride (up to 5) inside an angular band around the crease still certifies; uniform fine sampling on the full grid was not required there.",
+    "polar_caps": "Stride-2 thinning on the top/bottom polar rows alone was rejected (crease tent / stable exposure). Removing the outer two polar rows per cap while coarsening the crease band still accepted.",
+    "mid_latitudes": "Full 26x53 sampling kept outside the crease mask."
+  },
+  "pole_only_stride2_cap3": {"faces": 2626, "accepted": false, "reason": "crease tent"},
+  "baseline_uniform_26x53": {"faces": 2840, "accepted": true, "range": 0.13735883627575338}
+}

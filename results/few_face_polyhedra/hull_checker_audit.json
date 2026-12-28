@@ -1,0 +1,594 @@
+{
+  "what_support_function_edge_hull_tests": "Convex hull of a dense smooth-surface cloud plus exterior crease anchor points. Acceptance uses HullSupport (smooth radial body + anchor support max), not the STL mesh. Requires: exactly one exposed smooth stable equilibrium; crease contact a single separated unstable anchor maximum; no foreign unstable anchors or crease endpoints; tent scan clean; stable well / neighborhood-rise floors unless stable sits on crease. finder_counts count exposed smooth-body equilibria from Gauss map, not mesh vertex clusters.",
+  "render_stable_marker": "Views plot the smooth-body stable point from surface_derivatives(exposed_smooth_equilibria[0]), rotated stable-side-down. That point need not be a hull vertex; anchor-only shells leave a gap between the smooth stable and the thin crease hull.",
+  "hulls": [
+    {
+      "label": "3202",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/certified-3202.stl",
+      "raw_triangles": 3202,
+      "coplanar_merged_faces": 3202,
+      "vertices": 1603,
+      "mesh_equilibria": {
+        "passed": false,
+        "convex": true,
+        "reasons": [
+          "clustered equilibria are S=9 U=10, need S=1 U=1"
+        ],
+        "S": 9,
+        "U": 10,
+        "saddle": 60,
+        "cluster_detail": [
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          }
+        ]
+      },
+      "mono_monostatic_polyhedron": "No: mesh gives S=9, U=10, saddle=60 (clustered eval.validator)."
+    },
+    {
+      "label": "364",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/certified-364.stl",
+      "raw_triangles": 364,
+      "coplanar_merged_faces": 364,
+      "vertices": 184,
+      "mesh_equilibria": {
+        "passed": false,
+        "convex": true,
+        "reasons": [
+          "clustered equilibria are S=2 U=3, need S=1 U=1"
+        ],
+        "S": 2,
+        "U": 3,
+        "saddle": 25,
+        "cluster_detail": [
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          }
+        ]
+      },
+      "mono_monostatic_polyhedron": "No: mesh gives S=2, U=3, saddle=25 (clustered eval.validator).",
+      "edge_checker_audit": {
+        "checker": "support_function_edge_hull",
+        "support_function_edge_hull_accepted": true,
+        "finder_counts_smooth_exposed": {
+          "stable": 1,
+          "unstable": 1,
+          "saddle": 0,
+          "degenerate": 0
+        },
+        "stable_contact_smooth": true,
+        "stable_neighborhood_support_gap": [
+          -0.11196360654074589,
+          -0.11679267035092966,
+          -0.12111711974536477,
+          -0.1056836744269809
+        ],
+        "smooth_stable_point": [
+          -0.11466486034258862,
+          0.9123023477053588,
+          -0.182176239538875
+        ],
+        "hull_vertex_count": 184,
+        "support_along_stable_normal_smooth_minus_hull_max_dot": -0.7552295504338078,
+        "note_gap": "Negative gap: smooth stable lies outside hull support (shell interior to smooth body at stable pole).",
+        "min_distance_smooth_point_to_hull_vertex_rest_frame": 0.3952409382899601
+      }
+    },
+    {
+      "label": "318",
+      "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/certified-318.stl",
+      "raw_triangles": 318,
+      "coplanar_merged_faces": 318,
+      "vertices": 161,
+      "mesh_equilibria": {
+        "passed": false,
+        "convex": true,
+        "reasons": [
+          "clustered equilibria are S=4 U=2, need S=1 U=1"
+        ],
+        "S": 4,
+        "U": 2,
+        "saddle": 4,
+        "cluster_detail": [
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "unstable",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "saddle",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          },
+          {
+            "type": "stable",
+            "members": null
+          }
+        ]
+      },
+      "mono_monostatic_polyhedron": "No: mesh gives S=4, U=2, saddle=4 (clustered eval.validator).",
+      "edge_checker_audit": {
+        "checker": "support_function_edge_hull",
+        "support_function_edge_hull_accepted": true,
+        "finder_counts_smooth_exposed": {
+          "stable": 1,
+          "unstable": 0,
+          "saddle": 0,
+          "degenerate": 0
+        },
+        "stable_contact_smooth": true,
+        "stable_neighborhood_support_gap": [
+          -0.18074601575720473,
+          -0.18079504778775557,
+          -0.21452646122530294,
+          -0.2145846169817558
+        ],
+        "smooth_stable_point": [
+          0.6761948294196111,
+          0.6423836474098231,
+          -2.074739998928885e-05
+        ],
+        "hull_vertex_count": 161,
+        "support_along_stable_normal_smooth_minus_hull_max_dot": -0.6003126549093016,
+        "note_gap": "Negative gap: smooth stable lies outside hull support (shell interior to smooth body at stable pole).",
+        "min_distance_smooth_point_to_hull_vertex_rest_frame": 0.9382832661424062
+      }
+    }
+  ]
+}

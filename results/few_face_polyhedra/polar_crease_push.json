@@ -2,8 +2,11 @@
   "record_before": 384,
   "range_qualified_record": {
     "note": "Fewest faces with support_function_edge_hull accepted AND certificate radius range >= 0.10 (Arthur print-spread gate). Anchor-only hull at 318 faces is accepted but range ~0.035.",
-    "raw_triangles": 364,
-    "range": 0.14486662695331376
+    "raw_triangles": 324,
+    "range": 0.144866515653749,
+    "name": "alignclean_adaptive_L0.60_p0.007_26x53_crease141_tm0.45_cp7_ca7_d4_cap9a3_cps3_m3_mp1",
+    "crease_sample_count": 141,
+    "prior_364": {"raw_triangles": 364, "range": 0.14486662695331376}
   },
   "record_after": {
     "raw_triangles": 364,

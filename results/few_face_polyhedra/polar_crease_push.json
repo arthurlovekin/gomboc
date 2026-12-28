@@ -1,6 +1,25 @@
 {
-  "record_before": 510,
+  "record_before": 384,
   "record_after": {
+    "raw_triangles": 364,
+    "coplanar_merged_eval_tol": 364,
+    "coplanar_merged_tight_tol": 364,
+    "support_function_edge_hull": true,
+    "range": 0.14486662695331376,
+    "name": "alignclean_adaptive_L0.60_p0.007_26x53_adaptive_tm0.45_cp7_ca7_d4_cap9a3_cps3_m2_mp1",
+    "params": {
+      "theta_margin": 0.45,
+      "crease_polar_stride": 7,
+      "crease_azimuth_stride": 7,
+      "polar_rows_dropped": 4,
+      "cap_depth_polar_rows": 9,
+      "cap_azimuth_bins": 3,
+      "cap_polar_stride": 3,
+      "mid_azimuth_stride": 2,
+      "mid_polar_stride": 1
+    }
+  },
+  "prior_record_384": {
     "raw_triangles": 384,
     "coplanar_merged_eval_tol": 384,
     "coplanar_merged_tight_tol": 384,

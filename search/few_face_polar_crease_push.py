@@ -54,6 +54,7 @@ def build_cloud(
     cap_azimuth: int,
     cap_polar_stride: int = 1,
     mid_azimuth_stride: int = 1,
+    mid_polar_stride: int = 1,
 ) -> np.ndarray:
     crease = crease_band_masks(NP, NA, samples, theta_margin=theta_margin)
     ps = np.ones(NP, dtype=int)
@@ -76,6 +77,9 @@ def build_cloud(
         if in_cap and cap_polar_stride > 1:
             cap_ip = ip if ip < cap_depth else (NP - 1 - ip)
             if cap_ip % cap_polar_stride != 0:
+                continue
+        if not in_cap and mid_polar_stride > 1 and not crease[ip].any():
+            if ip % mid_polar_stride != 0:
                 continue
         ps_i = int(ps[ip])
         for it, t in enumerate(theta_all):
@@ -105,10 +109,11 @@ def trial(body, samples, anchors, **kwargs) -> dict:
     cloud = build_cloud(body, samples, **kwargs)
     mid = kwargs.get("mid_azimuth_stride", 1)
     cps = kwargs.get("cap_polar_stride", 1)
+    mps = kwargs.get("mid_polar_stride", 1)
     tag = (
         f"p26x53_tm{kwargs['theta_margin']}_cp{kwargs['cp']}_ca{kwargs['ca']}"
         f"_d{kwargs['polar_drop']}_cap{kwargs['cap_depth']}a{kwargs['cap_azimuth']}"
-        f"_cps{cps}_m{mid}"
+        f"_cps{cps}_m{mid}_mp{mps}"
     )
     row = evaluate_cloud(body, samples, anchors, cloud, tag)
     points = row["points"]

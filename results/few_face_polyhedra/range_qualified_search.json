@@ -1,0 +1,35 @@
+{
+  "range_min": 0.1,
+  "record_faces_range_qualified": 364,
+  "base_record": {
+    "faces": 364,
+    "range": 0.14486662695331376,
+    "accepted": true,
+    "params": {
+      "theta_margin": 0.45,
+      "crease_polar_stride": 7,
+      "crease_azimuth_stride": 7,
+      "polar_rows_dropped": 4,
+      "cap_depth_polar_rows": 9,
+      "cap_azimuth_bins": 3,
+      "cap_polar_stride": 3,
+      "mid_azimuth_stride": 3,
+      "mid_polar_stride": 1
+    }
+  },
+  "anchor_only_checker_accepted_low_range": {
+    "faces": 318,
+    "range": 0.03523275461404741,
+    "accepted": true,
+    "note": "Not Arthur print-spread record (range < 0.10)."
+  },
+  "search_below_364_with_range_min": {
+    "hull_face_buckets_seen": {
+      "360": 248,
+      "362": 594
+    },
+    "trials_completed_partial": 170,
+    "qualified_below_364": [],
+    "pattern": "Many hulls at 360\u2013362 have radius range \u2265 0.10 but support_function_edge_hull accepted=false (stable exposure / crease tent). No beat of 364 in partial or targeted scans."
+  }
+}

@@ -1,32 +1,21 @@
-"""Exact polyhedron equilibria on merged-face mesh contacts (no cluster merging)."""
+"""Polyhedron gömböc check via geometric support tests on welded mesh."""
 
 from __future__ import annotations
 
-from collections import Counter
-
 import numpy as np
 
-from eval.classify import classify_contacts
-from eval.contacts import _coplanar_face_groups, find_contacts
+from eval.contacts import _coplanar_face_groups
 from eval.geometry import face_normals, is_convex, is_watertight_manifold, mass_properties
 from eval.mesh_io import load_triangles
 from eval.tolerances import scaled_tolerances
 from eval.topology import weld_mesh
 
-
-def blocking_degenerate(contact) -> bool:
-    """True if degeneracy should block counting this equilibrium.
-
-    Vertex contacts are always flagged degenerate in find_contacts (NNLS
-    formulation); the unique unstable vertex equilibrium still counts.
-    """
-    if contact.kind == "vertex":
-        return False
-    return bool(contact.degenerate)
-
-
-def kinematic_type(contact) -> str:
-    return {"face": "stable", "vertex": "unstable", "edge": "saddle"}[contact.kind]
+from search.polyhedral_support_equilibria import (
+    max_point_mesh_error,
+    poincare_hopf,
+    support_counts,
+    support_equilibria,
+)
 
 
 def merged_face_count(welded, contact_tol: float) -> int:
@@ -41,7 +30,7 @@ def com_radius_range(vertices: np.ndarray, com: np.ndarray) -> float:
 
 
 def exact_polyhedral_report(stl_path: str, *, range_min: float = 0.10) -> dict:
-    """Per-contact classification on coplanar-merged faces (find_contacts)."""
+    """Support-test equilibrium counts on coplanar-merged face mesh."""
     tris = load_triangles(stl_path)
     prelim = scaled_tolerances(tris.reshape(-1, 3))
     welded = weld_mesh(tris, prelim["weld"])
@@ -52,61 +41,39 @@ def exact_polyhedral_report(stl_path: str, *, range_min: float = 0.10) -> dict:
     volume, com = mass_properties(tris)
     com = np.asarray(com, dtype=np.float64)
 
-    contacts = []
-    types = []
+    equilibria = []
+    counts = {"S": 0, "U": 0, "saddle": 0}
+    mesh_err = 0.0
+    ph = 0
     if watertight and convex:
-        contacts = find_contacts(welded, com, tol)
-        types = classify_contacts(contacts, welded, com, scaled["height"])
-
-    active = [
-        (c, types[i])
-        for i, c in enumerate(contacts)
-        if not blocking_degenerate(c)
-    ]
-    classified = Counter(t for _, t in active)
-    kinematic = Counter(kinematic_type(c) for c, _ in active)
-
-    blocking_deg = [
-        {
-            "kind": c.kind,
-            "index": int(c.index),
-            "classified": types[i],
-            "degenerate": True,
-            "point": c.point.tolist(),
-            "face_indices": list(c.face_indices) if c.face_indices else [],
-        }
-        for i, c in enumerate(contacts)
-        if blocking_degenerate(c)
-    ]
+        equilibria = support_equilibria(welded, com, tol)
+        counts = support_counts(equilibria)
+        mesh_err = max_point_mesh_error(welded, equilibria, tol)
+        ph = poincare_hopf(counts)
 
     per_contact = [
         {
-            "kind": c.kind,
-            "index": int(c.index),
-            "classified": t,
-            "kinematic": kinematic_type(c),
-            "degenerate_flag": bool(c.degenerate),
-            "blocking_degenerate": blocking_degenerate(c),
-            "point": c.point.tolist(),
+            "kind": e.feature,
+            "index": int(e.index),
+            "classified": e.kind,
+            "point": e.point.tolist(),
+            "merged_face_ids": list(e.merged_face_ids) if e.merged_face_ids else [],
         }
-        for c, t in zip(contacts, types)
+        for e in equilibria
     ]
 
     raw_faces = int(welded.faces.shape[0])
     merged = merged_face_count(welded, tol)
     rng = com_radius_range(welded.vertices, com)
 
-    S = classified.get("stable", 0)
-    U = classified.get("unstable", 0)
-    Sa = classified.get("saddle", 0)
-
     strict = bool(
         convex
         and watertight
-        and S == 1
-        and U == 1
-        and Sa == 0
-        and len(blocking_deg) == 0
+        and counts["S"] == 1
+        and counts["U"] == 1
+        and counts["saddle"] == 0
+        and ph == 2
+        and mesh_err <= max(tol, 1e-9) * 8.0
         and rng >= range_min
     )
 
@@ -119,21 +86,19 @@ def exact_polyhedral_report(stl_path: str, *, range_min: float = 0.10) -> dict:
         "raw_triangles": raw_faces,
         "coplanar_merged_faces": merged,
         "range": rng,
-        "exact_classified": {"S": S, "U": U, "saddle": Sa},
-        "kinematic_on_active_contacts": {
-            "S": kinematic.get("stable", 0),
-            "U": kinematic.get("unstable", 0),
-            "saddle": kinematic.get("saddle", 0),
-        },
-        "n_contacts_total": len(contacts),
-        "n_active_contacts": len(active),
-        "blocking_degenerate_contacts": blocking_deg,
-        "per_contact": per_contact,
+        "support_counts": counts,
+        "exact_classified": counts,
+        "poincare_hopf_S_minus_saddle_plus_U": ph,
+        "max_equilibrium_mesh_error": mesh_err,
+        "n_equilibria": len(equilibria),
+        "per_equilibrium": per_contact,
         "strict_poly_gomboc": strict,
         "success_test": (
-            "classify_contacts on each find_contacts equilibrium (merged coplanar faces); "
-            "count S/U/saddle without cluster_contacts merging. "
-            "blocking_degenerate excludes only face/edge contacts flagged degenerate."
+            "Geometric support enumeration on welded convex mesh: each coplanar-merged "
+            "face (stable if COM orthogonal projection lies strictly inside the face "
+            "polygon), each edge (saddle if foot of perpendicular is interior), each "
+            "vertex (unstable if the plane through the vertex with normal unit(vertex−COM) "
+            "has the whole vertex set on one side). No classify_contacts or find_contacts."
         ),
     }
 

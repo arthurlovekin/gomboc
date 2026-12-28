@@ -32,7 +32,9 @@ def exact_cost(r: dict) -> float:
     cost = 12000.0 * ex["saddle"]
     cost += 400.0 * (abs(ex["S"] - 1) + abs(ex["U"] - 1))
     cost += 3500.0 * max(0.0, RANGE_MIN - r["range"])
-    cost += 800.0 * len(r.get("blocking_degenerate_contacts") or [])
+    if r.get("poincare_hopf_S_minus_saddle_plus_U") != 2:
+        cost += 9000.0
+    cost += 6000.0 * float(r.get("max_equilibrium_mesh_error") or 0.0)
     return cost
 
 
@@ -155,24 +157,53 @@ def random_hunt(n_trials: int = 1200, seed: int = 2828) -> dict | None:
 
 
 def render_strict(stl: Path, r: dict, png: Path):
-    from eval.validator import validate_stl
-    from search.few_face_poly_gomboc_search import render_stable_down
+    import matplotlib
 
-    rep = validate_stl(str(stl))
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+
+    from eval.mesh_io import load_triangles
+    from eval.tolerances import scaled_tolerances
+    from eval.topology import weld_mesh
+
+    tris = load_triangles(str(stl))
+    welded = weld_mesh(tris, scaled_tolerances(tris.reshape(-1, 3))["weld"])
+    com = np.asarray(r["com"], dtype=np.float64)
+    stable_pt = unstable_pt = None
+    for row in r.get("per_equilibrium") or []:
+        pt = np.asarray(row["point"], dtype=np.float64)
+        if row["classified"] == "stable":
+            stable_pt = pt
+        elif row["classified"] == "unstable":
+            unstable_pt = pt
+    fig = plt.figure(figsize=(10, 9))
+    ax = fig.add_subplot(111, projection="3d")
+    polys = Poly3DCollection(welded.vertices[welded.faces], alpha=0.9, linewidths=0.2, edgecolor="#222")
+    polys.set_facecolor("#9ecae1")
+    ax.add_collection3d(polys)
+    if stable_pt is not None:
+        ax.scatter(*stable_pt, c="green", s=160, depthshade=False, zorder=5)
+    if unstable_pt is not None:
+        ax.scatter(*unstable_pt, c="red", s=140, marker="^", depthshade=False, zorder=5)
+    if stable_pt is not None:
+        view = stable_pt - com
+        ax.view_init(elev=18, azim=float(np.degrees(np.arctan2(view[1], view[0]))))
+    sc = r["support_counts"]
     title = (
-        f"strict poly gömböc {r['coplanar_merged_faces']} merged faces "
-        f"exact S={r['exact_classified']['S']} U={r['exact_classified']['U']} "
-        f"range={r['range']:.3f}"
+        f"support-test gömböc S={sc['S']} U={sc['U']} saddle={sc['saddle']} "
+        f"{r['coplanar_merged_faces']} merged faces range={r['range']:.3f}"
     )
-    render_stable_down(stl, rep, png, title)
+    ax.set_title(title)
+    ax.set_box_aspect([1, 1, 1])
+    png.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(png, dpi=150, bbox_inches="tight")
+    plt.close(fig)
 
 
 def main():
     baseline_plane = metrics_from_stl(OUT / "plane_de_17_28f.stl")
-    media_opt = Path("/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/eighty_face_trial37_optimized.stl")
-    baseline_80 = (
-        metrics_from_stl(media_opt) if media_opt.is_file() else metrics_from_stl(OUT / "eighty_face_trial37.stl")
-    )
+    baseline_80 = metrics_from_stl(OUT / "eighty_face_trial37_optimized.stl")
 
     plane_best = plane_hunt(17, maxiter=48)
     plane_alt = plane_hunt(19, maxiter=40, seed=19028)
@@ -190,7 +221,15 @@ def main():
 
     if best_strict:
         stl = Path(best_strict["stl"])
-        render_strict(stl, best_strict, MEDIA / f"poly-gomboc-exact-{best_strict['coplanar_merged_faces']}f.png")
+        canonical = OUT / f"poly_strict_gomboc_{best_strict['coplanar_merged_faces']}mf.stl"
+        if stl.is_file() and stl.resolve() != canonical.resolve():
+            canonical.write_bytes(stl.read_bytes())
+        stl = canonical
+        best_strict["stl"] = str(canonical)
+        best_strict["path"] = str(canonical)
+        render_strict(
+            stl, best_strict, MEDIA / f"poly-gomboc-support-{best_strict['coplanar_merged_faces']}mf.png"
+        )
         best_strict["recheck"] = metrics_from_stl(stl)
 
     summary = {

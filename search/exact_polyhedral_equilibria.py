@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from eval.contacts import _coplanar_face_groups
-from eval.geometry import face_normals, is_convex, is_watertight_manifold, mass_properties
+from eval.geometry import face_normals, is_convex, is_watertight_manifold, mass_properties_welded
 from eval.mesh_io import load_triangles
 from eval.tolerances import scaled_tolerances
 from eval.topology import weld_mesh
@@ -38,7 +38,7 @@ def exact_polyhedral_report(stl_path: str, *, range_min: float = 0.10) -> dict:
     tol = scaled["contact"]
     watertight = is_watertight_manifold(welded)
     convex = is_convex(welded, tol)
-    volume, com = mass_properties(tris)
+    volume, com = mass_properties_welded(welded)
     com = np.asarray(com, dtype=np.float64)
 
     equilibria = []
@@ -66,6 +66,16 @@ def exact_polyhedral_report(stl_path: str, *, range_min: float = 0.10) -> dict:
     merged = merged_face_count(welded, tol)
     rng = com_radius_range(welded.vertices, com)
 
+    com_clearance = 0.0
+    if equilibria:
+        stable_rows = [e for e in equilibria if e.kind == "stable"]
+        if stable_rows and watertight:
+            row = stable_rows[0]
+            face_i = int(min(row.merged_face_ids)) if row.merged_face_ids else int(row.index)
+            n_out = face_normals(welded)[face_i]
+            stable_pt = row.point
+            com_clearance = float(-np.dot(com - stable_pt, n_out))
+
     strict = bool(
         convex
         and watertight
@@ -75,6 +85,7 @@ def exact_polyhedral_report(stl_path: str, *, range_min: float = 0.10) -> dict:
         and ph == 2
         and mesh_err <= max(tol, 1e-9) * 8.0
         and rng >= range_min
+        and com_clearance >= max(tol * 8.0, 1e-6)
     )
 
     return {
@@ -94,12 +105,13 @@ def exact_polyhedral_report(stl_path: str, *, range_min: float = 0.10) -> dict:
         "per_equilibrium": per_contact,
         "strict_poly_gomboc": strict,
         "success_test": (
-            "Geometric support enumeration on welded convex mesh: each coplanar-merged "
-            "face (stable if COM orthogonal projection lies strictly inside the face "
-            "polygon), each edge (saddle if foot of perpendicular is interior), each "
-            "vertex (unstable if the plane through the vertex with normal unit(vertex−COM) "
-            "has the whole vertex set on one side). No classify_contacts or find_contacts."
+            "Geometric support enumeration on welded convex mesh with COM from "
+            "mass_properties_welded (per-face outward orientation). Each coplanar-merged "
+            "face, edge, and vertex tested as documented in polyhedral_support_equilibria. "
+            "No classify_contacts or find_contacts."
         ),
+        "com_source": "mass_properties_welded",
+        "com_clearance_above_stable_face": com_clearance,
     }
 
 

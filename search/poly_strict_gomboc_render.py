@@ -79,12 +79,37 @@ def _yaw_rotation(yaw_rad: float) -> np.ndarray:
 
 
 def _camera_position_from_view(elev_deg: float, azim_deg: float, dist: float = 2.0) -> np.ndarray:
+    """Match Matplotlib 3D default camera on +z axis before view_init rotation."""
     elev = np.radians(elev_deg)
     azim = np.radians(azim_deg)
-    x = dist * np.cos(elev) * np.cos(azim)
-    y = dist * np.cos(elev) * np.sin(azim)
+    # eye position in axes coordinates (same convention as mplot3d.proj3d).
+    x = dist * np.cos(elev) * np.sin(azim)
+    y = -dist * np.cos(elev) * np.cos(azim)
     z = dist * np.sin(elev)
     return np.array([x, y, z], dtype=np.float64)
+
+
+def _eye_world(ax, focal: np.ndarray) -> np.ndarray:
+    elev = float(ax.elev)
+    azim = float(ax.azim)
+    dist = float(np.linalg.norm(ax.get_xlim3d()[1] - ax.get_xlim3d()[0]))
+    dist = max(dist * 1.8, 2.0)
+    return focal + _camera_position_from_view(elev, azim, dist=dist)
+
+
+def _marker_visible_normal(
+    eye: np.ndarray,
+    point: np.ndarray,
+    outward: np.ndarray,
+    *,
+    graze_tol: float = 0.08,
+) -> bool:
+    """True when the camera sees the outward side of the supporting feature."""
+    v = eye - point
+    n = float(np.linalg.norm(v))
+    if n <= 1e-12:
+        return True
+    return float(np.dot(v / n, outward)) > graze_tol
 
 
 def _ray_triangle(
@@ -127,7 +152,7 @@ def _marker_visible(
     for fi in range(faces.shape[0]):
         ia, ib, ic = faces[fi]
         t = _ray_triangle(eye, direction, verts[ia], verts[ib], verts[ic])
-        if t is not None and t < dist - 1e-4:
+        if t is not None and t < dist - 2.5e-3:
             blocked = True
             break
     return not blocked
@@ -182,10 +207,16 @@ def render_views(
 
     outputs = {}
     center = stable_r.copy()
+    # Stable face horizontal (outward normal ≈ −Z). Front/back at moderate elevation
+    # so the bottom stable patch and top unstable vertex can both face the camera.
     views_cfg = (
-        ("stable-down-front", 0.0, -28.0),
-        ("stable-down-back", 180.0, -28.0),
+        ("stable-down-front", 0.0, -16.0),
+        ("stable-down-back", 180.0, -16.0),
     )
+    n_out_r = transform(n_out.reshape(1, 3))[0]
+    unstable_out = _unit(unstable_pt - com)
+    unstable_out_r = transform(unstable_out.reshape(1, 3))[0]
+
     for label, azim_off, elev in views_cfg:
         fig = plt.figure(figsize=(10, 9))
         ax = fig.add_subplot(111, projection="3d")
@@ -206,29 +237,30 @@ def render_views(
         ax.set_zlabel("z")
         ax.set_title(f"{title_base}\n{label.replace('-', ' ')}")
 
-        extent = float(np.max(lims[1] - lims[0]))
-        dist = max(2.5, extent * 3.0)
-        eye = mid + _camera_position_from_view(elev, azim, dist=dist)
+        fig.canvas.draw()
+        eye = _eye_world(ax, mid)
 
-        if _marker_visible(eye, stable_r, center, verts, faces):
+        show_stable = _marker_visible_normal(eye, stable_r, n_out_r)
+        if show_stable and _marker_visible(eye, stable_r, center, verts, faces):
             ax.scatter(
                 stable_r[0],
                 stable_r[1],
                 stable_r[2],
                 c="#00aa00",
-                s=200,
+                s=220,
                 depthshade=False,
                 edgecolors="#003300",
                 linewidths=1.2,
                 zorder=10,
             )
-        if _marker_visible(eye, unstable_r, center, verts, faces):
+        show_unstable = _marker_visible_normal(eye, unstable_r, unstable_out_r)
+        if show_unstable and _marker_visible(eye, unstable_r, center, verts, faces):
             ax.scatter(
                 unstable_r[0],
                 unstable_r[1],
                 unstable_r[2],
                 c="#cc0000",
-                s=180,
+                s=190,
                 marker="^",
                 depthshade=False,
                 edgecolors="#440000",

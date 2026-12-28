@@ -17,13 +17,45 @@ def mass_properties(triangles: np.ndarray):
     return abs(volume), com
 
 
+def mass_properties_welded(welded) -> tuple[float, np.ndarray]:
+    """Volume and COM from a welded manifold with per-face outward orientation.
+
+    STL exports may list triangles with mixed winding. Propagate a consistent
+    orientation on each face using the vertex centroid as an outward reference,
+    then integrate signed elementary tetrahedra.
+    """
+    vertices = welded.vertices
+    faces = welded.faces
+    if faces.shape[0] == 0:
+        raise ValueError("could not compute volume or COM")
+    centroid = vertices.mean(axis=0)
+    signed_total = 0.0
+    com = np.zeros(3, dtype=np.float64)
+    for fi in range(faces.shape[0]):
+        a = vertices[int(faces[fi, 0])]
+        b = vertices[int(faces[fi, 1])]
+        c = vertices[int(faces[fi, 2])]
+        normal = np.cross(b - a, c - a)
+        if float(np.dot(normal, (a + b + c) / 3.0 - centroid)) < 0.0:
+            b, c = c, b
+        signed = float(np.dot(a, np.cross(b, c)) / 6.0)
+        signed_total += signed
+        com += signed * (a + b + c) / 4.0
+    if not np.isfinite(signed_total) or abs(signed_total) < 1e-18:
+        raise ValueError("could not compute volume or COM")
+    com = np.asarray(com / signed_total, dtype=np.float64)
+    if not np.all(np.isfinite(com)):
+        raise ValueError("could not compute volume or COM")
+    return abs(float(signed_total)), com
+
+
 def face_normals(welded) -> np.ndarray:
     v = welded.vertices
     f = welded.faces
     normals = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
     lengths = np.linalg.norm(normals, axis=1, keepdims=True)
     normals = normals / lengths
-    volume_sign, com = mass_properties(v[f])
+    _volume, com = mass_properties_welded(welded)
     inward = np.sum(normals * (com - v[f[:, 0]]), axis=1)
     normals[inward > 0] *= -1.0
     return normals

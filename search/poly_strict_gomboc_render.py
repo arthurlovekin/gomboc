@@ -174,9 +174,10 @@ def render_views(
 
     azim_base = float(np.degrees(-yaw))
     sc = report["support_counts"]
+    mf = report["coplanar_merged_faces"]
     title_base = (
         f"support gömböc S={sc['S']} U={sc['U']} saddle={sc['saddle']} "
-        f"9 merged faces range={report['range']:.3f}"
+        f"{mf} merged faces range={report['range']:.3f}"
     )
 
     outputs = {}

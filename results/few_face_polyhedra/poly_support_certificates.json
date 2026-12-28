@@ -1,0 +1,19 @@
+{
+  "status": "withdrawn_false_positives",
+  "reason": "Raw STL triangle winding was inconsistent; COM from unsigned/raw signed volume sat inside a face, yielding fake S=1 U=1 saddle=0.",
+  "fix": "eval.geometry.mass_properties_welded orients each welded face outward from the vertex centroid before volume integration; exact_polyhedral_report uses it for COM.",
+  "withdrawn_media_stls": [
+    "poly_strict_gomboc_9mf.stl",
+    "poly-lowest-8mf.stl",
+    "poly-spiky-8mf.stl",
+    "poly-round-9mf.stl"
+  ],
+  "recheck_with_oriented_com": {
+    "poly_strict_gomboc_9mf.stl": {"S": 8, "U": 10, "saddle": 16, "range": 0.567, "volume": 13.777},
+    "poly-lowest-8mf.stl": {"S": 5, "U": 8, "saddle": 11, "range": 0.561},
+    "poly-spiky-8mf.stl": {"S": 5, "U": 3, "saddle": 6, "range": 0.717},
+    "poly-round-9mf.stl": {"S": 6, "U": 7, "saddle": 11, "range": 0.473}
+  },
+  "lowest_verified_faces": null,
+  "upper_bound_faces": null
+}

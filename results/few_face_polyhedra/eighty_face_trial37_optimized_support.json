@@ -1,0 +1,147 @@
+{
+  "path": "results/few_face_polyhedra/eighty_face_trial37_optimized.stl",
+  "watertight": true,
+  "convex": true,
+  "volume": 0.12611788701551702,
+  "com": [
+    -0.24144351407404469,
+    0.6870598307123399,
+    0.5638065977017722
+  ],
+  "raw_triangles": 80,
+  "coplanar_merged_faces": 80,
+  "range": 0.9330119304801,
+  "support_counts": {
+    "S": 3,
+    "U": 3,
+    "saddle": 4
+  },
+  "exact_classified": {
+    "S": 3,
+    "U": 3,
+    "saddle": 4
+  },
+  "poincare_hopf_S_minus_saddle_plus_U": 2,
+  "max_equilibrium_mesh_error": 1.1102230246251565e-16,
+  "n_equilibria": 10,
+  "per_equilibrium": [
+    {
+      "kind": "face",
+      "index": 2,
+      "classified": "stable",
+      "point": [
+        -0.24172376552433897,
+        0.7073856066251057,
+        0.6167553281713648
+      ],
+      "merged_face_ids": [
+        2
+      ]
+    },
+    {
+      "kind": "face",
+      "index": 13,
+      "classified": "stable",
+      "point": [
+        0.46915556988104995,
+        -0.7186911562802798,
+        -0.12350915940875473
+      ],
+      "merged_face_ids": [
+        13
+      ]
+    },
+    {
+      "kind": "face",
+      "index": 59,
+      "classified": "stable",
+      "point": [
+        0.44502010153175536,
+        -0.5173071535953011,
+        -0.4278714562027244
+      ],
+      "merged_face_ids": [
+        59
+      ]
+    },
+    {
+      "kind": "edge",
+      "index": 1,
+      "classified": "saddle",
+      "point": [
+        0.46625800291217573,
+        -0.7344492875529787,
+        -0.09427514294964427
+      ],
+      "merged_face_ids": []
+    },
+    {
+      "kind": "edge",
+      "index": 29,
+      "classified": "saddle",
+      "point": [
+        0.458198815416838,
+        -0.682267149558361,
+        -0.20933425868036518
+      ],
+      "merged_face_ids": []
+    },
+    {
+      "kind": "edge",
+      "index": 94,
+      "classified": "saddle",
+      "point": [
+        0.39020338631744966,
+        -0.32648040031580045,
+        -0.6975710031888207
+      ],
+      "merged_face_ids": []
+    },
+    {
+      "kind": "edge",
+      "index": 97,
+      "classified": "saddle",
+      "point": [
+        0.5388680978440977,
+        -0.458109451693536,
+        -0.4348016517680921
+      ],
+      "merged_face_ids": []
+    },
+    {
+      "kind": "vertex",
+      "index": 7,
+      "classified": "unstable",
+      "point": [
+        -0.6782718760456883,
+        -0.824284688378494,
+        -0.8326252600319144
+      ],
+      "merged_face_ids": []
+    },
+    {
+      "kind": "vertex",
+      "index": 17,
+      "classified": "unstable",
+      "point": [
+        0.6430536235598745,
+        -0.5953260868979454,
+        -0.19603589822301826
+      ],
+      "merged_face_ids": []
+    },
+    {
+      "kind": "vertex",
+      "index": 37,
+      "classified": "unstable",
+      "point": [
+        0.42619360769682324,
+        -0.3097125001480859,
+        -0.6930218734398927
+      ],
+      "merged_face_ids": []
+    }
+  ],
+  "strict_poly_gomboc": false,
+  "success_test": "Geometric support enumeration on welded convex mesh: each coplanar-merged face (stable if COM orthogonal projection lies strictly inside the face polygon), each edge (saddle if foot of perpendicular is interior), each vertex (unstable if the plane through the vertex with normal unit(vertex\u2212COM) has the whole vertex set on one side). No classify_contacts or find_contacts."
+}

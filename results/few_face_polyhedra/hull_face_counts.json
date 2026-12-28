@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/certified-2840.stl",
+    "raw_triangles": 2840,
+    "coplanar_merged_faces": 2840,
+    "merged_face_vertex_counts_min_max": [
+      3,
+      3
+    ],
+    "weld_tol": 3.4995858725810962e-09,
+    "contact_tol": 3.499585872581096e-08
+  },
+  {
+    "path": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/certified-2994.stl",
+    "raw_triangles": 2994,
+    "coplanar_merged_faces": 2994,
+    "merged_face_vertex_counts_min_max": [
+      3,
+      3
+    ],
+    "weld_tol": 3.498095822027967e-09,
+    "contact_tol": 3.498095822027967e-08
+  },
+  {
+    "path": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/certified-3202.stl",
+    "raw_triangles": 3202,
+    "coplanar_merged_faces": 3202,
+    "merged_face_vertex_counts_min_max": [
+      3,
+      3
+    ],
+    "weld_tol": 3.498041832729344e-09,
+    "contact_tol": 3.498041832729344e-08
+  },
+  {
+    "note": "constructor counts",
+    "grid": "26x53",
+    "convex_hull_simplices": 2840,
+    "support_function_edge_hull_accepted": true,
+    "range": 0.13735883627575338
+  }
+]

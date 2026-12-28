@@ -1,0 +1,65 @@
+{
+  "lowest_faces": 8,
+  "lowest": {
+    "stl": "results/few_face_polyhedra/poly_strict_8mf_plane11_s8040.stl",
+    "recheck_support": {
+      "S": 1,
+      "U": 1,
+      "saddle": 0
+    },
+    "coplanar_merged_faces": 8,
+    "range": 0.8745414976008773,
+    "com_height_above_stable_face": 0.026814093028723892,
+    "unstable_vertex_distance_from_com": 5.707335056582126,
+    "vertex_radius_cv": 0.5028379368901742,
+    "spike_ratio": 212.8483350329356,
+    "strict": true
+  },
+  "representatives": {
+    "spiky": {
+      "stl": "results/few_face_polyhedra/poly_strict_8mf_plane12_s8040.stl",
+      "recheck_support": {
+        "S": 1,
+        "U": 1,
+        "saddle": 0
+      },
+      "coplanar_merged_faces": 8,
+      "range": 0.9506620350014925,
+      "com_height_above_stable_face": 0.03443814935981994,
+      "unstable_vertex_distance_from_com": 9.361026033492093,
+      "vertex_radius_cv": 0.9829955219499333,
+      "spike_ratio": 271.82140177410037,
+      "strict": true
+    },
+    "rounder": {
+      "stl": "results/few_face_polyhedra/poly_strict_9mf_plane11_s9127.stl",
+      "recheck_support": {
+        "S": 1,
+        "U": 1,
+        "saddle": 0
+      },
+      "coplanar_merged_faces": 9,
+      "range": 0.8866291876412723,
+      "com_height_above_stable_face": 0.05946970397352378,
+      "unstable_vertex_distance_from_com": 4.576582416957687,
+      "vertex_radius_cv": 0.4549290171668311,
+      "spike_ratio": 76.95653603715945,
+      "strict": true
+    }
+  },
+  "media": {
+    "lowest": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/poly-lowest-8mf.stl",
+    "lowest_views": [
+      "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/poly-lowest-8mf-stable-down-front.png",
+      "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/poly-lowest-8mf-stable-down-back.png"
+    ],
+    "spiky_views": [
+      "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/poly-spiky-8mf-stable-down-front.png",
+      "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/poly-spiky-8mf-stable-down-back.png"
+    ],
+    "rounder_views": [
+      "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/poly-round-9mf-stable-down-front.png",
+      "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/poly-round-9mf-stable-down-back.png"
+    ]
+  }
+}

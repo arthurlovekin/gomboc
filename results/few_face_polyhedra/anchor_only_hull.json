@@ -1,0 +1,15 @@
+{
+  "record_before": 364,
+  "record_after": {
+    "raw_triangles": 318,
+    "vertices": 161,
+    "coplanar_merged_eval_tol": 318,
+    "coplanar_merged_tight_tol": 318,
+    "support_function_edge_hull": true,
+    "range": 0.03523275461404741,
+    "name": "alignclean_adaptive_L0.60_p0.007_26x53_anchors_only_L0.60_p0.007",
+    "construction": "Convex hull of full aligned-clean crease anchors (161 points); surface cloud empty."
+  },
+  "range_gate": "Checker accepted but radius range 0.03523 < 0.10; not the print-spread record (364 faces at range 0.14487).",
+  "note": "Any non-empty adaptive 26x53 cloud tested added hull vertices and >=364 triangles before acceptance failed below 362."
+}

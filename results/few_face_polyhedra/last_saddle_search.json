@@ -1,0 +1,42 @@
+{
+  "rechecked_utc": "2025-12-28T04:44:00Z",
+  "recheck_note": "eval.validator on winner STL: 80 facets, passed=true, convex=true, S=1, U=1, saddle=1 (not strict gömböc)",
+  "winner": {
+    "passed": true,
+    "convex": true,
+    "S": 1,
+    "U": 1,
+    "saddle": 1,
+    "reasons": [],
+    "stl": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/eighty_face_trial37_optimized.stl"
+  },
+  "anneal_best": {
+    "passed": true,
+    "convex": true,
+    "S": 1,
+    "U": 1,
+    "saddle": 1,
+    "reasons": []
+  },
+  "powell": {
+    "faces": 80,
+    "passed": true,
+    "convex": true,
+    "S": 1,
+    "U": 1,
+    "saddle": 1,
+    "reasons": []
+  },
+  "de": {
+    "faces": 80,
+    "passed": true,
+    "convex": true,
+    "S": 1,
+    "U": 1,
+    "saddle": 2,
+    "reasons": []
+  },
+  "support_function_edge_hull": "not applicable \u2014 requires analytic crease body + HullSupport, not a random convex hull",
+  "support_function_vertex_hull": "not applicable \u2014 requires helix vertex-poke analytic body",
+  "mesh_cert_with_saddle": "eval.validator passed allows saddle clusters; strict g\u00f6mb\u00f6c needs saddle=0; no repo checker certifies this polyhedron family"
+}

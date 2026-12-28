@@ -1,0 +1,73 @@
+{
+  "record_before": 384,
+  "range_qualified_record": {
+    "note": "Fewest faces with support_function_edge_hull accepted AND certificate radius range >= 0.10 (Arthur print-spread gate). Anchor-only hull at 318 faces is accepted but range ~0.035.",
+    "raw_triangles": 324,
+    "range": 0.144866515653749,
+    "name": "alignclean_adaptive_L0.60_p0.007_26x53_crease141_tm0.45_cp7_ca7_d4_cap9a3_cps3_m3_mp1",
+    "crease_sample_count": 141,
+    "prior_364": {"raw_triangles": 364, "range": 0.14486662695331376}
+  },
+  "record_after": {
+    "raw_triangles": 364,
+    "coplanar_merged_eval_tol": 364,
+    "coplanar_merged_tight_tol": 364,
+    "support_function_edge_hull": true,
+    "range": 0.14486662695331376,
+    "name": "alignclean_adaptive_L0.60_p0.007_26x53_adaptive_tm0.45_cp7_ca7_d4_cap9a3_cps3_m2_mp1",
+    "params": {
+      "theta_margin": 0.45,
+      "crease_polar_stride": 7,
+      "crease_azimuth_stride": 7,
+      "polar_rows_dropped": 4,
+      "cap_depth_polar_rows": 9,
+      "cap_azimuth_bins": 3,
+      "cap_polar_stride": 3,
+      "mid_azimuth_stride": 2,
+      "mid_polar_stride": 1
+    }
+  },
+  "prior_record_384": {
+    "raw_triangles": 384,
+    "coplanar_merged_eval_tol": 384,
+    "coplanar_merged_tight_tol": 384,
+    "support_function_edge_hull": true,
+    "range": 0.1545411127179739,
+    "name": "alignclean_adaptive_L0.60_p0.007_26x53_adaptive_tm0.46_cp7_ca7_d2_cap8a3_cps3_m2",
+    "params": {
+      "theta_margin": 0.46,
+      "crease_polar_stride": 7,
+      "crease_azimuth_stride": 7,
+      "polar_rows_dropped": 2,
+      "cap_depth_polar_rows": 8,
+      "cap_azimuth_bins": 3,
+      "cap_polar_stride": 3,
+      "mid_azimuth_stride": 2
+    }
+  },
+  "prior_record_510": {
+    "raw_triangles": 510,
+    "coplanar_merged_eval_tol": 510,
+    "coplanar_merged_tight_tol": 510,
+    "support_function_edge_hull": true,
+    "range": 0.1381429601569137,
+    "name": "alignclean_adaptive_L0.60_p0.007_26x53_adaptive_tm0.46_cp6_ca6_d3_cap7a6",
+    "params": {
+      "theta_margin": 0.46,
+      "crease_polar_stride": 6,
+      "crease_azimuth_stride": 6,
+      "polar_rows_dropped": 3,
+      "cap_depth_polar_rows": 7,
+      "cap_azimuth_bins": 6
+    }
+  },
+  "methods": {
+    "polar_caps": "Outer 7 polar rows use only 6 azimuth bins (octagon-like caps) instead of full 53-column fans.",
+    "crease": "Stride 6 in crease band; mid-body kept at full 26x53 outside band."
+  },
+  "also_certified": [
+    {"faces": 590, "cap7a8", "cp5_ca5", "drop2},
+    {"faces": 730, "cap6a8", "drop3},
+    {"faces": 766, "cap6a8", "drop2}
+  ]
+}

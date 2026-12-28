@@ -1,0 +1,382 @@
+plane_de n=17 begin
+plane_de n=17 done fun=12400.36
+plane_de n=19 begin
+plane_de n=19 done fun=800.48
+80f anneal 15000 elapsed 174s
+random 300/1200 15s best {'S': 1, 'U': 3, 'saddle': 2}
+WROTE /workspace/results/few_face_polyhedra/poly_gomboc_search.json
+{
+  "success_test": "Per-contact classification on coplanar-merged faces (find_contacts).",
+  "range_min": 0.1,
+  "plane_de_17_28f_baseline_exact": {
+    "path": "/workspace/results/few_face_polyhedra/plane_de_17_28f.stl",
+    "watertight": true,
+    "convex": true,
+    "volume": 0.8551999528954077,
+    "com": [
+      -0.409893364362141,
+      0.09938961694514072,
+      -0.5579574629377128
+    ],
+    "raw_triangles": 28,
+    "coplanar_merged_faces": 10,
+    "range": 0.9095538139634582,
+    "exact_classified": {
+      "S": 1,
+      "U": 1,
+      "saddle": 4
+    },
+    "kinematic_on_active_contacts": {
+      "S": 2,
+      "U": 2,
+      "saddle": 2
+    },
+    "n_contacts_total": 6,
+    "n_active_contacts": 6,
+    "blocking_degenerate_contacts": [],
+    "per_contact": [
+      {
+        "kind": "face",
+        "index": 8,
+        "classified": "stable",
+        "kinematic": "stable",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          -0.45864528161043133,
+          0.13262782045463842,
+          -0.6033461641847406
+        ]
+      },
+      {
+        "kind": "face",
+        "index": 19,
+        "classified": "saddle",
+        "kinematic": "stable",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          -0.9447677044891152,
+          0.0024437660815249396,
+          -0.03644855485169607
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 18,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          -1.0016004061947186,
+          0.040428799599175225,
+          -0.0876765626838455
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 32,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          -1.025880304919896,
+          -0.07394279020780606,
+          -0.13383981229313216
+        ]
+      },
+      {
+        "kind": "vertex",
+        "index": 5,
+        "classified": "saddle",
+        "kinematic": "unstable",
+        "degenerate_flag": true,
+        "blocking_degenerate": false,
+        "point": [
+          0.8710450208688777,
+          3.97517749212525,
+          2.0970332667443397
+        ]
+      },
+      {
+        "kind": "vertex",
+        "index": 11,
+        "classified": "unstable",
+        "kinematic": "unstable",
+        "degenerate_flag": true,
+        "blocking_degenerate": false,
+        "point": [
+          -1.0295391817654458,
+          -0.06693412851927645,
+          -0.13628958572509228
+        ]
+      }
+    ],
+    "strict_poly_gomboc": false,
+    "success_test": "classify_contacts on each find_contacts equilibrium (merged coplanar faces); count S/U/saddle without cluster_contacts merging. blocking_degenerate excludes only face/edge contacts flagged degenerate."
+  },
+  "eighty_baseline_exact": {
+    "path": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/eighty_face_trial37_optimized.stl",
+    "watertight": true,
+    "convex": true,
+    "volume": 0.12611788701551702,
+    "com": [
+      -0.24144351407404469,
+      0.6870598307123399,
+      0.5638065977017722
+    ],
+    "raw_triangles": 80,
+    "coplanar_merged_faces": 80,
+    "range": 0.9330119304801,
+    "exact_classified": {
+      "S": 1,
+      "U": 3,
+      "saddle": 6
+    },
+    "kinematic_on_active_contacts": {
+      "S": 3,
+      "U": 3,
+      "saddle": 4
+    },
+    "n_contacts_total": 10,
+    "n_active_contacts": 10,
+    "blocking_degenerate_contacts": [],
+    "per_contact": [
+      {
+        "kind": "face",
+        "index": 2,
+        "classified": "saddle",
+        "kinematic": "stable",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          -0.24172376552433897,
+          0.7073856066251057,
+          0.6167553281713648
+        ]
+      },
+      {
+        "kind": "face",
+        "index": 13,
+        "classified": "saddle",
+        "kinematic": "stable",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.46915556988104995,
+          -0.7186911562802798,
+          -0.12350915940875473
+        ]
+      },
+      {
+        "kind": "face",
+        "index": 59,
+        "classified": "stable",
+        "kinematic": "stable",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.44502010153175536,
+          -0.5173071535953011,
+          -0.4278714562027244
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 1,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.46625800291217573,
+          -0.7344492875529787,
+          -0.09427514294964427
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 29,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.458198815416838,
+          -0.682267149558361,
+          -0.20933425868036518
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 94,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.39020338631744966,
+          -0.32648040031580045,
+          -0.6975710031888207
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 97,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.5388680978440977,
+          -0.458109451693536,
+          -0.4348016517680921
+        ]
+      },
+      {
+        "kind": "vertex",
+        "index": 7,
+        "classified": "unstable",
+        "kinematic": "unstable",
+        "degenerate_flag": true,
+        "blocking_degenerate": false,
+        "point": [
+          -0.6782718760456883,
+          -0.824284688378494,
+          -0.8326252600319144
+        ]
+      },
+      {
+        "kind": "vertex",
+        "index": 17,
+        "classified": "unstable",
+        "kinematic": "unstable",
+        "degenerate_flag": true,
+        "blocking_degenerate": false,
+        "point": [
+          0.6430536235598745,
+          -0.5953260868979454,
+          -0.19603589822301826
+        ]
+      },
+      {
+        "kind": "vertex",
+        "index": 37,
+        "classified": "unstable",
+        "kinematic": "unstable",
+        "degenerate_flag": true,
+        "blocking_degenerate": false,
+        "point": [
+          0.42619360769682324,
+          -0.3097125001480859,
+          -0.6930218734398927
+        ]
+      }
+    ],
+    "strict_poly_gomboc": false,
+    "success_test": "classify_contacts on each find_contacts equilibrium (merged coplanar faces); count S/U/saddle without cluster_contacts merging. blocking_degenerate excludes only face/edge contacts flagged degenerate."
+  },
+  "upper_bound_faces": null,
+  "best_strict": null,
+  "best_overall_exact_cost": {
+    "path": "/workspace/results/few_face_polyhedra/_saddle_plane_19.stl",
+    "watertight": true,
+    "convex": true,
+    "volume": 0.7714247383169335,
+    "com": [
+      0.08606775198511334,
+      -1.0556402125488842,
+      -0.30024830595596574
+    ],
+    "raw_triangles": 36,
+    "coplanar_merged_faces": 12,
+    "range": 0.877860659782357,
+    "exact_classified": {
+      "S": 2,
+      "U": 2,
+      "saddle": 0
+    },
+    "kinematic_on_active_contacts": {
+      "S": 1,
+      "U": 2,
+      "saddle": 1
+    },
+    "n_contacts_total": 4,
+    "n_active_contacts": 4,
+    "blocking_degenerate_contacts": [],
+    "strict_poly_gomboc": false,
+    "success_test": "classify_contacts on each find_contacts equilibrium (merged coplanar faces); count S/U/saddle without cluster_contacts merging. blocking_degenerate excludes only face/edge contacts flagged degenerate.",
+    "stl": "/workspace/results/few_face_polyhedra/poly_saddle_plane19_12mf.stl",
+    "method": "plane_de_n19"
+  },
+  "all_ranked_heads": [
+    {
+      "stl": "/workspace/results/few_face_polyhedra/poly_saddle_plane19_12mf.stl",
+      "method": "plane_de_n19",
+      "coplanar_merged_faces": 12,
+      "exact_classified": {
+        "S": 2,
+        "U": 2,
+        "saddle": 0
+      },
+      "strict": false
+    },
+    {
+      "stl": "/workspace/results/few_face_polyhedra/poly_saddle_plane17_10mf.stl",
+      "method": "plane_de_n17",
+      "coplanar_merged_faces": 10,
+      "exact_classified": {
+        "S": 1,
+        "U": 2,
+        "saddle": 1
+      },
+      "strict": false
+    },
+    {
+      "stl": "/workspace/results/few_face_polyhedra/poly_saddle_80_1sad.stl",
+      "method": "eighty_refine",
+      "coplanar_merged_faces": 80,
+      "exact_classified": {
+        "S": 1,
+        "U": 2,
+        "saddle": 1
+      },
+      "strict": false
+    },
+    {
+      "stl": "/workspace/results/few_face_polyhedra/poly_saddle_rand_66mf_1s.stl",
+      "method": "random",
+      "coplanar_merged_faces": 66,
+      "exact_classified": {
+        "S": 1,
+        "U": 2,
+        "saddle": 1
+      },
+      "strict": false
+    },
+    {
+      "stl": null,
+      "method": null,
+      "coplanar_merged_faces": 10,
+      "exact_classified": {
+        "S": 1,
+        "U": 1,
+        "saddle": 4
+      },
+      "strict": false
+    },
+    {
+      "stl": null,
+      "method": null,
+      "coplanar_merged_faces": 80,
+      "exact_classified": {
+        "S": 1,
+        "U": 3,
+        "saddle": 6
+      },
+      "strict": false
+    }
+  ]
+}

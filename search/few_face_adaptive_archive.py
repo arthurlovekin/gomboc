@@ -29,6 +29,8 @@ def build(
     polar_drop: int = 0,
     cap_depth: int = 99,
     cap_azimuth: int = 53,
+    cap_polar_stride: int = 1,
+    mid_azimuth_stride: int = 1,
 ):
     body = intersection_body()
     samples = aligned_crease_curve(
@@ -44,17 +46,20 @@ def build(
         polar_drop=polar_drop,
         cap_depth=cap_depth,
         cap_azimuth=cap_azimuth,
+        cap_polar_stride=cap_polar_stride,
+        mid_azimuth_stride=mid_azimuth_stride,
     )
     tag = (
         f"26x53_adaptive_tm{theta_margin}_cp{cp}_ca{ca}_d{polar_drop}"
-        f"_cap{cap_depth}a{cap_azimuth}"
+        f"_cap{cap_depth}a{cap_azimuth}_cps{cap_polar_stride}_m{mid_azimuth_stride}"
     )
     row = evaluate_cloud(body, samples, anchors, cloud, tag)
     return body, row
 
 
 def main():
-    tm, cp, ca, polar_drop, cap_depth, cap_azimuth = (0.46, 5, 5, 2, 6, 8)
+    tm, cp, ca, polar_drop, cap_depth, cap_azimuth = (0.46, 6, 6, 2, 7, 4)
+    cap_polar_stride, mid_azimuth_stride = (2, 2)
     if len(sys.argv) >= 4:
         tm, cp, ca = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     if len(sys.argv) >= 5:
@@ -63,7 +68,13 @@ def main():
         cap_depth = int(sys.argv[5])
     if len(sys.argv) >= 7:
         cap_azimuth = int(sys.argv[6])
-    body, row = build(tm, cp, ca, polar_drop, cap_depth, cap_azimuth)
+    if len(sys.argv) >= 8:
+        cap_polar_stride = int(sys.argv[7])
+    if len(sys.argv) >= 9:
+        mid_azimuth_stride = int(sys.argv[8])
+    body, row = build(
+        tm, cp, ca, polar_drop, cap_depth, cap_azimuth, cap_polar_stride, mid_azimuth_stride
+    )
     report = row["report"]
     points = row["points"]
     assert report["accepted"], row

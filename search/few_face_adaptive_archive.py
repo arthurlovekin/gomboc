@@ -11,70 +11,59 @@ from analytic.aligned_crease_search import aligned_crease_curve
 from analytic.split_helix_search import intersection_body
 from analytic.unstable_edge_search import anchors_from_samples, check_edge_hull, write_certificate, write_edge_stl
 from analytic.whole_body_search import CLEAN_COUNT, CLEAN_HALF_LENGTH, CLEAN_POKE
-from search.few_face_adaptive_cloud_search import NP, NA, crease_band_masks, evaluate_cloud, masked_cloud
+from search.few_face_adaptive_cloud_search import evaluate_cloud
+from search.few_face_polar_crease_push import build_cloud as polar_build_cloud
 from search.few_face_certified_render import contact_points, render_view, rotate_contacts
 from eval.mesh_io import load_triangles
-from analytic.coords import surface_derivatives
+from scipy.spatial import ConvexHull
+from search.few_face_polar_crease_push import coplanar_counts_from_hull_points
 
 MEDIA = Path("/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media")
 CERT = Path(__file__).resolve().parents[1] / "analytic" / "certified" / "few_face"
 
 
-def adaptive_cloud(body, samples, *, theta_margin: float, cp: int, ca: int, polar_drop: int = 0) -> np.ndarray:
-    crease = crease_band_masks(NP, NA, samples, theta_margin=theta_margin)
-    ps = np.ones(NP, dtype=int)
-    for ip in range(NP):
-        if crease[ip].any():
-            ps[ip] = cp
-    az = np.ones(NA, dtype=int)
-    for it in range(NA):
-        if crease[:, it].any():
-            az[it] = ca
-    if polar_drop <= 0:
-        return masked_cloud(body, NP, NA, polar_stride=ps, azimuth_stride=az, region_mask=crease)
-    polar_all = np.linspace(0.0, np.pi, NP)
-    theta_all = np.linspace(0.0, 2.0 * np.pi, NA, endpoint=False)
-    keep = []
-    for ip, p in enumerate(polar_all):
-        if ip < polar_drop or ip >= NP - polar_drop:
-            continue
-        ps_i = int(ps[ip])
-        for it, t in enumerate(theta_all):
-            if crease[ip, it] and (ip % ps_i or it % int(az[it])):
-                continue
-            keep.append((p, t))
-    p_arr = np.array([k[0] for k in keep])
-    t_arr = np.array([k[1] for k in keep])
-    radius = np.asarray(body(t_arr, p_arr), dtype=np.float64)
-    return np.stack(
-        (
-            radius * np.sin(p_arr) * np.cos(t_arr),
-            radius * np.sin(p_arr) * np.sin(t_arr),
-            radius * np.cos(p_arr),
-        ),
-        axis=-1,
-    )
-
-
-def build(theta_margin: float, cp: int, ca: int, polar_drop: int = 0):
+def build(
+    theta_margin: float,
+    cp: int,
+    ca: int,
+    polar_drop: int = 0,
+    cap_depth: int = 99,
+    cap_azimuth: int = 53,
+):
     body = intersection_body()
     samples = aligned_crease_curve(
         body, CLEAN_HALF_LENGTH, CLEAN_POKE, fade=True, power=2.0, count=CLEAN_COUNT
     )
     anchors = anchors_from_samples(samples)
-    cloud = adaptive_cloud(body, samples, theta_margin=theta_margin, cp=cp, ca=ca, polar_drop=polar_drop)
-    tag = f"26x53_adaptive_tm{theta_margin}_cp{cp}_ca{ca}_d{polar_drop}"
+    cloud = polar_build_cloud(
+        body,
+        samples,
+        theta_margin=theta_margin,
+        cp=cp,
+        ca=ca,
+        polar_drop=polar_drop,
+        cap_depth=cap_depth,
+        cap_azimuth=cap_azimuth,
+    )
+    tag = (
+        f"26x53_adaptive_tm{theta_margin}_cp{cp}_ca{ca}_d{polar_drop}"
+        f"_cap{cap_depth}a{cap_azimuth}"
+    )
     row = evaluate_cloud(body, samples, anchors, cloud, tag)
     return body, row
 
 
 def main():
-    tm, cp, ca, polar_drop = (0.43, 5, 5, 2)
+    tm, cp, ca, polar_drop, cap_depth, cap_azimuth = (0.46, 5, 5, 2, 6, 8)
     if len(sys.argv) >= 4:
         tm, cp, ca = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     if len(sys.argv) >= 5:
         polar_drop = int(sys.argv[4])
-    body, row = build(tm, cp, ca, polar_drop)
+    if len(sys.argv) >= 6:
+        cap_depth = int(sys.argv[5])
+    if len(sys.argv) >= 7:
+        cap_azimuth = int(sys.argv[6])
+    body, row = build(tm, cp, ca, polar_drop, cap_depth, cap_azimuth)
     report = row["report"]
     points = row["points"]
     assert report["accepted"], row
@@ -109,6 +98,9 @@ def main():
             "crease_polar_stride": cp,
             "crease_azimuth_stride": ca,
             "polar_rows_dropped_each_cap": polar_drop,
+            "cap_depth_rows": cap_depth,
+            "cap_azimuth_bins": cap_azimuth,
+            "face_counts": coplanar_counts_from_hull_points(points, ConvexHull(points)),
             "stl": str(out_stl),
         }
     )

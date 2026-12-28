@@ -1,0 +1,28 @@
+{
+  "record_before": 1490,
+  "record_after": {
+    "raw_triangles": 510,
+    "coplanar_merged_eval_tol": 510,
+    "coplanar_merged_tight_tol": 510,
+    "support_function_edge_hull": true,
+    "range": 0.1381429601569137,
+    "name": "alignclean_adaptive_L0.60_p0.007_26x53_adaptive_tm0.46_cp6_ca6_d3_cap7a6",
+    "params": {
+      "theta_margin": 0.46,
+      "crease_polar_stride": 6,
+      "crease_azimuth_stride": 6,
+      "polar_rows_dropped": 3,
+      "cap_depth_polar_rows": 7,
+      "cap_azimuth_bins": 6
+    }
+  },
+  "methods": {
+    "polar_caps": "Outer 7 polar rows use only 6 azimuth bins (octagon-like caps) instead of full 53-column fans.",
+    "crease": "Stride 6 in crease band; mid-body kept at full 26x53 outside band."
+  },
+  "also_certified": [
+    {"faces": 590, "cap7a8", "cp5_ca5", "drop2},
+    {"faces": 730, "cap6a8", "drop3},
+    {"faces": 766, "cap6a8", "drop2}
+  ]
+}

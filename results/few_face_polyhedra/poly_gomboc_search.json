@@ -1,447 +1,375 @@
 {
-  "goal": "strict poly g\u00f6mb\u00f6c",
+  "success_test": "Per-contact classification on coplanar-merged faces (find_contacts).",
+  "range_min": 0.1,
+  "plane_de_17_28f_baseline_exact": {
+    "path": "/workspace/results/few_face_polyhedra/plane_de_17_28f.stl",
+    "watertight": true,
+    "convex": true,
+    "volume": 0.8551999528954077,
+    "com": [
+      -0.409893364362141,
+      0.09938961694514072,
+      -0.5579574629377128
+    ],
+    "raw_triangles": 28,
+    "coplanar_merged_faces": 10,
+    "range": 0.9095538139634582,
+    "exact_classified": {
+      "S": 1,
+      "U": 1,
+      "saddle": 4
+    },
+    "kinematic_on_active_contacts": {
+      "S": 2,
+      "U": 2,
+      "saddle": 2
+    },
+    "n_contacts_total": 6,
+    "n_active_contacts": 6,
+    "blocking_degenerate_contacts": [],
+    "per_contact": [
+      {
+        "kind": "face",
+        "index": 8,
+        "classified": "stable",
+        "kinematic": "stable",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          -0.45864528161043133,
+          0.13262782045463842,
+          -0.6033461641847406
+        ]
+      },
+      {
+        "kind": "face",
+        "index": 19,
+        "classified": "saddle",
+        "kinematic": "stable",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          -0.9447677044891152,
+          0.0024437660815249396,
+          -0.03644855485169607
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 18,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          -1.0016004061947186,
+          0.040428799599175225,
+          -0.0876765626838455
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 32,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          -1.025880304919896,
+          -0.07394279020780606,
+          -0.13383981229313216
+        ]
+      },
+      {
+        "kind": "vertex",
+        "index": 5,
+        "classified": "saddle",
+        "kinematic": "unstable",
+        "degenerate_flag": true,
+        "blocking_degenerate": false,
+        "point": [
+          0.8710450208688777,
+          3.97517749212525,
+          2.0970332667443397
+        ]
+      },
+      {
+        "kind": "vertex",
+        "index": 11,
+        "classified": "unstable",
+        "kinematic": "unstable",
+        "degenerate_flag": true,
+        "blocking_degenerate": false,
+        "point": [
+          -1.0295391817654458,
+          -0.06693412851927645,
+          -0.13628958572509228
+        ]
+      }
+    ],
+    "strict_poly_gomboc": false,
+    "success_test": "classify_contacts on each find_contacts equilibrium (merged coplanar faces); count S/U/saddle without cluster_contacts merging. blocking_degenerate excludes only face/edge contacts flagged degenerate."
+  },
+  "eighty_baseline_exact": {
+    "path": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/eighty_face_trial37_optimized.stl",
+    "watertight": true,
+    "convex": true,
+    "volume": 0.12611788701551702,
+    "com": [
+      -0.24144351407404469,
+      0.6870598307123399,
+      0.5638065977017722
+    ],
+    "raw_triangles": 80,
+    "coplanar_merged_faces": 80,
+    "range": 0.9330119304801,
+    "exact_classified": {
+      "S": 1,
+      "U": 3,
+      "saddle": 6
+    },
+    "kinematic_on_active_contacts": {
+      "S": 3,
+      "U": 3,
+      "saddle": 4
+    },
+    "n_contacts_total": 10,
+    "n_active_contacts": 10,
+    "blocking_degenerate_contacts": [],
+    "per_contact": [
+      {
+        "kind": "face",
+        "index": 2,
+        "classified": "saddle",
+        "kinematic": "stable",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          -0.24172376552433897,
+          0.7073856066251057,
+          0.6167553281713648
+        ]
+      },
+      {
+        "kind": "face",
+        "index": 13,
+        "classified": "saddle",
+        "kinematic": "stable",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.46915556988104995,
+          -0.7186911562802798,
+          -0.12350915940875473
+        ]
+      },
+      {
+        "kind": "face",
+        "index": 59,
+        "classified": "stable",
+        "kinematic": "stable",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.44502010153175536,
+          -0.5173071535953011,
+          -0.4278714562027244
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 1,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.46625800291217573,
+          -0.7344492875529787,
+          -0.09427514294964427
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 29,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.458198815416838,
+          -0.682267149558361,
+          -0.20933425868036518
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 94,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.39020338631744966,
+          -0.32648040031580045,
+          -0.6975710031888207
+        ]
+      },
+      {
+        "kind": "edge",
+        "index": 97,
+        "classified": "saddle",
+        "kinematic": "saddle",
+        "degenerate_flag": false,
+        "blocking_degenerate": false,
+        "point": [
+          0.5388680978440977,
+          -0.458109451693536,
+          -0.4348016517680921
+        ]
+      },
+      {
+        "kind": "vertex",
+        "index": 7,
+        "classified": "unstable",
+        "kinematic": "unstable",
+        "degenerate_flag": true,
+        "blocking_degenerate": false,
+        "point": [
+          -0.6782718760456883,
+          -0.824284688378494,
+          -0.8326252600319144
+        ]
+      },
+      {
+        "kind": "vertex",
+        "index": 17,
+        "classified": "unstable",
+        "kinematic": "unstable",
+        "degenerate_flag": true,
+        "blocking_degenerate": false,
+        "point": [
+          0.6430536235598745,
+          -0.5953260868979454,
+          -0.19603589822301826
+        ]
+      },
+      {
+        "kind": "vertex",
+        "index": 37,
+        "classified": "unstable",
+        "kinematic": "unstable",
+        "degenerate_flag": true,
+        "blocking_degenerate": false,
+        "point": [
+          0.42619360769682324,
+          -0.3097125001480859,
+          -0.6930218734398927
+        ]
+      }
+    ],
+    "strict_poly_gomboc": false,
+    "success_test": "classify_contacts on each find_contacts equilibrium (merged coplanar faces); count S/U/saddle without cluster_contacts merging. blocking_degenerate excludes only face/edge contacts flagged degenerate."
+  },
   "upper_bound_faces": null,
   "best_strict": null,
-  "best_near_miss": {
-    "path": "results/few_face_polyhedra/plane_de_17_28f.stl",
-    "passed": true,
+  "best_overall_exact_cost": {
+    "path": "/workspace/results/few_face_polyhedra/_saddle_plane_19.stl",
+    "watertight": true,
     "convex": true,
-    "S": 1,
-    "U": 1,
-    "saddle": 1,
-    "reasons": [],
-    "raw_triangles": 28,
-    "coplanar_merged_faces": 10,
-    "range": 0.9095538139634582,
-    "vertices": 16,
-    "degenerate_contacts": 2,
-    "strict_poly_gomboc": false,
-    "validator_passed": true
-  },
-  "best_S1_U1_min_saddle": {
-    "path": "results/few_face_polyhedra/plane_de_17_28f.stl",
-    "passed": true,
-    "convex": true,
-    "S": 1,
-    "U": 1,
-    "saddle": 1,
-    "reasons": [],
-    "raw_triangles": 28,
-    "coplanar_merged_faces": 10,
-    "range": 0.9095538139634582,
-    "vertices": 16,
-    "degenerate_contacts": 2,
-    "strict_poly_gomboc": false,
-    "validator_passed": true
-  },
-  "audited": [
-    {
-      "path": "results/few_face_polyhedra/poly_plane_18_8f.stl",
-      "passed": false,
-      "convex": false,
-      "S": 0,
-      "U": 0,
-      "saddle": 0,
-      "reasons": [
-        "mesh is not convex"
-      ],
-      "raw_triangles": 20,
-      "coplanar_merged_faces": 8,
-      "range": 0.9747012522256077,
-      "vertices": 12,
-      "degenerate_contacts": 0,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/poly_plane_18_9f.stl",
-      "passed": false,
-      "convex": false,
-      "S": 0,
-      "U": 0,
-      "saddle": 0,
-      "reasons": [
-        "mesh is not convex"
-      ],
-      "raw_triangles": 24,
-      "coplanar_merged_faces": 9,
-      "range": 0.9308947235018042,
-      "vertices": 14,
-      "degenerate_contacts": 0,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/plane_de_13_24f.stl",
-      "passed": false,
-      "convex": true,
-      "S": 1,
-      "U": 3,
-      "saddle": 1,
-      "reasons": [
-        "clustered equilibria are S=1 U=3, need S=1 U=1"
-      ],
-      "raw_triangles": 24,
-      "coplanar_merged_faces": 9,
-      "range": 0.8461169809685247,
-      "vertices": 14,
-      "degenerate_contacts": 2,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/plane_de_15_24f.stl",
-      "passed": false,
-      "convex": true,
-      "S": 1,
-      "U": 2,
-      "saddle": 1,
-      "reasons": [
-        "clustered equilibria are S=1 U=2, need S=1 U=1"
-      ],
-      "raw_triangles": 24,
-      "coplanar_merged_faces": 9,
-      "range": 0.6838013178209862,
-      "vertices": 14,
-      "degenerate_contacts": 3,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/plane_de_15_28f.stl",
-      "passed": false,
-      "convex": true,
-      "S": 2,
-      "U": 2,
-      "saddle": 0,
-      "reasons": [
-        "clustered equilibria are S=2 U=2, need S=1 U=1"
-      ],
-      "raw_triangles": 28,
-      "coplanar_merged_faces": 10,
-      "range": 0.7722469024903478,
-      "vertices": 16,
-      "degenerate_contacts": 4,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/plane_de_13_28f.stl",
-      "passed": false,
-      "convex": true,
-      "S": 2,
-      "U": 2,
-      "saddle": 0,
-      "reasons": [
-        "clustered equilibria are S=2 U=2, need S=1 U=1"
-      ],
-      "raw_triangles": 28,
-      "coplanar_merged_faces": 10,
-      "range": 0.9050760848341598,
-      "vertices": 16,
-      "degenerate_contacts": 3,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/poly_plane_18_10f.stl",
-      "passed": false,
-      "convex": false,
-      "S": 0,
-      "U": 0,
-      "saddle": 0,
-      "reasons": [
-        "mesh is not convex"
-      ],
-      "raw_triangles": 28,
-      "coplanar_merged_faces": 10,
-      "range": 0.7679067738177908,
-      "vertices": 16,
-      "degenerate_contacts": 0,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/poly_plane_19_10f.stl",
-      "passed": false,
-      "convex": false,
-      "S": 0,
-      "U": 0,
-      "saddle": 0,
-      "reasons": [
-        "mesh is not convex"
-      ],
-      "raw_triangles": 28,
-      "coplanar_merged_faces": 10,
-      "range": 0.8495902956157898,
-      "vertices": 16,
-      "degenerate_contacts": 0,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/plane_de_17_28f.stl",
-      "passed": true,
-      "convex": true,
-      "S": 1,
-      "U": 1,
-      "saddle": 1,
-      "reasons": [],
-      "raw_triangles": 28,
-      "coplanar_merged_faces": 10,
-      "range": 0.9095538139634582,
-      "vertices": 16,
-      "degenerate_contacts": 2,
-      "strict_poly_gomboc": false,
-      "validator_passed": true
-    },
-    {
-      "path": "results/few_face_polyhedra/plane_de_17_32f.stl",
-      "passed": false,
-      "convex": true,
-      "S": 2,
-      "U": 2,
-      "saddle": 0,
-      "reasons": [
-        "clustered equilibria are S=2 U=2, need S=1 U=1"
-      ],
-      "raw_triangles": 32,
-      "coplanar_merged_faces": 11,
-      "range": 0.8605938188662631,
-      "vertices": 18,
-      "degenerate_contacts": 2,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/poly_plane_19_11f.stl",
-      "passed": false,
-      "convex": false,
-      "S": 0,
-      "U": 0,
-      "saddle": 0,
-      "reasons": [
-        "mesh is not convex"
-      ],
-      "raw_triangles": 32,
-      "coplanar_merged_faces": 11,
-      "range": 0.9918447580508535,
-      "vertices": 18,
-      "degenerate_contacts": 0,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/poly_plane_18_11f.stl",
-      "passed": false,
-      "convex": false,
-      "S": 0,
-      "U": 0,
-      "saddle": 0,
-      "reasons": [
-        "mesh is not convex"
-      ],
-      "raw_triangles": 32,
-      "coplanar_merged_faces": 11,
-      "range": 0.9428216922291824,
-      "vertices": 18,
-      "degenerate_contacts": 0,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/plane_de_13_32f.stl",
-      "passed": false,
-      "convex": true,
-      "S": 1,
-      "U": 2,
-      "saddle": 1,
-      "reasons": [
-        "clustered equilibria are S=1 U=2, need S=1 U=1"
-      ],
-      "raw_triangles": 32,
-      "coplanar_merged_faces": 11,
-      "range": 0.8209847580789476,
-      "vertices": 18,
-      "degenerate_contacts": 3,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/poly_plane_18_12f.stl",
-      "passed": false,
-      "convex": false,
-      "S": 0,
-      "U": 0,
-      "saddle": 0,
-      "reasons": [
-        "mesh is not convex"
-      ],
-      "raw_triangles": 36,
-      "coplanar_merged_faces": 12,
-      "range": 0.7506473917578631,
-      "vertices": 20,
-      "degenerate_contacts": 0,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/poly_plane_19_12f.stl",
-      "passed": false,
-      "convex": false,
-      "S": 0,
-      "U": 0,
-      "saddle": 0,
-      "reasons": [
-        "mesh is not convex"
-      ],
-      "raw_triangles": 36,
-      "coplanar_merged_faces": 12,
-      "range": 0.9701810441152036,
-      "vertices": 20,
-      "degenerate_contacts": 0,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/plane_de_17_36f.stl",
-      "passed": false,
-      "convex": true,
-      "S": 1,
-      "U": 3,
-      "saddle": 4,
-      "reasons": [
-        "clustered equilibria are S=1 U=3, need S=1 U=1"
-      ],
-      "raw_triangles": 36,
-      "coplanar_merged_faces": 12,
-      "range": 0.7480971079190054,
-      "vertices": 20,
-      "degenerate_contacts": 4,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/poly_plane_18_13f.stl",
-      "passed": false,
-      "convex": false,
-      "S": 0,
-      "U": 0,
-      "saddle": 0,
-      "reasons": [
-        "mesh is not convex"
-      ],
-      "raw_triangles": 40,
-      "coplanar_merged_faces": 13,
-      "range": 0.9950790061479504,
-      "vertices": 22,
-      "degenerate_contacts": 0,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "results/few_face_polyhedra/poly_plane_19_14f.stl",
-      "passed": false,
-      "convex": false,
-      "S": 0,
-      "U": 0,
-      "saddle": 0,
-      "reasons": [
-        "mesh is not convex"
-      ],
-      "raw_triangles": 44,
-      "coplanar_merged_faces": 14,
-      "range": 0.9872477329073706,
-      "vertices": 24,
-      "degenerate_contacts": 0,
-      "strict_poly_gomboc": false,
-      "validator_passed": false
-    },
-    {
-      "path": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/eighty_face_trial37_optimized.stl",
-      "passed": true,
-      "convex": true,
-      "S": 1,
-      "U": 1,
-      "saddle": 1,
-      "reasons": [],
-      "raw_triangles": 80,
-      "coplanar_merged_faces": 80,
-      "range": 0.9330119304801,
-      "vertices": 42,
-      "degenerate_contacts": 3,
-      "strict_poly_gomboc": false,
-      "validator_passed": true
-    },
-    {
-      "path": "results/few_face_polyhedra/eighty_face_trial37.stl",
-      "passed": true,
-      "convex": true,
-      "S": 1,
-      "U": 1,
-      "saddle": 2,
-      "reasons": [],
-      "raw_triangles": 80,
-      "coplanar_merged_faces": 80,
-      "range": 0.7355427212744825,
-      "vertices": 42,
-      "degenerate_contacts": 6,
-      "strict_poly_gomboc": false,
-      "validator_passed": true
-    },
-    {
-      "path": "results/few_face_polyhedra/eighty_face_strict_de2.stl",
-      "passed": true,
-      "convex": true,
-      "S": 1,
-      "U": 1,
-      "saddle": 2,
-      "reasons": [],
-      "raw_triangles": 80,
-      "coplanar_merged_faces": 80,
-      "range": 0.728065994417361,
-      "vertices": 42,
-      "degenerate_contacts": 6,
-      "strict_poly_gomboc": false,
-      "validator_passed": true
-    },
-    {
-      "path": "results/few_face_polyhedra/eighty_face_anneal_final.stl",
-      "passed": true,
-      "convex": true,
-      "S": 1,
-      "U": 1,
-      "saddle": 2,
-      "reasons": [],
-      "raw_triangles": 80,
-      "coplanar_merged_faces": 80,
-      "range": 0.728065994417361,
-      "vertices": 42,
-      "degenerate_contacts": 6,
-      "strict_poly_gomboc": false,
-      "validator_passed": true
-    }
-  ],
-  "random_400_best": {
-    "method": "random_hull",
-    "trial": 98,
-    "n_vertices": 18,
-    "passed": false,
-    "convex": false,
-    "S": 0,
-    "U": 0,
-    "saddle": 0,
-    "reasons": [
-      "mesh is not convex"
+    "volume": 0.7714247383169335,
+    "com": [
+      0.08606775198511334,
+      -1.0556402125488842,
+      -0.30024830595596574
     ],
-    "raw_triangles": 32,
-    "coplanar_merged_faces": 32,
-    "range": 0.6581097210933481,
-    "vertices": 18,
-    "degenerate_contacts": 0,
+    "raw_triangles": 36,
+    "coplanar_merged_faces": 12,
+    "range": 0.877860659782357,
+    "exact_classified": {
+      "S": 2,
+      "U": 2,
+      "saddle": 0
+    },
+    "kinematic_on_active_contacts": {
+      "S": 1,
+      "U": 2,
+      "saddle": 1
+    },
+    "n_contacts_total": 4,
+    "n_active_contacts": 4,
+    "blocking_degenerate_contacts": [],
     "strict_poly_gomboc": false,
-    "validator_passed": false,
-    "stl": "/workspace/results/few_face_polyhedra/poly_rand_best_32f_s0.stl"
+    "success_test": "classify_contacts on each find_contacts equilibrium (merged coplanar faces); count S/U/saddle without cluster_contacts merging. blocking_degenerate excludes only face/edge contacts flagged degenerate.",
+    "stl": "/workspace/results/few_face_polyhedra/poly_saddle_plane19_12mf.stl",
+    "method": "plane_de_n19"
   },
-  "note": "best_near_miss redefined as best convex S=1 U=1 min saddle; validator passed allows saddle>0"
+  "all_ranked_heads": [
+    {
+      "stl": "/workspace/results/few_face_polyhedra/poly_saddle_plane19_12mf.stl",
+      "method": "plane_de_n19",
+      "coplanar_merged_faces": 12,
+      "exact_classified": {
+        "S": 2,
+        "U": 2,
+        "saddle": 0
+      },
+      "strict": false
+    },
+    {
+      "stl": "/workspace/results/few_face_polyhedra/poly_saddle_plane17_10mf.stl",
+      "method": "plane_de_n17",
+      "coplanar_merged_faces": 10,
+      "exact_classified": {
+        "S": 1,
+        "U": 2,
+        "saddle": 1
+      },
+      "strict": false
+    },
+    {
+      "stl": "/workspace/results/few_face_polyhedra/poly_saddle_80_1sad.stl",
+      "method": "eighty_refine",
+      "coplanar_merged_faces": 80,
+      "exact_classified": {
+        "S": 1,
+        "U": 2,
+        "saddle": 1
+      },
+      "strict": false
+    },
+    {
+      "stl": "/workspace/results/few_face_polyhedra/poly_saddle_rand_66mf_1s.stl",
+      "method": "random",
+      "coplanar_merged_faces": 66,
+      "exact_classified": {
+        "S": 1,
+        "U": 2,
+        "saddle": 1
+      },
+      "strict": false
+    },
+    {
+      "stl": null,
+      "method": null,
+      "coplanar_merged_faces": 10,
+      "exact_classified": {
+        "S": 1,
+        "U": 1,
+        "saddle": 4
+      },
+      "strict": false
+    },
+    {
+      "stl": null,
+      "method": null,
+      "coplanar_merged_faces": 80,
+      "exact_classified": {
+        "S": 1,
+        "U": 3,
+        "saddle": 6
+      },
+      "strict": false
+    }
+  ]
 }

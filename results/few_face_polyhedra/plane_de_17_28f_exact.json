@@ -1,0 +1,118 @@
+{
+  "path": "results/few_face_polyhedra/plane_de_17_28f.stl",
+  "watertight": true,
+  "convex": true,
+  "volume": 0.8551999528954077,
+  "com": [
+    -0.409893364362141,
+    0.09938961694514072,
+    -0.5579574629377128
+  ],
+  "raw_triangles": 28,
+  "coplanar_merged_faces": 10,
+  "range": 0.9095538139634582,
+  "exact_classified": {
+    "S": 1,
+    "U": 1,
+    "saddle": 4
+  },
+  "kinematic_on_active_contacts": {
+    "S": 2,
+    "U": 2,
+    "saddle": 2
+  },
+  "n_contacts_total": 6,
+  "n_active_contacts": 6,
+  "blocking_degenerate_contacts": [],
+  "per_contact": [
+    {
+      "kind": "face",
+      "index": 8,
+      "classified": "stable",
+      "kinematic": "stable",
+      "degenerate_flag": false,
+      "blocking_degenerate": false,
+      "point": [
+        -0.45864528161043133,
+        0.13262782045463842,
+        -0.6033461641847406
+      ]
+    },
+    {
+      "kind": "face",
+      "index": 19,
+      "classified": "saddle",
+      "kinematic": "stable",
+      "degenerate_flag": false,
+      "blocking_degenerate": false,
+      "point": [
+        -0.9447677044891152,
+        0.0024437660815249396,
+        -0.03644855485169607
+      ]
+    },
+    {
+      "kind": "edge",
+      "index": 18,
+      "classified": "saddle",
+      "kinematic": "saddle",
+      "degenerate_flag": false,
+      "blocking_degenerate": false,
+      "point": [
+        -1.0016004061947186,
+        0.040428799599175225,
+        -0.0876765626838455
+      ]
+    },
+    {
+      "kind": "edge",
+      "index": 32,
+      "classified": "saddle",
+      "kinematic": "saddle",
+      "degenerate_flag": false,
+      "blocking_degenerate": false,
+      "point": [
+        -1.025880304919896,
+        -0.07394279020780606,
+        -0.13383981229313216
+      ]
+    },
+    {
+      "kind": "vertex",
+      "index": 5,
+      "classified": "saddle",
+      "kinematic": "unstable",
+      "degenerate_flag": true,
+      "blocking_degenerate": false,
+      "point": [
+        0.8710450208688777,
+        3.97517749212525,
+        2.0970332667443397
+      ]
+    },
+    {
+      "kind": "vertex",
+      "index": 11,
+      "classified": "unstable",
+      "kinematic": "unstable",
+      "degenerate_flag": true,
+      "blocking_degenerate": false,
+      "point": [
+        -1.0295391817654458,
+        -0.06693412851927645,
+        -0.13628958572509228
+      ]
+    }
+  ],
+  "strict_poly_gomboc": false,
+  "success_test": "classify_contacts on each find_contacts equilibrium (merged coplanar faces); count S/U/saddle without cluster_contacts merging. blocking_degenerate excludes only face/edge contacts flagged degenerate.",
+  "why_validator_passed_with_saddle": "eval.validator passed checks only n_stable==1 and n_unstable==1 on cluster_contacts() output; saddle cluster count is not in reasons (only a Poincar\u00e9\u2013Hopf warning). This mesh has cluster saddle=1. Reasons=[].",
+  "validator_clusters": {
+    "passed": true,
+    "convex": true,
+    "S": 1,
+    "U": 1,
+    "saddle": 1,
+    "reasons": []
+  }
+}

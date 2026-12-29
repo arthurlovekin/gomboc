@@ -1,0 +1,108 @@
+controls ok
+search merged-face target 208 screen=False
+{"target": 208, "best_residual": 22500.0, "best_counts": {"S": 2, "U": 9, "saddle": 9}, "best_faces": 208, "best_range": 0.7080297247891065, "elapsed_s": 74.22578762500007, "certified": null}
+search merged-face target 224 screen=False
+{"target": 224, "best_residual": 20500.0, "best_counts": {"S": 2, "U": 5, "saddle": 5}, "best_faces": 214, "best_range": 0.6953026545961857, "elapsed_s": 78.42502659600041, "certified": null}
+search merged-face target 240 screen=False
+{"target": 240, "best_residual": 19800.0, "best_counts": {"S": 2, "U": 6, "saddle": 6}, "best_faces": 234, "best_range": 0.6921625474878167, "elapsed_s": 82.01837081099984, "certified": null}
+search merged-face target 256 screen=False
+{"target": 256, "best_residual": 27700.0, "best_counts": {"S": 3, "U": 4, "saddle": 5}, "best_faces": 237, "best_range": 0.7099668721146302, "elapsed_s": 85.93975800199996, "certified": null}
+search merged-face target 272 screen=False
+{"target": 272, "best_residual": 25500.0, "best_counts": {"S": 4, "U": 5, "saddle": 7}, "best_faces": 262, "best_range": 0.7099851636229901, "elapsed_s": 84.77400329900001, "certified": null}
+search merged-face target 288 screen=False
+{"target": 288, "best_residual": 31900.0, "best_counts": {"S": 3, "U": 6, "saddle": 7}, "best_faces": 270, "best_range": 0.682508535695876, "elapsed_s": 87.07100511900035, "certified": null}
+search merged-face target 304 screen=False
+{"target": 304, "best_residual": 35800.0, "best_counts": {"S": 3, "U": 5, "saddle": 6}, "best_faces": 278, "best_range": 0.7131960715720544, "elapsed_s": 89.05111012999987, "certified": null}
+search merged-face target 320 screen=False
+{"target": 320, "best_residual": 46300.0, "best_counts": {"S": 3, "U": 6, "saddle": 7}, "best_faces": 284, "best_range": 0.6789975027907034, "elapsed_s": 98.17272081200053, "certified": null}
+search merged-face target 336 screen=False
+{"target": 336, "best_residual": 57000.0, "best_counts": {"S": 5, "U": 7, "saddle": 10}, "best_faces": 296, "best_range": 0.6943635079353669, "elapsed_s": 104.94624684799965, "certified": null}
+search merged-face target 352 screen=False
+{"target": 352, "best_residual": 60700.0, "best_counts": {"S": 2, "U": 7, "saddle": 7}, "best_faces": 298, "best_range": 0.685996671822867, "elapsed_s": 111.17071200399914, "certified": null}
+search merged-face target 368 screen=False
+{"target": 368, "best_residual": 52500.0, "best_counts": {"S": 4, "U": 3, "saddle": 5}, "best_faces": 318, "best_range": 0.6928073333186563, "elapsed_s": 120.66250526599924, "certified": null}
+search merged-face target 384 screen=False
+{"target": 384, "best_residual": 70100.0, "best_counts": {"S": 3, "U": 12, "saddle": 13}, "best_faces": 337, "best_range": 0.7016293116379808, "elapsed_s": 129.12243069600027, "certified": null}
+search merged-face target 400 screen=False
+{"target": 400, "best_residual": 63800.0, "best_counts": {"S": 4, "U": 4, "saddle": 6}, "best_faces": 339, "best_range": 0.6977799762211652, "elapsed_s": 133.37988141999995, "certified": null}
+search merged-face target 416 screen=False
+{"target": 416, "best_residual": 83800.0, "best_counts": {"S": 2, "U": 6, "saddle": 6}, "best_faces": 330, "best_range": 0.6612130360289726, "elapsed_s": 139.4219691799999, "certified": null}
+search merged-face target 432 screen=False
+{"target": 432, "best_residual": 82900.0, "best_counts": {"S": 3, "U": 4, "saddle": 5}, "best_faces": 344, "best_range": 0.7003126088248445, "elapsed_s": 145.20508532500025, "certified": null}
+search merged-face target 448 screen=False
+{"target": 448, "best_residual": 96600.0, "best_counts": {"S": 4, "U": 4, "saddle": 6}, "best_faces": 346, "best_range": 0.7082279996053048, "elapsed_s": 153.92124811699978, "certified": null}
+search merged-face target 464 screen=False
+{"target": 464, "best_residual": 103800.0, "best_counts": {"S": 3, "U": 5, "saddle": 6}, "best_faces": 353, "best_range": 0.7023340527735474, "elapsed_s": 169.81021209899973, "certified": null}
+search merged-face target 480 screen=False
+{"target": 480, "best_residual": 111900.0, "best_counts": {"S": 3, "U": 6, "saddle": 7}, "best_faces": 362, "best_range": 0.7056754406894602, "elapsed_s": 178.26098017799995, "certified": null}
+search merged-face target 496 screen=False
+{"target": 496, "best_residual": 118900.0, "best_counts": {"S": 2, "U": 5, "saddle": 5}, "best_faces": 363, "best_range": 0.68796329470334, "elapsed_s": 189.39936491999924, "certified": null}
+search merged-face target 512 screen=False
+{"target": 512, "best_residual": 126200.0, "best_counts": {"S": 3, "U": 5, "saddle": 6}, "best_faces": 373, "best_range": 0.693430960118817, "elapsed_s": 189.81256446299994, "certified": null}
+search merged-face target 528 screen=False
+{"target": 528, "best_residual": 129700.0, "best_counts": {"S": 4, "U": 7, "saddle": 9}, "best_faces": 394, "best_range": 0.6932634549782224, "elapsed_s": 216.72199575300056, "certified": null}
+search merged-face target 544 screen=False
+{"target": 544, "best_residual": 135100.0, "best_counts": {"S": 2, "U": 7, "saddle": 7}, "best_faces": 397, "best_range": 0.695301138654903, "elapsed_s": 223.67565647599986, "certified": null}
+search merged-face target 560 screen=False
+{"target": 560, "best_residual": 140900.0, "best_counts": {"S": 3, "U": 8, "saddle": 9}, "best_faces": 412, "best_range": 0.7066603505124925, "elapsed_s": 207.19168146300035, "certified": null}
+search merged-face target 576 screen=False
+{"target": 576, "best_residual": 145600.0, "best_counts": {"S": 2, "U": 8, "saddle": 8}, "best_faces": 419, "best_range": 0.7079166949492383, "elapsed_s": 218.66034680200028, "certified": null}
+search merged-face target 592 screen=False
+{"target": 592, "best_residual": 152700.0, "best_counts": {"S": 4, "U": 5, "saddle": 7}, "best_faces": 423, "best_range": 0.6702481870784189, "elapsed_s": 216.94051770200076, "certified": null}
+search merged-face target 608 screen=False
+{"target": 608, "best_residual": 160100.0, "best_counts": {"S": 4, "U": 7, "saddle": 9}, "best_faces": 436, "best_range": 0.6987711542887217, "elapsed_s": 243.7174659279999, "certified": null}
+search merged-face target 624 screen=False
+{"target": 624, "best_residual": 159700.0, "best_counts": {"S": 2, "U": 5, "saddle": 5}, "best_faces": 440, "best_range": 0.7063352042280007, "elapsed_s": 244.43331292199946, "certified": null}
+search merged-face target 640 screen=False
+{"target": 640, "best_residual": 166300.0, "best_counts": {"S": 3, "U": 6, "saddle": 7}, "best_faces": 454, "best_range": 0.6931096170131352, "elapsed_s": 237.08480591999978, "certified": null}
+search merged-face target 656 screen=False
+{"target": 656, "best_residual": 165300.0, "best_counts": {"S": 2, "U": 5, "saddle": 5}, "best_faces": 465, "best_range": 0.6902743911854851, "elapsed_s": 224.6859710280005, "certified": null}
+search merged-face target 672 screen=False
+{"target": 672, "best_residual": 164700.0, "best_counts": {"S": 3, "U": 6, "saddle": 7}, "best_faces": 488, "best_range": 0.7030127035728154, "elapsed_s": 224.97082533899993, "certified": null}
+search merged-face target 688 screen=False
+{"target": 688, "best_residual": 188800.0, "best_counts": {"S": 3, "U": 7, "saddle": 8}, "best_faces": 477, "best_range": 0.6946899975258668, "elapsed_s": 237.90148741099983, "certified": null}
+search merged-face target 704 screen=False
+{"target": 704, "best_residual": 175000.0, "best_counts": {"S": 2, "U": 6, "saddle": 6}, "best_faces": 504, "best_range": 0.6939173653530891, "elapsed_s": 267.690395697, "certified": null}
+search merged-face target 720 screen=False
+{"target": 720, "best_residual": 190100.0, "best_counts": {"S": 2, "U": 5, "saddle": 5}, "best_faces": 498, "best_range": 0.6943802993797165, "elapsed_s": 227.60047237900108, "certified": null}
+search merged-face target 736 screen=False
+{"target": 736, "best_residual": 200600.0, "best_counts": {"S": 3, "U": 5, "saddle": 6}, "best_faces": 504, "best_range": 0.6916483869732225, "elapsed_s": 216.1515399460004, "certified": null}
+search merged-face target 752 screen=False
+{"target": 752, "best_residual": 205000.0, "best_counts": {"S": 2, "U": 10, "saddle": 10}, "best_faces": 527, "best_range": 0.6924057498388139, "elapsed_s": 187.39583817399944, "certified": null}
+search merged-face target 768 screen=False
+{"target": 768, "best_residual": 205200.0, "best_counts": {"S": 4, "U": 10, "saddle": 12}, "best_faces": 549, "best_range": 0.6878855605160362, "elapsed_s": 191.19968601999972, "certified": null}
+search merged-face target 784 screen=False
+{"target": 784, "best_residual": 205700.0, "best_counts": {"S": 4, "U": 7, "saddle": 9}, "best_faces": 555, "best_range": 0.7039019286592946, "elapsed_s": 188.8627599800002, "certified": null}
+search merged-face target 800 screen=False
+{"target": 800, "best_residual": 210200.0, "best_counts": {"S": 3, "U": 5, "saddle": 6}, "best_faces": 556, "best_range": 0.7062759130734215, "elapsed_s": 183.8230218230001, "certified": null}
+search merged-face target 816 screen=False
+{"target": 816, "best_residual": 213400.0, "best_counts": {"S": 2, "U": 6, "saddle": 6}, "best_faces": 568, "best_range": 0.6864361623011084, "elapsed_s": 192.1341133700007, "certified": null}
+search merged-face target 832 screen=False
+{"target": 832, "best_residual": 218500.0, "best_counts": {"S": 3, "U": 8, "saddle": 9}, "best_faces": 587, "best_range": 0.6888876912754592, "elapsed_s": 187.66407378700023, "certified": null}
+search merged-face target 848 screen=False
+{"target": 848, "best_residual": 219400.0, "best_counts": {"S": 3, "U": 9, "saddle": 10}, "best_faces": 605, "best_range": 0.6899916431341383, "elapsed_s": 188.82212969399916, "certified": null}
+search merged-face target 864 screen=False
+{"target": 864, "best_residual": 221600.0, "best_counts": {"S": 4, "U": 6, "saddle": 8}, "best_faces": 612, "best_range": 0.7005259512417004, "elapsed_s": 180.3834975969985, "certified": null}
+search merged-face target 880 screen=False
+{"target": 880, "best_residual": 236000.0, "best_counts": {"S": 4, "U": 6, "saddle": 8}, "best_faces": 610, "best_range": 0.6977403479292076, "elapsed_s": 176.80574169600004, "certified": null}
+search merged-face target 896 screen=False
+{"target": 896, "best_residual": 232200.0, "best_counts": {"S": 4, "U": 8, "saddle": 10}, "best_faces": 637, "best_range": 0.695765375299128, "elapsed_s": 190.58239504999983, "certified": null}
+search merged-face target 912 screen=False
+{"target": 912, "best_residual": 235000.0, "best_counts": {"S": 4, "U": 4, "saddle": 6}, "best_faces": 637, "best_range": 0.7140321313555767, "elapsed_s": 175.50800203700055, "certified": null}
+search merged-face target 928 screen=False
+{"target": 928, "best_residual": 241900.0, "best_counts": {"S": 3, "U": 10, "saddle": 11}, "best_faces": 660, "best_range": 0.69227206956855, "elapsed_s": 193.2015022300002, "certified": null}
+search merged-face target 944 screen=False
+{"target": 944, "best_residual": 247400.0, "best_counts": {"S": 2, "U": 10, "saddle": 10}, "best_faces": 666, "best_range": 0.6902527020919506, "elapsed_s": 194.55282260400054, "certified": null}
+search merged-face target 960 screen=False
+{"target": 960, "best_residual": 246200.0, "best_counts": {"S": 2, "U": 6, "saddle": 6}, "best_faces": 671, "best_range": 0.7147829120942881, "elapsed_s": 204.65078332899975, "certified": null}
+search merged-face target 976 screen=False
+{"target": 976, "best_residual": 265000.0, "best_counts": {"S": 2, "U": 10, "saddle": 10}, "best_faces": 676, "best_range": 0.6834856069315125, "elapsed_s": 212.80298480000056, "certified": null}
+search merged-face target 992 screen=False
+{"target": 992, "best_residual": 257600.0, "best_counts": {"S": 3, "U": 7, "saddle": 8}, "best_faces": 695, "best_range": 0.6998776142440192, "elapsed_s": 213.22087492900027, "certified": null}
+search merged-face target 1008 screen=False
+{"target": 1008, "best_residual": 281300.0, "best_counts": {"S": 4, "U": 11, "saddle": 13}, "best_faces": 697, "best_range": 0.687447139743797, "elapsed_s": 218.5078579630008, "certified": null}
+{
+  "phase": "no_certificate",
+  "lowest_certified_merged_faces": null,
+  "evaluations": 24990
+}

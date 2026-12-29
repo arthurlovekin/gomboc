@@ -1,7 +1,19 @@
+"""Mesh mass, normals, and convexity.
+
+Volume and center of mass are integrated only from a welded mesh whose
+faces have already been given one consistent orientation.
+"""
+
 import numpy as np
 
 
 def mass_properties(triangles: np.ndarray):
+    """Signed-tetrahedron volume and center of mass of an oriented triangle soup.
+
+    Callers must pass triangles that already share one orientation. The
+    validation pipeline does not use this on a raw STL: it welds and orients
+    the closed mesh first, then calls `mass_properties_mesh`.
+    """
     triangles = np.asarray(triangles, dtype=np.float64)
     a = triangles[:, 0]
     b = triangles[:, 1]
@@ -17,13 +29,21 @@ def mass_properties(triangles: np.ndarray):
     return abs(volume), com
 
 
+def mass_properties_mesh(welded) -> tuple[float, np.ndarray]:
+    """Volume and center of mass of a welded, consistently oriented mesh."""
+    if welded.faces.shape[0] == 0:
+        raise ValueError("could not compute volume or COM")
+    triangles = welded.vertices[welded.faces]
+    return mass_properties(triangles)
+
+
 def face_normals(welded) -> np.ndarray:
     v = welded.vertices
     f = welded.faces
     normals = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
     lengths = np.linalg.norm(normals, axis=1, keepdims=True)
     normals = normals / lengths
-    volume_sign, com = mass_properties(v[f])
+    _volume, com = mass_properties_mesh(welded)
     inward = np.sum(normals * (com - v[f[:, 0]]), axis=1)
     normals[inward > 0] *= -1.0
     return normals

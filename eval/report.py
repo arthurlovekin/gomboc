@@ -21,11 +21,12 @@ def write_json(path: str, report: dict) -> None:
 
 def summarize(report: dict) -> str:
     status = "PASS" if report.get("passed") else "FAIL"
+    counts = report.get("support_counts") or {}
     lines = [
         f"{status}: {report.get('path', '')}",
-        f"convex={report.get('convex')} watertight={report.get('watertight')}",
+        f"convex={report.get('convex')} watertight={report.get('watertight')} oriented={report.get('oriented')}",
         f"volume={report.get('volume')} com={report.get('com')}",
-        f"clustered={len(report.get('clustered_equilibria') or [])}",
+        f"support S={counts.get('S')} U={counts.get('U')} saddle={counts.get('saddle')}",
     ]
     for reason in report.get("reasons") or []:
         lines.append(f"reason: {reason}")

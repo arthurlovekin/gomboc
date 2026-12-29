@@ -1,19 +1,55 @@
 # Gömböc
-The [popularized gömböc](https://gomboc-shop.com/) is *not actually a mono-monostatic body*, but such objects do exist. I want to find one and 3d-print it. [docs/overview.md](docs/overview.md) has more details.
 
-## Directory structure
-- `docs/`: contains markdown files with overall goals, definitions, proofs, and excerpts from the literature
-- `eval/`: contains scripts that evaluate whether a given stl file is a gomboc, and a score function that measures how close a given stl file is to a gomboc.
-- `gomboc_stl/`: output folder where valid gomboc stl files are saved.
-- `old_experiments/`: contains old experiments that are no longer used.
-- `references/`: contains pdf files of key papers
+Find a convex homogeneous body with one stable rest and one unstable rest, then score its radius range. [docs/overview.md](docs/overview.md) has the definition and the print goal.
 
-## Validator
+Git history keeps earlier searches, certificates, and checkers. This tree keeps the tools a later search still needs.
 
-From the repo root, using the project venv:
+## Entry points
 
-`..\gomboc_venv\Scripts\python.exe -m eval.validator eval\stl\Cube.stl`
+Load a mesh:
 
-Full evaluation:
+```bash
+python3 -c "from eval.mesh_io import load_triangles; print(load_triangles('eval/stl/Cube.stl').shape)"
+```
 
-`..\gomboc_venv\Scripts\python.exe -m eval.run_eval`
+Certify a mesh:
+
+```bash
+python3 -m eval.validator eval/stl/Cube.stl
+```
+
+`eval.validator.validate_stl` welds the mesh, orients the closed surface, and only then computes volume and center of mass. It counts support equilibria on coplanar-merged faces, edges, and vertices. A pass requires a convex watertight body with `S=1`, `U=1`, and `saddle=0`. A reported contact fails if its point is not on the mesh.
+
+Score radius range from that report:
+
+```bash
+python3 -c "from eval.score import radius_range"
+```
+
+`eval.score.score_mesh(report, vertices)` uses the validation center of mass. Range is `(max_radius - min_radius) / max_radius`. The search bar is `0.10`.
+
+Render a stable-down view:
+
+```bash
+python3 -m eval.render eval/stl/Cube.stl --out /tmp/cube
+```
+
+The renderer needs exactly one stable support. It writes `prefix-front.png` and `prefix-back.png`.
+
+Search:
+
+```bash
+python3 -m search.hull_search --trials 20 --seed 1
+```
+
+## What is not certified
+
+Earlier 8-face and 9-face “strict” polyhedra are not certified. Those counts used a center of mass from inconsistently wound triangles. With a consistently oriented center of mass, `eval/stl/poly_strict_gomboc_9mf.stl` has support counts `S=8`, `U=10`, `saddle=16`.
+
+`eval/gomboc_checker.py` is the historical face/vertex support script. Its public functions are unchanged. It is not the certificate.
+
+## Tests
+
+```bash
+python3 -m pytest
+```

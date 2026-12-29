@@ -1,1 +1,1 @@
-# Search entry points for the sphere-normal gömböc construction.
+"""Search entry point: `python -m search.hull_search`."""

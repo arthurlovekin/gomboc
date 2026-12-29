@@ -168,7 +168,12 @@ def weld_mesh(triangles: np.ndarray, weld_tol: float) -> WeldedMesh:
                                     vertices[faces[:, 2]] - vertices[faces[:, 0]]), axis=1)
     if np.any(areas <= weld_tol * weld_tol):
         raise ValueError("degenerate faces after welding")
+    return assemble_mesh(vertices, faces)
 
+
+def assemble_mesh(vertices: np.ndarray, faces: np.ndarray) -> WeldedMesh:
+    vertices = np.asarray(vertices, dtype=np.float64)
+    faces = np.asarray(faces, dtype=np.int32)
     edge_map = {}
     for fi, face in enumerate(faces):
         for a, b in ((face[0], face[1]), (face[1], face[2]), (face[2], face[0])):
@@ -200,8 +205,78 @@ def weld_mesh(triangles: np.ndarray, weld_tol: float) -> WeldedMesh:
     return WeldedMesh(
         vertices=vertices,
         faces=faces,
-        edges=np.asarray(edges, dtype=np.int32),
-        edge_faces=np.asarray(edge_faces, dtype=np.int32),
+        edges=np.asarray(edges, dtype=np.int32).reshape(-1, 2),
+        edge_faces=np.asarray(edge_faces, dtype=np.int32).reshape(-1, 2),
         vertex_faces=vertex_faces,
         face_neighbors=face_neighbors,
     )
+
+
+def _directed_edge_map(faces: np.ndarray) -> dict[tuple[int, int], list[tuple[int, int, int]]]:
+    directed: dict[tuple[int, int], list[tuple[int, int, int]]] = {}
+    for fi, face in enumerate(faces):
+        a, b, c = int(face[0]), int(face[1]), int(face[2])
+        for start, end in ((a, b), (b, c), (c, a)):
+            key = (min(start, end), max(start, end))
+            directed.setdefault(key, []).append((fi, start, end))
+    return directed
+
+
+def orient_mesh(welded: WeldedMesh) -> WeldedMesh:
+    """Flip welded faces so neighboring triangles share opposite edge directions.
+
+    The returned mesh is consistently oriented and has positive signed volume.
+    Mixed STL winding is repaired here, before volume or center of mass.
+    """
+    faces = np.asarray(welded.faces, dtype=np.int32).copy()
+    if faces.shape[0] == 0:
+        raise ValueError("mesh has no faces")
+    if welded.edge_faces.shape[0] == 0 or np.any(welded.edge_faces < 0):
+        raise ValueError("mesh is not a closed manifold")
+
+    directed = _directed_edge_map(faces)
+    flip = np.zeros(faces.shape[0], dtype=bool)
+    seen = np.zeros(faces.shape[0], dtype=bool)
+    for start in range(faces.shape[0]):
+        if seen[start]:
+            continue
+        seen[start] = True
+        stack = [start]
+        while stack:
+            fi = stack.pop()
+            face = faces[fi]
+            if flip[fi]:
+                face = face[[0, 2, 1]]
+            a, b, c = int(face[0]), int(face[1]), int(face[2])
+            for u, v in ((a, b), (b, c), (c, a)):
+                key = (min(u, v), max(u, v))
+                partners = directed[key]
+                if len(partners) != 2:
+                    raise ValueError("mesh is not a closed manifold")
+                for other, ou, ov in partners:
+                    if other == fi:
+                        continue
+                    # Neighbor must end opposite to this face's directed edge.
+                    required_flip = (ou, ov) == (u, v)
+                    if seen[other]:
+                        if bool(flip[other]) != required_flip:
+                            raise ValueError("mesh orientation is inconsistent")
+                    else:
+                        flip[other] = required_flip
+                        seen[other] = True
+                        stack.append(other)
+
+    faces[flip] = faces[flip][:, [0, 2, 1]]
+    vertices = welded.vertices
+    signed = _signed_volume(vertices, faces)
+    if signed < 0.0:
+        faces = faces[:, [0, 2, 1]]
+        signed = -signed
+    if not np.isfinite(signed) or signed == 0.0:
+        raise ValueError("could not orient mesh")
+    return assemble_mesh(vertices, faces)
+
+
+def _signed_volume(vertices: np.ndarray, faces: np.ndarray) -> float:
+    tri = vertices[faces]
+    return float(np.sum(np.einsum("ij,ij->i", tri[:, 0], np.cross(tri[:, 1], tri[:, 2]))) / 6.0)

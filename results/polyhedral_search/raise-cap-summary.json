@@ -1,0 +1,87 @@
+{
+  "controls_ok": true,
+  "certified": [],
+  "lowest_certified_merged_faces": null,
+  "counts_tried": [
+    {
+      "target_faces": 112,
+      "elapsed_s": 46.42915079300019,
+      "best_faces": 112,
+      "best_counts": {
+        "S": 2,
+        "U": 7,
+        "saddle": 7
+      },
+      "best_range": 0.7059915008725137,
+      "best_residual": 17500.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 128,
+      "elapsed_s": 51.310068984999816,
+      "best_faces": 129,
+      "best_counts": {
+        "S": 3,
+        "U": 5,
+        "saddle": 6
+      },
+      "best_range": 0.6981159507625021,
+      "best_residual": 15800.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 144,
+      "elapsed_s": 55.6579030490002,
+      "best_faces": 143,
+      "best_counts": {
+        "S": 2,
+        "U": 8,
+        "saddle": 8
+      },
+      "best_range": 0.6929707599763626,
+      "best_residual": 20800.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 160,
+      "elapsed_s": 61.62030623700002,
+      "best_faces": 160,
+      "best_counts": {
+        "S": 2,
+        "U": 7,
+        "saddle": 7
+      },
+      "best_range": 0.6833095922397934,
+      "best_residual": 17500.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 176,
+      "elapsed_s": 68.49229149800021,
+      "best_faces": 178,
+      "best_counts": {
+        "S": 4,
+        "U": 3,
+        "saddle": 5
+      },
+      "best_range": 0.7086058476441393,
+      "best_residual": 14100.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 192,
+      "elapsed_s": 70.1942971100002,
+      "best_faces": 187,
+      "best_counts": {
+        "S": 2,
+        "U": 6,
+        "saddle": 6
+      },
+      "best_range": 0.7045681593986554,
+      "best_residual": 19000.0,
+      "best_passed": false
+    }
+  ],
+  "evaluations": 2940,
+  "phase": "no_certificate"
+}

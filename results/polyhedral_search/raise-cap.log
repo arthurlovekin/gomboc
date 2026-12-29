@@ -1,0 +1,18 @@
+controls ok
+search merged-face target 112 screen=False
+{"target": 112, "best_residual": 17500.0, "best_counts": {"S": 2, "U": 7, "saddle": 7}, "best_faces": 112, "best_range": 0.7059915008725137, "elapsed_s": 46.42915079300019, "certified": null}
+search merged-face target 128 screen=False
+{"target": 128, "best_residual": 15800.0, "best_counts": {"S": 3, "U": 5, "saddle": 6}, "best_faces": 129, "best_range": 0.6981159507625021, "elapsed_s": 51.310068984999816, "certified": null}
+search merged-face target 144 screen=False
+{"target": 144, "best_residual": 20800.0, "best_counts": {"S": 2, "U": 8, "saddle": 8}, "best_faces": 143, "best_range": 0.6929707599763626, "elapsed_s": 55.6579030490002, "certified": null}
+search merged-face target 160 screen=False
+{"target": 160, "best_residual": 17500.0, "best_counts": {"S": 2, "U": 7, "saddle": 7}, "best_faces": 160, "best_range": 0.6833095922397934, "elapsed_s": 61.62030623700002, "certified": null}
+search merged-face target 176 screen=False
+{"target": 176, "best_residual": 14100.0, "best_counts": {"S": 4, "U": 3, "saddle": 5}, "best_faces": 178, "best_range": 0.7086058476441393, "elapsed_s": 68.49229149800021, "certified": null}
+search merged-face target 192 screen=False
+{"target": 192, "best_residual": 19000.0, "best_counts": {"S": 2, "U": 6, "saddle": 6}, "best_faces": 187, "best_range": 0.7045681593986554, "elapsed_s": 70.1942971100002, "certified": null}
+{
+  "phase": "no_certificate",
+  "lowest_certified_merged_faces": null,
+  "evaluations": 2940
+}

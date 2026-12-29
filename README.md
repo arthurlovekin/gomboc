@@ -40,7 +40,11 @@ Search:
 
 ```bash
 python3 -m search.hull_search --trials 20 --seed 1
+python3 -m search.polyhedral_controls
+python3 -m search.polyhedral_search --schedule
 ```
+
+The polyhedral search builds intersecting half-planes, writes the hull mesh, and scores that mesh with `validate_stl`. A body is kept only when the validator passes and the center-of-mass radius range is at least `0.10`. Face count is the coplanar-merged count.
 
 ## What is not certified
 

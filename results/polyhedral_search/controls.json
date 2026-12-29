@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "controls": [
+    {
+      "name": "cube",
+      "path": "/agent/repos/gomboc/eval/stl/Cube.stl",
+      "exists": true,
+      "ok": true,
+      "passed": false,
+      "support_counts": {
+        "S": 6,
+        "U": 8,
+        "saddle": 12
+      },
+      "merged_faces": 6,
+      "triangles": 12,
+      "vertices": 8,
+      "range": 3.845925372767127e-16,
+      "certified": false,
+      "reasons": [
+        "support counts are S=6 U=8 saddle=12, need S=1 U=1 saddle=0"
+      ]
+    },
+    {
+      "name": "right_triangular_pyramid",
+      "path": "/agent/repos/gomboc/eval/stl/right_triangular_pyramid.stl",
+      "exists": true,
+      "ok": true,
+      "passed": false,
+      "support_counts": {
+        "S": 4,
+        "U": 4,
+        "saddle": 6
+      },
+      "merged_faces": 4,
+      "triangles": 4,
+      "vertices": 4,
+      "range": 0.4777670321329065,
+      "certified": false,
+      "reasons": [
+        "support counts are S=4 U=4 saddle=6, need S=1 U=1 saddle=0"
+      ]
+    },
+    {
+      "name": "withdrawn_9mf",
+      "path": "/agent/repos/gomboc/eval/stl/poly_strict_gomboc_9mf.stl",
+      "exists": true,
+      "ok": true,
+      "passed": false,
+      "support_counts": {
+        "S": 8,
+        "U": 10,
+        "saddle": 16
+      },
+      "merged_faces": 9,
+      "triangles": 24,
+      "vertices": 14,
+      "range": 0.5665476678901071,
+      "certified": false,
+      "reasons": [
+        "support counts are S=8 U=10 saddle=16, need S=1 U=1 saddle=0"
+      ]
+    },
+    {
+      "name": "withdrawn_lowest_8mf",
+      "path": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/poly-lowest-8mf.stl",
+      "exists": true,
+      "ok": true,
+      "passed": false,
+      "support_counts": {
+        "S": 5,
+        "U": 8,
+        "saddle": 11
+      },
+      "merged_faces": 8,
+      "triangles": 20,
+      "vertices": 12,
+      "range": 0.5610657951493547,
+      "certified": false,
+      "reasons": [
+        "support counts are S=5 U=8 saddle=11, need S=1 U=1 saddle=0"
+      ]
+    },
+    {
+      "name": "withdrawn_spiky_8mf",
+      "path": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/poly-spiky-8mf.stl",
+      "exists": true,
+      "ok": true,
+      "passed": false,
+      "support_counts": {
+        "S": 5,
+        "U": 3,
+        "saddle": 6
+      },
+      "merged_faces": 8,
+      "triangles": 20,
+      "vertices": 12,
+      "range": 0.7170894734548112,
+      "certified": false,
+      "reasons": [
+        "support counts are S=5 U=3 saddle=6, need S=1 U=1 saddle=0"
+      ]
+    },
+    {
+      "name": "withdrawn_round_9mf",
+      "path": "/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/poly-round-9mf.stl",
+      "exists": true,
+      "ok": true,
+      "passed": false,
+      "support_counts": {
+        "S": 6,
+        "U": 7,
+        "saddle": 11
+      },
+      "merged_faces": 9,
+      "triangles": 24,
+      "vertices": 14,
+      "range": 0.4731606761755611,
+      "certified": false,
+      "reasons": [
+        "support counts are S=6 U=7 saddle=11, need S=1 U=1 saddle=0"
+      ]
+    }
+  ]
+}

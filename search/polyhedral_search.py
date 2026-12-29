@@ -43,6 +43,8 @@ SCREEN_COUNTS = (8, 10, 12)
 HIGH_CAP = 48
 RAISE_CAPS = (64, 80, 96)
 ABOVE_96 = (112, 128, 144, 160, 176, 192)
+# 192 + 16, continuing until the count is past 1000.
+TO_1008 = tuple(range(208, 1009, 16))
 MIDDLE_COUNTS = (40, 32, 24, 16)
 FLOOR_COUNTS = (6, 7, 9, 11)
 
@@ -461,15 +463,46 @@ def _run_schedule_body(state, out_dir, seed, max_counts, controls) -> dict:
     return result
 
 
-def run_above_96(out_dir: Path, seed: int = 17, workers: int = 4) -> dict:
-    """Raise the uncertified cap above 96 in steps of 16, stopping at 192 or a certificate."""
+def _count_rows(state: SearchState) -> list[dict]:
+    return [
+        {
+            "target_faces": row["target_faces"],
+            "elapsed_s": row["elapsed_s"],
+            "best_faces": None if row["best"] is None else row["best"].get("merged_faces"),
+            "best_counts": None if row["best"] is None else row["best"].get("support_counts"),
+            "best_range": None if row["best"] is None else row["best"].get("range"),
+            "best_residual": None if row["best"] is None else row["best"].get("residual"),
+            "best_passed": None if row["best"] is None else row["best"].get("passed"),
+        }
+        for row in state.counts_tried
+    ]
+
+
+def _clear_work(state: SearchState) -> None:
+    if not state.work_dir.exists():
+        return
+    for path in state.work_dir.glob("cand_*.stl"):
+        path.unlink()
+
+
+def run_raise_cap(
+    out_dir: Path,
+    counts: tuple[int, ...],
+    stop_at: int,
+    status_name: str,
+    summary_name: str,
+    seed: int = 17,
+    workers: int = 4,
+) -> dict:
+    """Raise the uncertified cap in the given order, stopping at stop_at or a certificate."""
     controls = run_controls()
     if not controls["ok"]:
         raise SystemExit("controls failed; search did not start")
     state = SearchState(out_dir, workers=workers)
     print("controls ok", flush=True)
+    certified_mode = False
     try:
-        pending = list(ABOVE_96)
+        pending = list(counts)
         tried = set()
         while pending:
             target = pending.pop(0)
@@ -478,9 +511,10 @@ def run_above_96(out_dir: Path, seed: int = 17, workers: int = 4) -> dict:
             print(f"search merged-face target {target} screen=False", flush=True)
             summary = optimize_count(state, target, seed=seed + target, screen=False)
             tried.add(target)
+            _clear_work(state)
             write_status(
                 state,
-                out_dir / "raise-cap-status.json",
+                out_dir / status_name,
                 extra={"controls": controls, "phase": "raise_cap", "last_target": target},
             )
             print(
@@ -499,43 +533,63 @@ def run_above_96(out_dir: Path, seed: int = 17, workers: int = 4) -> dict:
             )
             lowest = lowest_certified_faces(state)
             if lowest is not None:
+                certified_mode = True
                 pending = [count for count in descent_targets(lowest) if count not in tried]
                 print(f"certificate at {lowest} faces; descent {pending}", flush=True)
-                if not summary["certified_here"]:
-                    print(f"fresh start at missed descent count {target}", flush=True)
-                    optimize_count(state, target, seed=seed + 1000 + target, screen=target <= 16)
-            elif target == 192:
+            elif target == stop_at and not certified_mode:
                 break
+            # Plan: if one descent count misses, try one fresh start at that same count.
+            if certified_mode and not summary["certified_here"]:
+                print(f"fresh start at missed descent count {target}", flush=True)
+                optimize_count(state, target, seed=seed + 1000 + target, screen=target <= 16)
+                _clear_work(state)
         result = {
             "controls_ok": True,
             "certified": state.certified,
             "lowest_certified_merged_faces": lowest_certified_faces(state),
-            "counts_tried": [
-                {
-                    "target_faces": row["target_faces"],
-                    "elapsed_s": row["elapsed_s"],
-                    "best_faces": None if row["best"] is None else row["best"].get("merged_faces"),
-                    "best_counts": None if row["best"] is None else row["best"].get("support_counts"),
-                    "best_range": None if row["best"] is None else row["best"].get("range"),
-                    "best_residual": None if row["best"] is None else row["best"].get("residual"),
-                    "best_passed": None if row["best"] is None else row["best"].get("passed"),
-                }
-                for row in state.counts_tried
-            ],
+            "counts_tried": _count_rows(state),
             "evaluations": state.eval_index,
             "phase": "certified" if state.certified else "no_certificate",
+            "stop_at": stop_at,
         }
-        write_status(state, out_dir / "raise-cap-status.json", extra=result)
-        (out_dir / "raise-cap-summary.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        write_status(state, out_dir / status_name, extra=result)
+        (out_dir / summary_name).write_text(json.dumps(result, indent=2), encoding="utf-8")
         return result
     finally:
         state.close()
+
+
+def run_above_96(out_dir: Path, seed: int = 17, workers: int = 4) -> dict:
+    """Raise the uncertified cap above 96 in steps of 16, stopping at 192 or a certificate."""
+    return run_raise_cap(
+        out_dir,
+        ABOVE_96,
+        192,
+        "raise-cap-status.json",
+        "raise-cap-summary.json",
+        seed=seed,
+        workers=workers,
+    )
+
+
+def run_to_1008(out_dir: Path, seed: int = 17, workers: int = 4) -> dict:
+    """Raise the uncertified cap above 192 in steps of 16, stopping at 1008 or a certificate."""
+    return run_raise_cap(
+        out_dir,
+        TO_1008,
+        1008,
+        "to-1008-status.json",
+        "to-1008-summary.json",
+        seed=seed,
+        workers=workers,
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description="Search polyhedral gömböcs.")
     parser.add_argument("--schedule", action="store_true")
     parser.add_argument("--raise-cap", action="store_true")
+    parser.add_argument("--raise-to-1008", action="store_true")
     parser.add_argument("--faces", type=int)
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--out", default=str(DEFAULT_OUT))
@@ -561,6 +615,10 @@ def main():
         return
     if args.raise_cap:
         result = run_above_96(out_dir, seed=args.seed, workers=args.workers)
+        print(json.dumps({k: result[k] for k in ("phase", "lowest_certified_merged_faces", "evaluations")}, indent=2))
+        return
+    if args.raise_to_1008:
+        result = run_to_1008(out_dir, seed=args.seed, workers=args.workers)
         print(json.dumps({k: result[k] for k in ("phase", "lowest_certified_merged_faces", "evaluations")}, indent=2))
         return
     result = run_schedule(out_dir, seed=args.seed, max_counts=args.max_counts, workers=args.workers)

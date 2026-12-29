@@ -12,7 +12,7 @@ from search.halfplane import (
 )
 from search.polyhedral_controls import run_controls
 from search.polyhedral_eval import evaluate_mesh_file, evaluate_planes, merged_face_count
-from search.polyhedral_search import descent_targets, uncertified_order
+from search.polyhedral_search import TO_1008, descent_targets, uncertified_order
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -89,3 +89,7 @@ def test_face_schedule_order():
     assert descent_targets(48)[-1] == 6
     assert 16 in descent_targets(48)
     assert descent_targets(12)[0] == 11
+    assert TO_1008[0] == 208
+    assert TO_1008[-1] == 1008
+    assert all(b - a == 16 for a, b in zip(TO_1008, TO_1008[1:]))
+    assert descent_targets(400)[0] == 396

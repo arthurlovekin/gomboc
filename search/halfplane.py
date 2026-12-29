@@ -72,7 +72,8 @@ def halfplane_intersection(
         raise ValueError("interior point is not strictly inside every half-plane")
     halfspaces = np.column_stack([unit, -(unit @ interior + slack)])
     try:
-        intersection = HalfspaceIntersection(halfspaces, interior)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            intersection = HalfspaceIntersection(halfspaces, interior)
     except (QhullError, ValueError) as exc:
         raise ValueError(f"half-plane intersection failed: {exc}") from exc
     vertices = np.asarray(intersection.intersections, dtype=np.float64)
@@ -81,8 +82,8 @@ def halfplane_intersection(
     if not np.all(np.isfinite(vertices)):
         raise ValueError("intersection vertices are not finite")
     extent = float(np.max(np.linalg.norm(vertices - interior, axis=1)))
-    if not np.isfinite(extent) or extent > 1e6:
-        raise ValueError("intersection is unbounded")
+    if not np.isfinite(extent) or extent > 25.0:
+        raise ValueError("intersection is unbounded or extremely elongated")
     return vertices
 
 

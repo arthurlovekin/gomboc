@@ -48,12 +48,12 @@ FLOOR_COUNTS = (6, 7, 9, 11)
 
 def _budget_for(face_count: int, screen: bool) -> dict:
     if screen or face_count <= 12:
-        return {"random_trials": 900, "population": 24, "generations": 28, "starts": 2, "local": 120}
+        return {"random_trials": 1600, "population": 28, "generations": 36, "starts": 2, "local": 200}
     if face_count <= 24:
-        return {"random_trials": 500, "population": 20, "generations": 20, "starts": 2, "local": 80}
+        return {"random_trials": 800, "population": 24, "generations": 24, "starts": 2, "local": 120}
     if face_count <= 48:
-        return {"random_trials": 280, "population": 20, "generations": 16, "starts": 2, "local": 60}
-    return {"random_trials": 140, "population": 16, "generations": 12, "starts": 1, "local": 40}
+        return {"random_trials": 400, "population": 20, "generations": 20, "starts": 2, "local": 80}
+    return {"random_trials": 200, "population": 16, "generations": 14, "starts": 1, "local": 50}
 
 
 def _eval_job(payload: tuple) -> dict:

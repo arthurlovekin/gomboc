@@ -1,0 +1,285 @@
+{
+  "controls_ok": true,
+  "controls": [
+    {
+      "name": "cube",
+      "passed": false,
+      "support_counts": {
+        "S": 6,
+        "U": 8,
+        "saddle": 12
+      },
+      "merged_faces": 6,
+      "range": 3.845925372767127e-16,
+      "ok": true
+    },
+    {
+      "name": "right_triangular_pyramid",
+      "passed": false,
+      "support_counts": {
+        "S": 4,
+        "U": 4,
+        "saddle": 6
+      },
+      "merged_faces": 4,
+      "range": 0.4777670321329065,
+      "ok": true
+    },
+    {
+      "name": "withdrawn_9mf",
+      "passed": false,
+      "support_counts": {
+        "S": 8,
+        "U": 10,
+        "saddle": 16
+      },
+      "merged_faces": 9,
+      "range": 0.5665476678901071,
+      "ok": true
+    },
+    {
+      "name": "withdrawn_lowest_8mf",
+      "passed": false,
+      "support_counts": {
+        "S": 5,
+        "U": 8,
+        "saddle": 11
+      },
+      "merged_faces": 8,
+      "range": 0.5610657951493547,
+      "ok": true
+    },
+    {
+      "name": "withdrawn_spiky_8mf",
+      "passed": false,
+      "support_counts": {
+        "S": 5,
+        "U": 3,
+        "saddle": 6
+      },
+      "merged_faces": 8,
+      "range": 0.7170894734548112,
+      "ok": true
+    },
+    {
+      "name": "withdrawn_round_9mf",
+      "passed": false,
+      "support_counts": {
+        "S": 6,
+        "U": 7,
+        "saddle": 11
+      },
+      "merged_faces": 9,
+      "range": 0.4731606761755611,
+      "ok": true
+    }
+  ],
+  "phase": "no_certificate",
+  "evaluations": 38654,
+  "lowest_certified_merged_faces": null,
+  "certified": [],
+  "counts_tried": [
+    {
+      "target_faces": 8,
+      "elapsed_s": 17.198693021000054,
+      "best_faces": 8,
+      "best_counts": {
+        "S": 2,
+        "U": 2,
+        "saddle": 2
+      },
+      "best_range": 0.8520609499420831,
+      "best_residual": 5000.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 10,
+      "elapsed_s": 22.93169667699999,
+      "best_faces": 10,
+      "best_counts": {
+        "S": 2,
+        "U": 2,
+        "saddle": 2
+      },
+      "best_range": 0.5350545476600631,
+      "best_residual": 5000.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 12,
+      "elapsed_s": 31.218988156000023,
+      "best_faces": 12,
+      "best_counts": {
+        "S": 2,
+        "U": 2,
+        "saddle": 2
+      },
+      "best_range": 0.7152946607552498,
+      "best_residual": 5000.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 48,
+      "elapsed_s": 39.88297262200001,
+      "best_faces": 47,
+      "best_counts": {
+        "S": 4,
+        "U": 2,
+        "saddle": 4
+      },
+      "best_range": 0.5819194339049961,
+      "best_residual": 10800.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 64,
+      "elapsed_s": 16.132109323999998,
+      "best_faces": 61,
+      "best_counts": {
+        "S": 2,
+        "U": 5,
+        "saddle": 5
+      },
+      "best_range": 0.7153443026833832,
+      "best_residual": 14900.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 80,
+      "elapsed_s": 21.4821554560001,
+      "best_faces": 78,
+      "best_counts": {
+        "S": 2,
+        "U": 5,
+        "saddle": 5
+      },
+      "best_range": 0.6649596677378611,
+      "best_residual": 14100.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 96,
+      "elapsed_s": 21.822739576999993,
+      "best_faces": 94,
+      "best_counts": {
+        "S": 2,
+        "U": 5,
+        "saddle": 5
+      },
+      "best_range": 0.7536259954390592,
+      "best_residual": 14100.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 40,
+      "elapsed_s": 29.758743922000008,
+      "best_faces": 40,
+      "best_counts": {
+        "S": 3,
+        "U": 2,
+        "saddle": 3
+      },
+      "best_range": 0.7128326305303798,
+      "best_residual": 7500.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 32,
+      "elapsed_s": 23.14635734000001,
+      "best_faces": 32,
+      "best_counts": {
+        "S": 3,
+        "U": 2,
+        "saddle": 3
+      },
+      "best_range": 0.6842462672687677,
+      "best_residual": 7500.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 24,
+      "elapsed_s": 30.591734463999956,
+      "best_faces": 24,
+      "best_counts": {
+        "S": 3,
+        "U": 2,
+        "saddle": 3
+      },
+      "best_range": 0.679750693612767,
+      "best_residual": 7500.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 16,
+      "elapsed_s": 21.912851414999977,
+      "best_faces": 16,
+      "best_counts": {
+        "S": 2,
+        "U": 2,
+        "saddle": 2
+      },
+      "best_range": 0.8425689476433944,
+      "best_residual": 5000.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 6,
+      "elapsed_s": 12.510769501999903,
+      "best_faces": 6,
+      "best_counts": {
+        "S": 2,
+        "U": 2,
+        "saddle": 2
+      },
+      "best_range": 0.7853004756957989,
+      "best_residual": 5000.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 7,
+      "elapsed_s": 15.41253802999995,
+      "best_faces": 7,
+      "best_counts": {
+        "S": 2,
+        "U": 2,
+        "saddle": 2
+      },
+      "best_range": 0.8235646354885873,
+      "best_residual": 5000.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 9,
+      "elapsed_s": 20.90610602100014,
+      "best_faces": 9,
+      "best_counts": {
+        "S": 2,
+        "U": 2,
+        "saddle": 2
+      },
+      "best_range": 0.7392467226074015,
+      "best_residual": 5000.0,
+      "best_passed": false
+    },
+    {
+      "target_faces": 11,
+      "elapsed_s": 25.841062846000113,
+      "best_faces": 11,
+      "best_counts": {
+        "S": 2,
+        "U": 2,
+        "saddle": 2
+      },
+      "best_range": 0.6084406929854294,
+      "best_residual": 5000.0,
+      "best_passed": false
+    }
+  ],
+  "continuation": {
+    "random_restarts": "2000 compact trials at 8, 10, 12, 16 faces and 600 at 24 and 48; no S=1 and no U=1",
+    "local_from_near_misses": "4000 mutations at 6, 7, 8, 9, 10, 11, 12, 16; counts stayed S=2 U=2 saddle=2",
+    "margin_search": "2500 steps at 6, 8, 9, 10, 12, 16; second-face margin shrank and the checker still failed",
+    "certified": []
+  },
+  "first_pass_note": "An earlier pass without the compactness cut produced needle intersections. Those meshes are not certificates. The table below is the compact rerun."
+}

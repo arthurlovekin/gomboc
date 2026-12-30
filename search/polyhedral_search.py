@@ -137,7 +137,12 @@ class SearchState:
             "method": meta.get("method"),
         }
         previous_support = self.best_support_by_count.get(face_target)
-        usable = result.get("merged_faces") is not None
+        report = result.get("report") or {}
+        usable = (
+            result.get("merged_faces") is not None
+            and bool(report.get("convex"))
+            and bool(report.get("watertight"))
+        )
         if usable and (
             previous_support is None or support_row["support_error"] < previous_support["support_error"]
         ):

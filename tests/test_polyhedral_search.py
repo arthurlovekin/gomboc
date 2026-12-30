@@ -133,6 +133,9 @@ def test_support_counts_outrank_the_face_gap():
     assert uncertified_residual(closer_support, 48) < uncertified_residual(closer_faces, 48)
     failed = {"merged_faces": None, "residual": 1.0e12}
     assert uncertified_residual(closer_faces, 48) < failed["residual"]
+    nonconvex = dict(closer_support)
+    nonconvex["report"] = {"watertight": True, "convex": False}
+    assert uncertified_residual(closer_faces, 48) < uncertified_residual(nonconvex, 48)
 
 
 def test_budget_grows_above_48_faces():

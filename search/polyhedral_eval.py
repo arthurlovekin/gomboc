@@ -273,10 +273,12 @@ def uncertified_residual(result: dict, target_faces: int | None = None) -> float
         return INVALID_COST
     report = result.get("report") or {}
     cost = 0.0
+    # A failed convexity or watertight check must stay worse than any
+    # convex watertight body, including one with many extra equilibria.
     if not report.get("watertight"):
-        cost += 1.0e7
+        cost += 2.0e10
     if not report.get("convex"):
-        cost += 5.0e6
+        cost += 1.0e10
     if below_search_floor(result):
         cost += 2.0e6
     counts = result.get("support_counts") or {}

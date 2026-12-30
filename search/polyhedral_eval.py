@@ -27,7 +27,7 @@ from search.halfplane import active_plane_mask, halfplane_intersection, halfplan
 MIN_VERTICES = 7
 MIN_MERGED_FACES = 6
 MIN_TRIANGLES = 10
-INVALID_COST = 1.0e6
+INVALID_COST = 1.0e12
 
 
 def shape_class(score: dict | None) -> str:

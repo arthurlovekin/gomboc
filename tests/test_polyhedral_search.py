@@ -131,6 +131,8 @@ def test_support_counts_outrank_the_face_gap():
         "margin_cost": 0.2,
     }
     assert uncertified_residual(closer_support, 48) < uncertified_residual(closer_faces, 48)
+    failed = {"merged_faces": None, "residual": 1.0e12}
+    assert uncertified_residual(closer_faces, 48) < failed["residual"]
 
 
 def test_budget_grows_above_48_faces():

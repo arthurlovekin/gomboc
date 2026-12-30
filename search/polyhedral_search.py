@@ -137,7 +137,10 @@ class SearchState:
             "method": meta.get("method"),
         }
         previous_support = self.best_support_by_count.get(face_target)
-        if previous_support is None or support_row["support_error"] < previous_support["support_error"]:
+        usable = result.get("merged_faces") is not None
+        if usable and (
+            previous_support is None or support_row["support_error"] < previous_support["support_error"]
+        ):
             self.best_support_by_count[face_target] = support_row
         if result.get("certified"):
             already = any(

@@ -33,8 +33,10 @@ from search.polyhedral_eval import (
     evaluate_planes,
     public_result,
     stage_b_cost,
+    support_error,
     uncertified_residual,
 )
+from search.polyhedral_starts import known_mesh_starts
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "results" / "polyhedral_search"
@@ -50,13 +52,28 @@ FLOOR_COUNTS = (6, 7, 9, 11)
 
 
 def _budget_for(face_count: int, screen: bool) -> dict:
+    """Trial budget grows with the plane-parameter count, especially above 48 faces."""
+    face_count = int(face_count)
+    parameters = 4 * max(face_count, 6)
     if screen or face_count <= 12:
-        return {"random_trials": 1600, "population": 28, "generations": 36, "starts": 2, "local": 200}
-    if face_count <= 24:
-        return {"random_trials": 800, "population": 24, "generations": 24, "starts": 2, "local": 120}
-    if face_count <= 48:
-        return {"random_trials": 400, "population": 20, "generations": 20, "starts": 2, "local": 80}
-    return {"random_trials": 200, "population": 16, "generations": 14, "starts": 1, "local": 50}
+        budget = {"random_trials": 1600, "population": 28, "generations": 36, "starts": 2, "local": 200}
+    elif face_count <= 24:
+        budget = {"random_trials": 800, "population": 24, "generations": 24, "starts": 2, "local": 120}
+    elif face_count <= 48:
+        budget = {"random_trials": 400, "population": 20, "generations": 20, "starts": 2, "local": 80}
+    else:
+        # The previous high-cap budget was the smallest one. Scale it with face count,
+        # and keep the population modest so a full pass through 1008 can finish.
+        scale = (face_count / 48.0) ** 0.5
+        budget = {
+            "random_trials": min(420, int(round(200 * scale))),
+            "population": 12,
+            "generations": min(14, int(round(8 * scale))),
+            "starts": 1,
+            "local": min(36, int(round(28 * scale))),
+        }
+    budget["plane_parameters"] = parameters
+    return budget
 
 
 def _eval_job(payload: tuple) -> dict:
@@ -77,11 +94,17 @@ class SearchState:
         self.certified: list[dict] = []
         self.counts_tried: list[dict] = []
         self.best_by_count: dict[int, dict] = {}
+        self.best_support_by_count: dict[int, dict] = {}
+        self.log_path = out_dir / "improved-candidates.jsonl"
+        self.log_handle = self.log_path.open("w", encoding="utf-8")
 
     def close(self) -> None:
         if self.pool is not None:
             self.pool.shutdown(wait=True)
             self.pool = None
+        if self.log_handle is not None:
+            self.log_handle.close()
+            self.log_handle = None
 
     def next_path(self) -> str:
         self.eval_index += 1
@@ -104,6 +127,18 @@ class SearchState:
                     "offsets": np.asarray(result["offsets"]).tolist(),
                 }
             self.best_by_count[face_target] = stored
+        support_row = {
+            "support_counts": row.get("support_counts"),
+            "support_error": support_error(row.get("support_counts")),
+            "merged_faces": row.get("merged_faces"),
+            "range": row.get("range"),
+            "passed": row.get("passed"),
+            "residual": row.get("residual"),
+            "method": meta.get("method"),
+        }
+        previous_support = self.best_support_by_count.get(face_target)
+        if previous_support is None or support_row["support_error"] < previous_support["support_error"]:
+            self.best_support_by_count[face_target] = support_row
         if result.get("certified"):
             already = any(
                 item.get("merged_faces") == result.get("merged_faces")
@@ -137,8 +172,29 @@ class SearchState:
         else:
             results = list(self.pool.map(_eval_job, jobs, chunksize=1))
         for result in results:
+            self.log_candidate(target, result, meta)
             self.remember(target, result, meta)
         return results
+
+    def log_candidate(self, face_target: int, result: dict, meta: dict) -> None:
+        counts = result.get("support_counts") or {}
+        row = {
+            "target_faces": face_target,
+            "method": meta.get("method"),
+            "start": meta.get("start"),
+            "S": int(counts.get("S", 0)),
+            "U": int(counts.get("U", 0)),
+            "saddle": int(counts.get("saddle", 0)),
+            "merged_faces": result.get("merged_faces"),
+            "active_planes": result.get("active_planes"),
+            "n_planes": result.get("n_planes"),
+            "range": result.get("range"),
+            "passed": bool(result.get("passed")),
+            "residual": result.get("residual"),
+            "margin_cost": result.get("margin_cost"),
+        }
+        self.log_handle.write(json.dumps(row) + "\n")
+        self.log_handle.flush()
 
 
 def _sample_planes(n_planes: int, kind: str, rng: np.random.Generator):
@@ -152,6 +208,23 @@ def _sample_planes(n_planes: int, kind: str, rng: np.random.Generator):
         offsets[int(rng.integers(0, n_planes))] *= float(rng.uniform(1.15, 1.85))
         return normals, offsets
     return random_planes(n_planes, rng=rng)
+
+
+def known_screen(state: SearchState, target: int, seed: int) -> dict | None:
+    rng = np.random.default_rng(seed)
+    best = None
+    for name, normals, offsets in known_mesh_starts(max(target, 6), rng):
+        results = state.evaluate_many(
+            [(normals, offsets)],
+            target,
+            {"method": "known_mesh", "start": name, "target_faces": target},
+        )
+        result = results[0]
+        if best is None or result["residual"] < best["residual"]:
+            best = result
+        if result.get("certified"):
+            return best
+    return best
 
 
 def random_screen(state: SearchState, target: int, trials: int, seed: int) -> dict | None:
@@ -277,7 +350,10 @@ def local_refine(state: SearchState, target: int, best: dict, steps: int, seed: 
 def optimize_count(state: SearchState, target: int, seed: int, screen: bool) -> dict:
     budget = _budget_for(target, screen=screen)
     t0 = time.perf_counter()
-    best = random_screen(state, target, budget["random_trials"], seed)
+    best = known_screen(state, target, seed + 3)
+    random_best = random_screen(state, target, budget["random_trials"], seed)
+    if random_best is not None and (best is None or random_best["residual"] < best["residual"]):
+        best = random_best
     kinds = ("spherical", "spiky")[: budget["starts"]]
     for index, kind in enumerate(kinds):
         if best is not None and best.get("certified"):
@@ -371,7 +447,9 @@ def write_status(state: SearchState, path: Path, extra: dict | None = None) -> N
         "lowest_certified_merged_faces": lowest_certified_faces(state),
         "counts_tried": state.counts_tried,
         "best_by_count": {str(k): v for k, v in state.best_by_count.items()},
+        "best_support_by_count": {str(k): v for k, v in state.best_support_by_count.items()},
         "evaluations": state.eval_index,
+        "candidate_log": str(state.log_path),
     }
     if extra:
         payload.update(extra)
@@ -585,11 +663,85 @@ def run_to_1008(out_dir: Path, seed: int = 17, workers: int = 4) -> dict:
     )
 
 
+def improved_order() -> list[tuple[int, bool]]:
+    order = uncertified_order()
+    order.extend((count, False) for count in ABOVE_96)
+    order.extend((count, False) for count in TO_1008)
+    return order
+
+
+def run_improved(out_dir: Path, seed: int = 17, workers: int = 4) -> dict:
+    """Run the improved schedule through 1008 faces, or stop at a certificate and descend."""
+    controls = run_controls()
+    if not controls["ok"]:
+        raise SystemExit("controls failed; search did not start")
+    state = SearchState(out_dir, workers=workers)
+    print("controls ok", flush=True)
+    certified_mode = False
+    try:
+        pending = improved_order()
+        tried = set()
+        while pending:
+            target, screen = pending.pop(0)
+            if target in tried:
+                continue
+            print(f"search merged-face target {target} screen={screen}", flush=True)
+            summary = optimize_count(state, target, seed=seed + target, screen=screen)
+            tried.add(target)
+            _clear_work(state)
+            write_status(
+                state,
+                out_dir / "improved-status.json",
+                extra={"controls": controls, "phase": "improved", "last_target": target},
+            )
+            best_support = state.best_support_by_count.get(target)
+            print(
+                json.dumps(
+                    {
+                        "target": target,
+                        "best_residual": None if summary["best"] is None else summary["best"].get("residual"),
+                        "best_counts": None if summary["best"] is None else summary["best"].get("support_counts"),
+                        "best_support": None if best_support is None else best_support.get("support_counts"),
+                        "best_faces": None if summary["best"] is None else summary["best"].get("merged_faces"),
+                        "best_range": None if summary["best"] is None else summary["best"].get("range"),
+                        "elapsed_s": summary["elapsed_s"],
+                        "certified": lowest_certified_faces(state),
+                    }
+                ),
+                flush=True,
+            )
+            lowest = lowest_certified_faces(state)
+            if lowest is not None:
+                certified_mode = True
+                pending = [(count, count <= 16) for count in descent_targets(lowest) if count not in tried]
+                print(f"certificate at {lowest} faces; descent {[c for c, _ in pending]}", flush=True)
+            if certified_mode and not summary["certified_here"]:
+                print(f"fresh start at missed descent count {target}", flush=True)
+                optimize_count(state, target, seed=seed + 1000 + target, screen=target <= 16)
+                _clear_work(state)
+        result = {
+            "controls_ok": True,
+            "certified": state.certified,
+            "lowest_certified_merged_faces": lowest_certified_faces(state),
+            "counts_tried": _count_rows(state),
+            "best_support_by_count": {str(k): v for k, v in state.best_support_by_count.items()},
+            "evaluations": state.eval_index,
+            "phase": "certified" if state.certified else "no_certificate",
+            "candidate_log": str(state.log_path),
+        }
+        write_status(state, out_dir / "improved-status.json", extra=result)
+        (out_dir / "improved-summary.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        return result
+    finally:
+        state.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description="Search polyhedral gömböcs.")
     parser.add_argument("--schedule", action="store_true")
     parser.add_argument("--raise-cap", action="store_true")
     parser.add_argument("--raise-to-1008", action="store_true")
+    parser.add_argument("--improved", action="store_true")
     parser.add_argument("--faces", type=int)
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--out", default=str(DEFAULT_OUT))
@@ -619,6 +771,10 @@ def main():
         return
     if args.raise_to_1008:
         result = run_to_1008(out_dir, seed=args.seed, workers=args.workers)
+        print(json.dumps({k: result[k] for k in ("phase", "lowest_certified_merged_faces", "evaluations")}, indent=2))
+        return
+    if args.improved:
+        result = run_improved(out_dir, seed=args.seed, workers=args.workers)
         print(json.dumps({k: result[k] for k in ("phase", "lowest_certified_merged_faces", "evaluations")}, indent=2))
         return
     result = run_schedule(out_dir, seed=args.seed, max_counts=args.max_counts, workers=args.workers)

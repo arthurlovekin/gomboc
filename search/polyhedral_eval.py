@@ -16,9 +16,13 @@ from bodies.mesh_radial import write_stl
 from eval.geometry import face_normals
 from eval.mesh_io import load_triangles
 from eval.score import RANGE_BAR, score_mesh
-from eval.support import coplanar_face_groups
+from eval.support import (
+    _outer_boundary_distance,
+    _point_on_merged_face,
+    coplanar_face_groups,
+)
 from eval.validator import prepare_mesh, validate_stl
-from search.halfplane import activate_planes, halfplane_mesh
+from search.halfplane import active_plane_mask, halfplane_intersection, halfplane_mesh, keep_planes_active
 
 MIN_VERTICES = 7
 MIN_MERGED_FACES = 6
@@ -47,6 +51,10 @@ def merged_face_count(path: str) -> dict:
         "triangles": int(welded.faces.shape[0]),
         "vertices": int(welded.vertices.shape[0]),
         "welded_vertices": welded.vertices,
+        "bbox_aspect": float(
+            np.max(welded.vertices.max(axis=0) - welded.vertices.min(axis=0))
+            / max(float(np.min(welded.vertices.max(axis=0) - welded.vertices.min(axis=0))), 1e-12)
+        ),
     }
 
 
@@ -90,6 +98,8 @@ def evaluate_mesh_file(path: str) -> dict:
         "merged_faces": merged,
         "triangles": triangles,
         "vertices": vertices,
+        "welded_vertices": None if geometry is None else geometry["welded_vertices"],
+        "bbox_aspect": None if geometry is None else geometry.get("bbox_aspect"),
         "shape_class": shape_class(score),
         "reasons": list(report.get("reasons") or []),
     }
@@ -123,29 +133,168 @@ def compactness_penalty(result: dict) -> float:
     return float(penalty)
 
 
+def support_error(counts: dict | None) -> int:
+    counts = counts or {}
+    return (
+        abs(int(counts.get("S", 0)) - 1)
+        + abs(int(counts.get("U", 0)) - 1)
+        + int(counts.get("saddle", 0))
+    )
+
+
+def continuous_margins(path: str, report: dict) -> dict:
+    """Margins that keep moving after the integer support counts stall.
+
+    A stable-face margin is how far the center-of-mass foot sits inside the
+    face. An unstable-vertex margin is how far the body stays inside that
+    vertex plane. A saddle margin is how far the edge foot sits from an
+    endpoint. These numbers guide the search. They do not certify a body.
+    """
+    empty = {
+        "stable_margin": None,
+        "unstable_margin": None,
+        "saddle_margin": None,
+        "margin_cost": 8.0,
+    }
+    if report.get("com") is None:
+        return empty
+    try:
+        welded, scaled = prepare_mesh(load_triangles(path))
+    except Exception:
+        return empty
+    com = np.asarray(report["com"], dtype=np.float64)
+    contact = float(scaled["contact"])
+    boundary = max(contact, 1e-12)
+    normals = face_normals(welded)
+    verts = welded.vertices.astype(np.float64)
+    radii = np.linalg.norm(verts - com, axis=1)
+    scale = max(float(radii.max()), 1e-9)
+
+    stable_margins = []
+    face_deficits = []
+    for _root, members in coplanar_face_groups(welded, normals, contact).items():
+        members = [int(m) for m in members]
+        normal = normals[members[0]]
+        anchor = verts[welded.faces[members[0]][0]]
+        signed = float(np.dot(com - anchor, normal))
+        proj = com - signed * normal
+        on_face = _point_on_merged_face(proj, welded, members, contact)
+        edge_dist = _outer_boundary_distance(proj, welded, members)
+        if on_face and edge_dist > boundary and signed <= contact:
+            stable_margins.append(float(edge_dist) / scale)
+        else:
+            deficit = 0.0 if on_face else float(edge_dist)
+            if signed > contact:
+                deficit += float(signed)
+            face_deficits.append(deficit / scale)
+    if len(stable_margins) >= 2:
+        # The weakest extra stable face is the one closest to leaving the count.
+        stable_cost = float(min(sorted(stable_margins)[:-1]))
+    elif len(stable_margins) == 1:
+        stable_cost = 0.0
+    else:
+        stable_cost = 1.0 + (min(face_deficits) if face_deficits else 1.0)
+
+    overflows = []
+    for index, point in enumerate(verts):
+        to_v = point - com
+        dist = float(np.linalg.norm(to_v))
+        if dist <= contact:
+            continue
+        direction = to_v / dist
+        signed = (verts - point) @ direction
+        other = np.delete(signed, index)
+        overflows.append(float(np.max(other)) / scale)
+    unstable_slacks = [max(0.0, -value) for value in overflows if value <= contact / scale]
+    if len(unstable_slacks) >= 2:
+        unstable_cost = float(min(sorted(unstable_slacks)[:-1]))
+    elif len(unstable_slacks) == 1:
+        unstable_cost = 0.0
+    else:
+        unstable_cost = 1.0 + (min(overflows) if overflows else 1.0)
+
+    saddle_margins = []
+    for equilibrium in report.get("equilibria") or []:
+        if equilibrium.get("kind") != "saddle":
+            continue
+        edge_index = int(equilibrium["index"])
+        ia, ib = welded.edges[edge_index]
+        a = verts[int(ia)]
+        b = verts[int(ib)]
+        foot = np.asarray(equilibrium["point"], dtype=np.float64)
+        saddle_margins.append(
+            min(float(np.linalg.norm(foot - a)), float(np.linalg.norm(foot - b))) / scale
+        )
+    if saddle_margins:
+        saddle_cost = float(min(saddle_margins))
+    else:
+        saddle_cost = 0.0
+
+    margin_cost = stable_cost + unstable_cost + saddle_cost
+    return {
+        "stable_margin": None if not stable_margins else float(min(stable_margins)),
+        "unstable_margin": None if not unstable_slacks else float(min(unstable_slacks)),
+        "saddle_margin": None if not saddle_margins else float(min(saddle_margins)),
+        "margin_cost": float(margin_cost),
+    }
+
+
+def plate_penalty(result: dict) -> float:
+    """Penalize the elongated plates that stalled at S=2, U=2, saddle=2."""
+    vertices = result.get("welded_vertices")
+    if vertices is None:
+        return 0.0
+    vertices = np.asarray(vertices, dtype=np.float64)
+    if vertices.size == 0:
+        return 0.0
+    extent = vertices.max(axis=0) - vertices.min(axis=0)
+    shortest = float(np.min(extent))
+    longest = float(np.max(extent))
+    if shortest <= 1e-12:
+        return 2.0e4
+    aspect = longest / shortest
+    penalty = 0.0
+    if aspect > 2.2:
+        penalty += 350.0 * (aspect - 2.2)
+    counts = result.get("support_counts") or {}
+    if (
+        int(counts.get("S", 0)) == 2
+        and int(counts.get("U", 0)) == 2
+        and int(counts.get("saddle", 0)) == 2
+        and aspect > 2.5
+    ):
+        penalty += 1800.0
+    return float(penalty)
+
+
 def uncertified_residual(result: dict, target_faces: int | None = None) -> float:
-    """Search hint. It does not certify a body."""
+    """Search hint. Support counts outrank the face-count gap. It does not certify a body."""
     if result.get("merged_faces") is None:
         return INVALID_COST
     report = result.get("report") or {}
     cost = 0.0
     if not report.get("watertight"):
-        cost += 1.0e5
+        cost += 1.0e7
     if not report.get("convex"):
-        cost += 5.0e4
+        cost += 5.0e6
+    if below_search_floor(result):
+        cost += 2.0e6
     counts = result.get("support_counts") or {}
-    cost += 1000.0 * abs(int(counts.get("S", 0)) - 1)
-    cost += 1000.0 * abs(int(counts.get("U", 0)) - 1)
-    cost += 1500.0 * int(counts.get("saddle", 0))
+    # One support-count step is larger than any margin, face gap, or plate term.
+    cost += 1.0e6 * support_error(counts)
+    margin_cost = result.get("margin_cost")
+    if margin_cost is None:
+        cost += 4.0e4
+    else:
+        cost += 2.0e4 * min(float(margin_cost), 8.0)
+    if target_faces is not None:
+        cost += 20.0 * abs(int(result["merged_faces"]) - int(target_faces))
+    cost += plate_penalty(result)
     spread = result.get("range")
     if spread is None:
-        cost += 200.0
+        cost += 50.0
     else:
-        cost += 200.0 * max(0.0, RANGE_BAR - float(spread))
-    if target_faces is not None:
-        cost += 800.0 * abs(int(result["merged_faces"]) - int(target_faces))
-    if below_search_floor(result):
-        cost += 5000.0
+        cost += 40.0 * max(0.0, RANGE_BAR - float(spread))
     cost += compactness_penalty(result)
     return float(cost)
 
@@ -166,7 +315,7 @@ def evaluate_planes(
     target_faces: int | None = None,
 ) -> dict:
     try:
-        normals, offsets = activate_planes(normals, offsets)
+        normals, offsets = keep_planes_active(normals, offsets)
         vertices, faces = halfplane_mesh(normals, offsets)
         write_mesh(path, vertices, faces)
     except Exception as exc:
@@ -185,11 +334,20 @@ def evaluate_planes(
             "shape_class": "unknown",
             "reasons": [str(exc)],
             "residual": INVALID_COST,
+            "margin_cost": None,
+            "active_planes": 0,
             "error": str(exc),
         }
     result = evaluate_mesh_file(path)
+    margins = continuous_margins(path, result.get("report") or {})
+    result.update(margins)
     result["residual"] = uncertified_residual(result, target_faces=target_faces)
     result["n_planes"] = int(np.asarray(normals).shape[0])
+    try:
+        hull_vertices = halfplane_intersection(normals, offsets)
+        result["active_planes"] = int(np.sum(active_plane_mask(hull_vertices, normals, offsets)))
+    except Exception:
+        result["active_planes"] = None
     result["normals"] = np.asarray(normals, dtype=np.float64)
     result["offsets"] = np.asarray(offsets, dtype=np.float64)
     return result
@@ -210,6 +368,13 @@ def public_result(result: dict) -> dict:
         "shape_class": result.get("shape_class"),
         "reasons": result.get("reasons"),
         "residual": result.get("residual"),
+        "margin_cost": result.get("margin_cost"),
+        "stable_margin": result.get("stable_margin"),
+        "unstable_margin": result.get("unstable_margin"),
+        "saddle_margin": result.get("saddle_margin"),
+        "bbox_aspect": result.get("bbox_aspect"),
+        "n_planes": result.get("n_planes"),
+        "active_planes": result.get("active_planes"),
         "volume": report.get("volume"),
         "com": report.get("com"),
         "score": {

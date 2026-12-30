@@ -163,6 +163,113 @@ def activate_planes(
     return unit, scaled
 
 
+def _pull_separated(
+    normals: np.ndarray,
+    offsets: np.ndarray,
+    cut: float,
+    rounds: int = 8,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Pull separated planes in with a small cut, keeping the best active set."""
+    unit = np.asarray(normals, dtype=np.float64).copy()
+    scaled = np.asarray(offsets, dtype=np.float64).copy()
+    best_active = -1
+    best = (unit.copy(), scaled.copy())
+    vertices = None
+    mask = None
+    for _ in range(max(1, int(rounds))):
+        vertices = halfplane_intersection(unit, scaled)
+        mask = active_plane_mask(vertices, unit, scaled)
+        active = int(mask.sum())
+        if active > best_active:
+            best_active = active
+            best = (unit.copy(), scaled.copy())
+        nxt = scaled.copy()
+        changed = 0
+        for i in range(unit.shape[0]):
+            support = support_offset(vertices, unit[i])
+            if nxt[i] > support + 1e-9:
+                nxt[i] = max(MIN_OFFSET * 10.0, support - abs(cut) * max(support, 1e-3))
+                changed += 1
+        if changed == 0:
+            break
+        scaled = nxt
+    unit, scaled = best
+    vertices = halfplane_intersection(unit, scaled)
+    mask = active_plane_mask(vertices, unit, scaled)
+    return unit, scaled, vertices, mask
+
+
+def _gap_directions(active_normals: np.ndarray, count: int) -> np.ndarray:
+    """Directions that are not already used by an active face."""
+    count = int(count)
+    samples = fibonacci_directions(max(64, 4 * count))
+    # A second interleaved set fills gaps the first lattice leaves open.
+    extra = fibonacci_directions(max(64, 4 * count))
+    extra = extra[:, [1, 2, 0]]
+    samples = np.vstack([samples, extra])
+    if active_normals.size == 0:
+        return samples[:count]
+    score = np.min(1.0 - np.abs(samples @ np.asarray(active_normals, dtype=np.float64).T), axis=1)
+    order = np.argsort(-score)
+    chosen = []
+    for index in order:
+        direction = samples[int(index)]
+        if chosen and max(abs(float(np.dot(direction, prev))) for prev in chosen) > 0.98:
+            continue
+        chosen.append(direction)
+        if len(chosen) == count:
+            break
+    while len(chosen) < count:
+        chosen.append(samples[len(chosen) % samples.shape[0]])
+    return np.asarray(chosen, dtype=np.float64)
+
+
+def keep_planes_active(
+    normals: np.ndarray,
+    offsets: np.ndarray,
+    cut: float = 1e-4,
+    rounds: int = 5,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Keep every requested plane on the hull.
+
+    A large inward cut knocks neighboring faces off the hull, so separated
+    planes are pulled in with a small cut. A plane that still does not support
+    a face is replaced by a direction in a gap between the current faces.
+    """
+    unit, scaled = normalize_planes(normals, offsets)
+    try:
+        unit, scaled, vertices, mask = _pull_separated(unit, scaled, cut=cut)
+    except ValueError:
+        return activate_planes(normals, offsets)
+    best_active = int(mask.sum())
+    best = (unit.copy(), scaled.copy())
+    for _ in range(max(1, int(rounds))):
+        if best_active == unit.shape[0]:
+            break
+        inactive = np.flatnonzero(~mask)
+        directions = _gap_directions(unit[mask], int(inactive.size))
+        trial_n = unit.copy()
+        trial_d = scaled.copy()
+        for direction, index in zip(directions, inactive):
+            index = int(index)
+            trial_n[index] = direction
+            support = support_offset(vertices, direction)
+            trial_d[index] = max(MIN_OFFSET * 10.0, support - abs(cut) * max(support, 1e-3))
+        try:
+            trial_n, trial_d, vertices_trial, mask_trial = _pull_separated(trial_n, trial_d, cut=cut)
+        except ValueError:
+            cut *= 0.5
+            continue
+        active = int(mask_trial.sum())
+        if active > best_active:
+            unit, scaled, vertices, mask = trial_n, trial_d, vertices_trial, mask_trial
+            best_active = active
+            best = (unit.copy(), scaled.copy())
+        else:
+            cut *= 0.5
+    return best
+
+
 def drop_redundant_planes(
     normals: np.ndarray,
     offsets: np.ndarray,

@@ -1,1 +1,1 @@
-"""Search entry point: `python -m search.hull_search`."""
+"""Search entry points: `python -m search.hull_search` and `python -m search.polyhedral_search`."""

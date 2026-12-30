@@ -5,3 +5,4 @@ eval/reports/*.json
 eval/reports/*.txt
 bodies/stl/*.stl
 .worktrees/
+results/polyhedral_search/work/

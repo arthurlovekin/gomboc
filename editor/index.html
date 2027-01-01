@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polyhedron editor</title>
+    <link rel="stylesheet" href="./app.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="brand">
+          <h1>Polyhedron editor</h1>
+          <p id="mesh-label">Even icosahedral sample of the certified smooth helix</p>
+        </div>
+        <div class="toolbar">
+          <button type="button" data-key="C" id="btn-check">Check (C)</button>
+          <button type="button" data-key="O" id="btn-open">Open STL (O)</button>
+          <button type="button" data-key="save" id="btn-save">Save STL</button>
+          <button type="button" data-key="X" id="btn-export">Stable-side down (X)</button>
+          <button type="button" data-key="A" id="btn-overlay">Overlay (A)</button>
+          <button type="button" data-key="K" id="btn-radius">Radius color (K)</button>
+          <label class="move-size">
+            Move size
+            <input id="move-size" type="number" min="0.0001" step="0.001" value="0.01" />
+          </label>
+        </div>
+      </header>
+      <main>
+        <section class="viewport">
+          <canvas id="view"></canvas>
+          <div id="status" class="status">Drag empty space to rotate. Right-drag or Shift-drag to pan. Scroll to zoom.</div>
+          <div id="warning" class="warning hidden"></div>
+        </section>
+        <aside>
+          <section>
+            <h2>Selection</h2>
+            <p id="selection-label">No selection. V vertex, E edge, F face.</p>
+            <p id="tool-label">Tool: select</p>
+            <div class="row">
+              <button type="button" data-mode="vertex">Vertex (V)</button>
+              <button type="button" data-mode="edge">Edge (E)</button>
+              <button type="button" data-mode="face">Face (F)</button>
+            </div>
+            <div class="row wrap">
+              <button type="button" data-tool="G">XYZ (G)</button>
+              <button type="button" data-tool="P">Plane (P)</button>
+              <button type="button" data-tool="L">Slide (L)</button>
+              <button type="button" data-tool="T">Tilt (T)</button>
+              <button type="button" data-tool="R">Rotate face (R)</button>
+              <button type="button" data-tool="M">Merge (M)</button>
+              <button type="button" data-tool="S">Split (S)</button>
+              <button type="button" data-tool="H">Hull (H)</button>
+            </div>
+            <div class="row">
+              <button type="button" id="btn-undo">Undo (Z)</button>
+              <button type="button" id="btn-redo">Redo (Shift+Z)</button>
+            </div>
+          </section>
+          <section>
+            <h2>Equilibrium check</h2>
+            <div id="check-panel" data-checked="false">
+              <p>The polyhedral check runs only when you press C or Check.</p>
+            </div>
+          </section>
+          <section>
+            <h2>Keys</h2>
+            <ul class="legend">
+              <li><kbd>Mouse</kbd> left-drag empty: rotate; right-drag: pan; wheel: zoom</li>
+              <li><kbd>+</kbd> <kbd>-</kbd> rescale mesh</li>
+              <li><kbd>V</kbd> <kbd>E</kbd> <kbd>F</kbd> select vertex, edge, face</li>
+              <li>Click and drag a vertex to move it</li>
+              <li><kbd>G</kbd> translate in global XYZ; then <kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd> lock an axis</li>
+              <li><kbd>P</kbd> translate in the face plane or along the face normal (<kbd>N</kbd>)</li>
+              <li><kbd>L</kbd> slide a vertex along an edge</li>
+              <li><kbd>T</kbd> tilt a vertex about another edge of the face</li>
+              <li><kbd>R</kbd> rotate a face about an edge or its center; drag the face normal</li>
+              <li><kbd>M</kbd> merge two faces by making them coplanar</li>
+              <li><kbd>S</kbd> split a face from a corner to the opposite-edge midpoint</li>
+              <li><kbd>H</kbd> rebuild the convex hull; selected faces limit the rebuild</li>
+              <li><kbd>A</kbd> analytical overlay</li>
+              <li><kbd>K</kbd> color vertices and edges by radius from the center of mass</li>
+              <li><kbd>C</kbd> run the equilibrium check</li>
+              <li><kbd>Z</kbd> undo, <kbd>Shift</kbd>+<kbd>Z</kbd> redo</li>
+              <li><kbd>O</kbd> load STL, <kbd>Ctrl</kbd>+<kbd>S</kbd> save STL</li>
+              <li><kbd>X</kbd> export stable-side down</li>
+              <li>Arrows and Page keys nudge the selection</li>
+            </ul>
+          </section>
+        </aside>
+      </main>
+      <input id="file-input" type="file" accept=".stl,model/stl" hidden />
+    </div>
+    <script type="module" src="./js/app.mjs"></script>
+  </body>
+</html>

@@ -42,6 +42,20 @@ Search:
 python3 -m search.hull_search --trials 20 --seed 1
 ```
 
+Local mesh optimizer, short test only:
+
+```bash
+python3 -m search.local_mesh_optimizer --short-test --status-json /tmp/local-mesh-status.json
+```
+
+The optimizer starts from a coarse even sample of a previously verified smooth gömböc and scores each candidate with `eval.validator.validate_stl` after weld and orientation.
+
+A finished mesh can be split on its extra equilibria and searched again:
+
+```bash
+python3 -m search.local_mesh_optimizer --iterations 20000 --start-stl mesh.stl --refine --step 0.0005 --status-json /tmp/local-mesh-refined-status.json --stl-out /tmp/local-mesh-refined-best.stl
+```
+
 ## What is not certified
 
 Earlier 8-face and 9-face “strict” polyhedra are not certified. Those counts used a center of mass from inconsistently wound triangles. With a consistently oriented center of mass, `eval/stl/poly_strict_gomboc_9mf.stl` has support counts `S=8`, `U=10`, `saddle=16`.

@@ -46,7 +46,7 @@ from search.local_mesh import (
     incident_faces,
     repair_center_of_mass,
 )
-from search.refine_mesh import TARGET_MERGED_FACES, choose_target_equilibria, refine_finished_mesh
+from search.refine_mesh import FACE_BAND, TARGET_MERGED_FACES, choose_target_equilibria, refine_finished_mesh
 
 RANGE_SUCCESS = 0.10
 
@@ -151,6 +151,15 @@ def consolidation_cost(evaluation: dict, targets: dict | None) -> float:
             nearest = min(range(len(distances)), key=lambda i: distances[i])
             cost += sum(distance for i, distance in enumerate(distances) if i != nearest)
     return float(cost)
+
+
+def within_face_band(evaluation: dict, face_band: tuple[int, int] | None) -> bool:
+    if face_band is None:
+        return True
+    merged = evaluation.get("merged_faces")
+    if merged is None:
+        return False
+    return int(face_band[0]) <= int(merged) <= int(face_band[1])
 
 
 def ranks_better(candidate: dict, incumbent: dict, targets: dict | None = None) -> bool:
@@ -346,6 +355,7 @@ def optimize(
     start_stl: str | Path | None = None,
     refine: bool = False,
     target_faces: int = TARGET_MERGED_FACES,
+    face_band: tuple[int, int] | None = None,
 ) -> dict:
     if iterations < 1:
         raise ValueError("iterations must be at least 1")
@@ -359,6 +369,8 @@ def optimize(
             vertices, faces = refined["vertices"], refined["faces"]
             # Targets are chosen on the finished mesh before the split.
             start_targets = refined["targets"]
+            if face_band is None:
+                face_band = FACE_BAND
         else:
             welded, _scaled = prepare_mesh(load_triangles(str(start_stl)))
             vertices, faces = welded.vertices, welded.faces
@@ -418,7 +430,11 @@ def optimize(
                     if hull_vertices is not None:
                         hull_eval = evaluate_mesh(hull_vertices, hull_faces, path)
                         checker_calls += 1
-                        if hull_eval.get("convex") and hull_eval.get("watertight"):
+                        if (
+                            hull_eval.get("convex")
+                            and hull_eval.get("watertight")
+                            and within_face_band(hull_eval, face_band)
+                        ):
                             cand_vertices, cand_faces = hull_vertices, hull_faces
                             candidate_eval = hull_eval
                 broke = (
@@ -442,10 +458,16 @@ def optimize(
                     if repaired is not None:
                         repair_eval = evaluate_mesh(repaired[0], repaired[1], path)
                         checker_calls += 1
-                        if ranks_better(repair_eval, candidate_eval, targets) or ranks_better(repair_eval, current, targets):
+                        if within_face_band(repair_eval, face_band) and (
+                            ranks_better(repair_eval, candidate_eval, targets) or ranks_better(repair_eval, current, targets)
+                        ):
                             cand_vertices, cand_faces = repaired
                             candidate_eval = repair_eval
-                if candidate_eval is not None and ranks_better(candidate_eval, current, targets):
+                if (
+                    candidate_eval is not None
+                    and within_face_band(candidate_eval, face_band)
+                    and ranks_better(candidate_eval, current, targets)
+                ):
                     vertices, faces = cand_vertices, cand_faces
                     current = candidate_eval
                     accepted = True

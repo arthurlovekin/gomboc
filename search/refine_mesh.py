@@ -16,7 +16,7 @@ from eval.validator import prepare_mesh
 from search.even_sample import hull_mesh
 
 TARGET_MERGED_FACES = 700
-FACE_BAND = (650, 750)
+FACE_BAND = (680, 750)
 SPLIT_OFFSET = 2.0e-4
 
 

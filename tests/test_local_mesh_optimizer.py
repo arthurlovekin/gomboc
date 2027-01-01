@@ -136,7 +136,7 @@ def test_refine_finished_mesh_lands_near_700_faces(tmp_path):
     from search.refine_mesh import refine_finished_mesh
 
     refined = refine_finished_mesh(str(FINISHED_STL))
-    assert 650 <= refined["merged_faces"] <= 750
+    assert 680 <= refined["merged_faces"] <= 750
     assert refined["targets"]["stable_index"] is not None
     assert refined["targets"]["unstable_index"] is not None
     result = evaluate_mesh(refined["vertices"], refined["faces"], str(tmp_path / "refined.stl"))
@@ -159,7 +159,11 @@ def test_refined_search_designates_targets(tmp_path):
         print_status=False,
     )
     assert result["final"]["merged_faces"] is not None
-    assert 650 <= result["history"][0]["merged_faces"] <= 750
+    assert 680 <= result["history"][0]["merged_faces"] <= 750
+    assert all(
+        row["merged_faces"] is None or 680 <= row["merged_faces"] <= 750
+        for row in result["history"]
+    )
     assert result["final"]["target_stable"] is not None
     assert result["final"]["target_unstable"] is not None
     payload = json.loads(status_path.read_text(encoding="utf-8"))

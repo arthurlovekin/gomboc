@@ -96,8 +96,21 @@ def test_short_run_prints_status_and_calls_checker(tmp_path, monkeypatch, capsys
         assert "range=" in line
         assert "accepted=" in line
     payload = json.loads(status_path.read_text(encoding="utf-8"))
-    for key in ("iteration", "elapsed", "merged_faces", "S", "U", "saddle", "radius_range", "accepted"):
+    for key in (
+        "iteration",
+        "elapsed",
+        "merged_faces",
+        "S",
+        "U",
+        "saddle",
+        "radius_range",
+        "target_stable",
+        "target_unstable",
+        "accepted",
+    ):
         assert key in payload
+    assert "target_stable=" in status_lines[-1]
+    assert "target_unstable=" in status_lines[-1]
     assert payload["iteration"] == 4
     assert result["checker_calls"] >= 5
     assert len(calls) >= 5
@@ -112,3 +125,43 @@ def test_short_test_entry_does_not_need_a_long_budget(tmp_path):
     assert Path(status_path).is_file()
     assert format_status(result["final"]).startswith("iter=3")
     assert set(MOVE_NAMES)
+
+
+FINISHED_STL = Path("/cursor/stores/bc-22b9d5dc-1910-4418-80f7-0e9ab8def8fc/media/local-mesh-full.stl")
+
+
+def test_refine_finished_mesh_lands_near_700_faces(tmp_path):
+    if not FINISHED_STL.is_file():
+        return
+    from search.refine_mesh import refine_finished_mesh
+
+    refined = refine_finished_mesh(str(FINISHED_STL))
+    assert 650 <= refined["merged_faces"] <= 750
+    assert refined["targets"]["stable_index"] is not None
+    assert refined["targets"]["unstable_index"] is not None
+    result = evaluate_mesh(refined["vertices"], refined["faces"], str(tmp_path / "refined.stl"))
+    assert result["convex"]
+    assert result["watertight"]
+    assert result["merged_faces"] == refined["merged_faces"]
+
+
+def test_refined_search_designates_targets(tmp_path):
+    if not FINISHED_STL.is_file():
+        return
+    status_path = tmp_path / "refined.json"
+    result = optimize(
+        2,
+        seed=7,
+        step=0.01,
+        status_json=status_path,
+        start_stl=FINISHED_STL,
+        refine=True,
+        print_status=False,
+    )
+    assert result["final"]["merged_faces"] is not None
+    assert 650 <= result["history"][0]["merged_faces"] <= 750
+    assert result["final"]["target_stable"] is not None
+    assert result["final"]["target_unstable"] is not None
+    payload = json.loads(status_path.read_text(encoding="utf-8"))
+    assert payload["target_stable"] is not None
+    assert payload["target_unstable"] is not None

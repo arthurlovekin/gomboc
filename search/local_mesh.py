@@ -239,6 +239,74 @@ def _rebuild_region_hull(vertices: np.ndarray, faces: np.ndarray, rng: np.random
         return None
 
 
+def apply_focused_move(
+    vertices: np.ndarray,
+    faces: np.ndarray,
+    rng: np.random.Generator,
+    step: float,
+    focus: dict,
+) -> tuple[np.ndarray, np.ndarray] | None:
+    """Move an extra stable face, extra unstable vertex, or saddle edge."""
+    vertices, faces = copy_mesh(vertices, faces)
+    kinds = []
+    if focus.get("stable_faces"):
+        kinds.append("stable")
+    if focus.get("unstable_vertices"):
+        kinds.append("unstable")
+    if focus.get("saddle_edges"):
+        kinds.append("saddle")
+    if not kinds:
+        return None
+    kind = kinds[int(rng.integers(0, len(kinds)))]
+    if kind == "unstable":
+        choices = list(focus["unstable_vertices"])
+        vi = int(choices[int(rng.integers(0, len(choices)))])
+        if vi < 0 or vi >= vertices.shape[0]:
+            return None
+        direction = vertices[vi] - vertices.mean(axis=0)
+        length = float(np.linalg.norm(direction))
+        if length <= 1e-15:
+            delta = rng.normal(size=3)
+            delta = step * delta / max(float(np.linalg.norm(delta)), 1e-15)
+        else:
+            # Pull the extra unstable vertex inward or sideways so it can join the target.
+            sign = -1.0 if rng.random() < 0.7 else 1.0
+            delta = sign * step * direction / length
+            if rng.random() < 0.5:
+                tangent = rng.normal(size=3)
+                tangent = tangent - float(np.dot(tangent, direction / length)) * (direction / length)
+                tlen = float(np.linalg.norm(tangent))
+                if tlen > 1e-15:
+                    delta = delta + 0.5 * step * tangent / tlen
+        return translate_vertices(vertices, [vi], delta), faces
+    if kind == "stable":
+        choices = [fi for fi in focus["stable_faces"] if 0 <= int(fi) < faces.shape[0]]
+        if not choices:
+            return None
+        fi = int(choices[int(rng.integers(0, len(choices)))])
+        face = faces[fi]
+        if rng.random() < 0.5:
+            delta = rng.normal(size=3)
+            delta = step * delta / max(float(np.linalg.norm(delta)), 1e-15)
+            return translate_vertices(vertices, face, delta), faces
+        edge_i = int(rng.integers(0, 3))
+        ia = int(face[edge_i])
+        ib = int(face[(edge_i + 1) % 3])
+        ic = int(face[(edge_i + 2) % 3])
+        axis = vertices[ib] - vertices[ia]
+        angle = 0.6 * step if rng.random() < 0.5 else -0.6 * step
+        vertices[ic] = _rotate(vertices[ic], vertices[ia], axis, angle)
+        return vertices, faces
+    edges = list(focus["saddle_edges"])
+    ia, ib = edges[int(rng.integers(0, len(edges)))]
+    ia, ib = int(ia), int(ib)
+    if ia >= vertices.shape[0] or ib >= vertices.shape[0]:
+        return None
+    delta = rng.normal(size=3)
+    delta = step * delta / max(float(np.linalg.norm(delta)), 1e-15)
+    return translate_vertices(vertices, [ia, ib], delta), faces
+
+
 def apply_paired_move(
     vertices: np.ndarray,
     faces: np.ndarray,

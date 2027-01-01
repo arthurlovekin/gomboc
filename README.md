@@ -42,6 +42,14 @@ Search:
 python3 -m search.hull_search --trials 20 --seed 1
 ```
 
+Edit a polyhedron by hand:
+
+```bash
+python3 -m http.server 8000 --directory editor
+```
+
+Open `http://127.0.0.1:8000`. The editor starts on the subdivisions-2 even icosahedral sample of the certified smooth helix. The equilibrium check runs only when you press C or Check.
+
 ## What is not certified
 
 Earlier 8-face and 9-face “strict” polyhedra are not certified. Those counts used a center of mass from inconsistently wound triangles. With a consistently oriented center of mass, `eval/stl/poly_strict_gomboc_9mf.stl` has support counts `S=8`, `U=10`, `saddle=16`.
